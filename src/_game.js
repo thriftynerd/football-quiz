@@ -4,17 +4,17 @@ import * as BANKS from "./_banks.js";
 
 // SETTINGS: seconds to answer. The quiz pages use whatever the server says.
 export const ANSWER_SECONDS = 45;
-export const PENALTY_SECONDS = 8;
+export const PENALTY_SECONDS = 15; // a shootout asks its own short question, so a little longer to read it
 const GRACE = 3; // extra seconds allowed for slow connections
 
 // seed: the word each page used to pick the day's questions (kept so sets don't change).
 // pos: points to league position. ko: positions that reach the knockouts.
 // koCount: number of knockout ties. autoUp: positions that skip the knockouts but count as a full run.
-// League questions per day: 10 before 7 Dec 2026, then 8 (practice seasons too).
+// League questions per day: 10 before 7 Dec 2026, then 6 (practice seasons too).
 const SHORT_FROM = { deeprun: "2026-12-07", climb: "2026-12-07", nilsatis: "2026-12-07", bluemoon: "2026-12-07", dosacero: "2026-12-07" };
-export const leagueN = (quiz, key) => SHORT_FROM[quiz] && (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key >= SHORT_FROM[quiz]) ? 8 : 10;
-// League position for a points total; 8-question seasons scale points up to the 10-question table (x1.25), as the pages do.
-export const position = (quiz, key, p) => QUIZZES[quiz].pos(leagueN(quiz, key) === 8 ? Math.round(p * 1.25) : p);
+export const leagueN = (quiz, key) => SHORT_FROM[quiz] && (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key >= SHORT_FROM[quiz]) ? 6 : 10;
+// League position for a points total; 6-question seasons scale points up to the 10-question table (x10/6), as the pages do.
+export const position = (quiz, key, p) => QUIZZES[quiz].pos(leagueN(quiz, key) === 6 ? Math.round(p * 10 / 6) : p);
 export const QUIZZES = {
   deeprun: { seed: "set", koCount: 4, pos: p => p>=27?1:p>=24?2:p>=22?3:p>=20?4:p>=17?6:p>=14?9:p>=11?12:p>=8?15:p>=5?18:20, ko: x => x <= 4 },
   climb: { seed: "climb", koCount: 3, pos: p => p>=27?1:p>=25?2:p>=24?3:p>=23?4:p>=22?5:p>=20?6:p>=19?7:p>=17?9:p>=15?12:p>=13?15:p>=11?18:p>=9?20:p>=6?22:24, ko: x => x >= 3 && x <= 6, autoUp: x => x <= 2 },
@@ -26,7 +26,7 @@ export const QUIZZES = {
 const norm = s => { s = String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); return s.replace(/^(the|fc|afc) /, ""); };
 const prep = list => list.map(q => ({ p: q.p, items: q.a.split(",").map(e => { const parts = e.split("/"); const al = [...parts]; if (q.s) parts.forEach(x => x.includes(" ") && al.push(x.split(" ").pop())); return { d: parts[0], k: [...new Set(al.map(norm))] }; }) }));
 const PREPPED = {};
-for (const id in QUIZZES) PREPPED[id] = { league: prep(BANKS[id].league), ko: prep(BANKS[id].ko) };
+for (const id in QUIZZES) PREPPED[id] = { league: prep(BANKS[id].league), ko: prep(BANKS[id].ko), pens: prep(BANKS[id].pens || []) };
 
 const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
 const SAME = "That could be more than one answer. Be more specific.";
@@ -84,8 +84,9 @@ export function dealt(sched, seed, g0, per) {
 // in a fresh seeded order. Days already dealt are pinned in _frozen.js (scripts/freeze.mjs), so
 // appending questions to a bank never changes a day that has started.
 import { FROZEN } from "./_frozen.js";
-const TYPED_FROM = "2026-12-08";
+const TYPED_FROM = FIRST_DAY;
 const typeOf = (quiz, kind, i) => BANKS[quiz][kind][i].t || "?";
+const prevDayKey = k => new Date(Date.parse(k + "T00:00:00Z") - 864e5).toISOString().slice(0, 10);
 const nextDay = k => new Date(Date.parse(k + "T00:00:00Z") + 864e5).toISOString().slice(0, 10);
 function pickDay(quiz, kind, st, n, types) {
   const out = [];
@@ -102,11 +103,8 @@ const MEMO = {};
 function typedSet(quiz, key) {
   const c = QUIZZES[quiz];
   let m = MEMO[quiz];
-  if (!m) {
-    const first = { lq: dealt(SCHED[quiz].league, c.seed + ":L", 0, leagueN(quiz, FIRST_DAY)), kq: dealt(SCHED[quiz].ko, c.seed + ":K", 0, c.koCount) };
-    m = MEMO[quiz] = { day: FIRST_DAY, days: { [FIRST_DAY]: first },
-      L: { order: SCHED[quiz].league, used: new Set(first.lq), cycle: 0 }, K: { order: SCHED[quiz].ko, used: new Set(first.kq), cycle: 0 } };
-  }
+  if (!m) m = MEMO[quiz] = { day: prevDayKey(TYPED_FROM), days: {},
+    L: { order: SCHED[quiz].league, used: new Set(), cycle: 0 }, K: { order: SCHED[quiz].ko, used: new Set(), cycle: 0 } };
   while (m.day < key) {
     const d = nextDay(m.day), fz = FROZEN[quiz] && FROZEN[quiz][d];
     let set;
@@ -125,6 +123,15 @@ export function questionSet(quiz, key) {
 export function question(quiz, key, slot) {
   const set = questionSet(quiz, key), n = +slot.slice(1);
   return slot[0] === "L" ? PREPPED[quiz].league[set.lq[n]] : PREPPED[quiz].ko[set.kq[n]];
+}
+// Penalty shootouts ask their own short question (from the quiz's pens bank, a handful of answers each):
+// any right answer scores. Each knockout tie of each day gets the next one in bank order, no repeats until
+// the bank is used up. A quiz with no pens bank keeps the old penalty: name a different answer to the tie's question.
+export function penQuestion(quiz, key, slot) {
+  const P = PREPPED[quiz].pens, c = QUIZZES[quiz]; if (!P.length || slot[0] !== "K") return null;
+  const n = +slot.slice(1), order = [...P.keys()];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key < FIRST_DAY) return P[Math.floor(rng(hash(c.seed + ":pen" + key + slot))() * P.length)];
+  return P[dealt(order, c.seed + ":P", dayIndex(key) * c.koCount + n, 1)[0]];
 }
 export const validSlot = (quiz, slot, key) => (/^L[0-9]$/.test(slot) && +slot.slice(1) < leagueN(quiz, String(key))) || (new RegExp(`^K[0-${QUIZZES[quiz].koCount - 1}]$`)).test(slot);
 

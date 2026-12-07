@@ -33,19 +33,19 @@ window.LB = (() => {
 
   function ask(S, slot, pen, retry) {
     $("panel").innerHTML = '<p class="lbl">Loading the question…</p>';
-    return new Promise(ok => call("ask", ctx(S, slot, pen)).then(res => { merge(S, slot, res); cur = { done: false }; ok(res); }).catch(e => {
+    return new Promise(ok => call("ask", ctx(S, slot, pen)).then(res => { merge(S, slot + (res.own ? "P" : ""), res); cur = { done: false }; ok(res); }).catch(e => {
       $("panel").innerHTML = `<p class="fb bad">${esc(e.message)}</p><div class="row"><button id="lbretry">Try again</button></div>`;
       $("lbretry").onclick = () => retry();
     }));
   }
   async function answer(S, slot, raw, taken) {
-    try { return merge(S, slot, await call("answer", { ...ctx(S, slot, taken != null), raw, taken })); }
+    try { const res = await call("answer", { ...ctx(S, slot, taken != null), raw, taken }); return merge(S, slot + (res.own ? "P" : ""), res); }
     catch (e) { return { err: e.message }; }
   }
   async function timeout(S, slot, pen) {
     if (!claim()) return new Promise(() => {});
     for (let k = 0; k < 3; k++) {
-      try { return merge(S, slot, await call("timeout", ctx(S, slot, pen))); }
+      try { const res = await call("timeout", ctx(S, slot, pen)); return merge(S, slot + (res.own ? "P" : ""), res); }
       catch (e) { await new Promise(r => setTimeout(r, 1500)); }
     }
     return { i: -1, ok: false };

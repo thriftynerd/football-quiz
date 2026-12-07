@@ -1,6 +1,6 @@
 // The quiz server: /api/register, /api/ask, /api/answer, /api/timeout, /api/board.
 // Called by src/worker.js for every /api/ request. Uses the D1 database bound as DB.
-import { QUIZZES, ANSWER_SECONDS, PENALTY_SECONDS, LIMITS, match, question, validSlot, popular, reveal, canPlay, score, finished } from "./_game.js";
+import { QUIZZES, ANSWER_SECONDS, PENALTY_SECONDS, LIMITS, match, question, penQuestion, validSlot, popular, reveal, canPlay, score, finished } from "./_game.js";
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const fail = (msg, status = 400) => json({ error: msg }, status);
@@ -34,13 +34,14 @@ async function register(env, body) {
 function practice(kind, body) {
   const { quiz, day: key, slot } = body;
   if (!/^p[a-z0-9]{4,16}$/.test(key)) return fail("Bad practice key.");
-  const q = question(quiz, key, slot);
-  if (kind === "ask") return json({ p: q.p, left: body.pen ? PENALTY_SECONDS : ANSWER_SECONDS, ...reveal(q, [], false) });
-  if (kind === "timeout") return json({ i: -1, ok: false, ...reveal(q, [], true) });
+  const pq = body.pen ? penQuestion(quiz, key, slot) : null, own = pq ? { own: true } : {};
+  const q = pq || question(quiz, key, slot);
+  if (kind === "ask") return json({ p: q.p, left: body.pen ? PENALTY_SECONDS : ANSWER_SECONDS, ...own, ...reveal(q, [], false) });
+  if (kind === "timeout") return json({ i: -1, ok: false, ...own, ...reveal(q, [], true) });
   const m = match(q, body.raw);
   if (m.err) return json({ err: m.err });
-  if (body.pen && m.i === body.taken) return json({ err: "You already said that one." });
-  return json({ i: m.i, ok: true, ...reveal(q, [m.i], true) });
+  if (body.pen && !pq && m.i === body.taken) return json({ err: "You already said that one." });
+  return json({ i: m.i, ok: true, ...own, ...reveal(q, [m.i], true) });
 }
 
 async function play(kind, env, req, body) {
@@ -84,21 +85,24 @@ async function play(kind, env, req, body) {
     }
   } else {
     if (!ko || s.i === undefined || s.i < 0 || !popular(q, s.i)) return fail("No penalties here.", 409);
+    // The shootout's own question (pq), or the tie's question again on a quiz without a pens bank.
+    const pq = penQuestion(quiz, day, slot), PQ = pq || q, own = pq ? { own: true } : {};
+    const shown = extra => pq ? [...(s.pi !== undefined ? [s.pi] : []), ...extra] : [s.i, ...(s.pi !== undefined ? [s.pi] : []), ...extra];
     if (s.pt === undefined) { s.pt = now; save(); }
     if (s.pw === undefined && over(s.pt, PENALTY_SECONDS)) { s.pw = false; save(); }
     const left = Math.max(0, PENALTY_SECONDS - (now - s.pt) / 1000);
     if (s.pw !== undefined && kind !== "timeout") {
-      out = kind === "ask" ? { p: q.p, prev: s.pw } : { late: !s.pw, ok: s.pw };
-      Object.assign(out, reveal(q, [s.i], true));
-    } else if (kind === "ask") out = { p: q.p, left, ...reveal(q, [s.i], false) };
+      out = kind === "ask" ? { p: PQ.p, prev: s.pw } : { late: !s.pw, ok: s.pw };
+      Object.assign(out, own, reveal(PQ, shown([]), true));
+    } else if (kind === "ask") out = { p: PQ.p, left, ...own, ...reveal(PQ, shown([]), false) };
     else if (kind === "timeout") {
       if (s.pw === undefined) { s.pw = false; save(); }
-      out = { ok: s.pw, ...reveal(q, [s.i], true) };
+      out = { ok: s.pw, ...own, ...reveal(PQ, shown([]), true) };
     } else {
-      const m = match(q, body.raw);
+      const m = match(PQ, body.raw);
       if (m.err) out = { err: m.err };
-      else if (m.i === s.i) out = { err: "You already said that one." };
-      else { s.pw = true; save(); out = { ok: true, ...reveal(q, [s.i, m.i], true) }; }
+      else if (!pq && m.i === s.i) out = { err: "You already said that one." };
+      else { s.pw = true; s.pi = m.i; save(); out = { ok: true, ...own, ...reveal(PQ, shown([]), true) }; }
     }
   }
   if (dirty) {

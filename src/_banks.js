@@ -101,6 +101,18 @@ draftKo:[
 {t:"M",p:"Name a club Antonio Conte has managed",a:"Chelsea,Juventus/Juve,Inter Milan/Inter,Tottenham Hotspur/Tottenham/Spurs,Napoli,Siena,Bari,Atalanta,Arezzo"},
 {t:"O",p:"Name a club Ronaldo Nazario played for",a:"Real Madrid,Barcelona/Barca,Inter Milan/Inter,PSV Eindhoven/PSV,AC Milan/Milan,Corinthians,Cruzeiro"},
 {t:"O",p:"Name a club Gareth Bale played for",a:"Real Madrid,Tottenham Hotspur/Tottenham/Spurs,Southampton,Los Angeles FC/LAFC"}
+],
+// Penalty-shootout questions (a few answers each). pens is served; draftPens waits for review.
+pens:[
+],
+draftPens:[
+{t:"F",p:"Name a scorer in the 2022 World Cup final",s:1,a:"Lionel Messi,Kylian Mbappe,Angel Di Maria"},
+{t:"F",p:"Name a scorer in the 2005 Champions League final",s:1,a:"Steven Gerrard,Paolo Maldini,Hernan Crespo,Xabi Alonso,Vladimir Smicer"},
+{t:"F",p:"Name a Manchester United scorer in the 1999 Champions League final",s:1,a:"Ole Gunnar Solskjaer,Teddy Sheringham"},
+{t:"F",p:"Name a scorer in the 2012 Champions League final",s:1,a:"Didier Drogba,Thomas Muller"},
+{t:"F",p:"Name the player who scored the winner in the 2014 World Cup final",s:1,a:"Mario Gotze"},
+{t:"F",p:"Name the player who scored the winner in the 2010 World Cup final",s:1,a:"Andres Iniesta"},
+{t:"F",p:"Name the player who scored the winner in the Euro 2016 final",s:1,a:"Eder"}
 ]
 };
 export const climb={
@@ -172,14 +184,33 @@ draftLeague:[
 {t:"E",p:"Name a Wrexham striker from the 1990s",s:1,a:"Gary Bennett,Steve Watkin,Karl Connolly,Chris Armstrong,Lee Jones,Andy Preece,Steve Morris,Ian Griffiths,Steve Pugh"},
 {t:"E",p:"Name a Wrexham striker from the 2000s",s:1,a:"Andy Morrell,Juan Ugarte,Lee Trundle,Hector Sam,Chris Llewellyn,Michael Proctor,Neil Roberts,Marc Williams,Drewe Broughton,Craig Faulconbridge"},
 {t:"F",p:"Name a Wrexham player in the 2005 Football League Trophy final win over Southend",s:1,a:"Ben Foster,Juan Ugarte,Darren Ferguson,Carlos Edwards,Dennis Lawrence,Chris Llewellyn,Andy Holt,Mark Jones,Craig Morgan,Steve Roberts/Stephen Roberts,Matt Crowell,Shaun Pejic,Danny Williams,Dean Bennett"},
-{t:"R",p:"Name a club Wrexham beat in the 2025–26 Championship",a:"Sheffield United/Sheff Utd,Ipswich Town/Ipswich,Coventry City/Coventry,Swansea City/Swansea,Norwich City/Norwich,Derby County/Derby,Blackburn Rovers/Blackburn,Queens Park Rangers/QPR,Sheffield Wednesday/Sheff Wed,Stoke City/Stoke,Portsmouth,Preston North End/Preston,Bristol City,Millwall,Charlton Athletic/Charlton,Oxford United/Oxford"}
+{t:"R",p:"Name a club Wrexham beat in the 2025–26 Championship",a:"Sheffield United/Sheff Utd,Ipswich Town/Ipswich,Coventry City/Coventry,Swansea City/Swansea,Norwich City/Norwich,Derby County/Derby,Blackburn Rovers/Blackburn,Queens Park Rangers/QPR,Sheffield Wednesday/Sheff Wed,Stoke City/Stoke,Portsmouth,Preston North End/Preston,Bristol City,Millwall,Charlton Athletic/Charlton,Oxford United/Oxford"},
+{t:"C",p:"Name a club Wrexham have beaten in 2026–27 (competitive games up to 6 December)",a:"Preston North End/Preston,Southampton,Middlesbrough/Boro,Millwall,Portsmouth,Lincoln City/Lincoln"},
+{t:"C",p:"Name a club Wrexham kept a clean sheet against in 2026–27 (competitive games up to 6 December)",a:"Middlesbrough/Boro,Millwall,Portsmouth,Swansea City/Swansea,Lincoln City/Lincoln"},
+{t:"T",p:"Name a club that finished in the top seven of the 2025–26 Championship, apart from Wrexham",a:"Coventry City/Coventry,Ipswich Town/Ipswich,Southampton,Middlesbrough/Boro,Hull City/Hull,Millwall"},
+{t:"T",p:"Name a club that finished in the top seven of 2024–25 League One, apart from Wrexham",a:"Birmingham City/Birmingham,Charlton Athletic/Charlton,Stockport County/Stockport,Reading,Wycombe Wanderers/Wycombe,Leyton Orient/Orient"},
+{t:"T",p:"Name a club that finished in the top seven of 2023–24 League Two, apart from Wrexham",a:"Stockport County/Stockport,Mansfield Town/Mansfield,Milton Keynes Dons/MK Dons,Crawley Town/Crawley,Doncaster Rovers/Doncaster,Crewe Alexandra/Crewe"},
+{t:"T",p:"Name a club that finished in the top seven of the 2022–23 National League, apart from Wrexham",a:"Notts County,Chesterfield,Woking,Barnet,Bromley,Boreham Wood"}
 ],
 draftKo:[
 {t:"R",p:"Name a club Wrexham beat in the 1977–78 FA Cup, when they reached the quarter-finals",a:"Newcastle United/Newcastle,Blyth Spartans/Blyth,Bristol City,Preston North End/Preston,Burton Albion/Burton"},
 {t:"R",p:"Name a club Wrexham beat in the 1977–78 League Cup before losing to Liverpool in the quarter-finals",a:"Charlton Athletic/Charlton,Bristol City,Swindon Town/Swindon,Stockport County/Stockport"},
-{t:"F",p:"Name a Wrexham scorer in the 2005 Football League Trophy final",s:1,a:"Juan Ugarte,Darren Ferguson"},
 {t:"F",p:"Name a Wrexham player who scored, in the match or the shootout, in the 2013 FA Trophy final",s:1,a:"Kevin Thornton,Danny Wright,Johnny Hunt,Chris Westwood,Adrian Cieslewicz"},
-{t:"R",p:"Name a club Wrexham knocked out of the 2025–26 League Cup",a:"Preston North End/Preston,Hull City/Hull,Reading"}
+{t:"R",p:"Name a club Wrexham knocked out of the 2025–26 League Cup",a:"Preston North End/Preston,Hull City/Hull,Reading"},
+{t:"X",p:"Name a club Wrexham have played on a summer tour since 2023",a:"Manchester United/Man United/Man Utd,Chelsea,Liverpool,Leeds United/Leeds,Sunderland,Bournemouth/AFC Bournemouth,Vancouver Whitecaps/Vancouver,LA Galaxy II/LA Galaxy/Galaxy,Philadelphia Union II/Philadelphia Union/Union,Melbourne Victory,Sydney FC/Sydney,Wellington Phoenix/Wellington"},
+{t:"X",p:"Name a city where Wrexham have played on a summer tour since 2023",a:"New York/New York City/NYC/Bronx,Philadelphia/Chester,San Diego,Los Angeles/LA/Carson,Sydney,Melbourne,Vancouver,Tampa,Wellington,Santa Clara,Santa Barbara,Chapel Hill"}
+],
+// Penalty-shootout questions (a few answers each). pens is served; draftPens waits for review.
+pens:[
+],
+draftPens:[
+{t:"F",p:"Name a Wrexham scorer in the 2005 Football League Trophy final",s:1,a:"Juan Ugarte,Darren Ferguson"},
+{t:"X",p:"Name a Hollywood star who bought Wrexham in 2021",s:1,a:"Ryan Reynolds,Rob McElhenney"},
+{t:"X",p:"Name the goalkeeper who saved a stoppage-time penalty against Notts County in April 2023",s:1,a:"Ben Foster"},
+{t:"R",p:"Name a club Wrexham beat in the 1975–76 Cup Winners' Cup",a:"Djurgarden/Djurgardens IF,Stal Rzeszow"},
+{t:"H",p:"Name Wrexham's record appearance maker",s:1,a:"Arfon Griffiths"},
+{t:"X",p:"Name the player Wrexham paid a club-record fee for in 2025",s:1,a:"Nathan Broadhead"},
+{t:"T",p:"Name the club that finished above Wrexham in 2024–25 League One",a:"Birmingham City/Birmingham"}
 ],
 };
 export const nilsatis={
@@ -264,11 +295,25 @@ draftLeague:[
 {t:"S",p:"Name an Everton goalscorer in 2024–25",s:1,a:"Iliman Ndiaye,Beto,Dwight McNeil,Abdoulaye Doucoure,Dominic Calvert-Lewin,Michael Keane,Jake O'Brien,Charly Alcaraz/Carlos Alcaraz,James Tarkowski,Ashley Young,Vitaliy Mykolenko,Jack Harrison,Orel Mangala"},
 {t:"E",p:"Name an Everton midfielder or winger from the 1990s",s:1,a:"Graham Stuart,Andrei Kanchelskis,Anders Limpar,Barry Horne,John Ebbrell,Joe Parkinson,Gary Speed,Nick Barmby,Kevin Sheedy,John Collins,Olivier Dacourt,Don Hutchison,Vinny Samways,Tony Grant,Peter Beagrie,Pat Nevin,Mark Ward,Robert Warzycha,Ray Atteveld,Scot Gemmill,Claus Thomsen"},
 {t:"E",p:"Name an Everton striker from the 2000s",s:1,a:"Wayne Rooney,Duncan Ferguson,Yakubu,Louis Saha,Kevin Campbell,Andrew Johnson/Andy Johnson,James Beattie,Tomasz Radzinski,Marcus Bent,Victor Anichebe,James Vaughan,Brian McBride,Francis Jeffers,Jo,Nick Chadwick,Joe-Max Moore"},
-{t:"E",p:"Name an Everton defender from the 2010s",s:1,a:"Leighton Baines,Phil Jagielka,Seamus Coleman,John Stones,Sylvain Distin,Ashley Williams,Michael Keane,Lucas Digne,Yerry Mina,Kurt Zouma,Mason Holgate,Tony Hibbert,John Heitinga,Phil Neville,Ramiro Funes Mori,Bryan Oviedo,Antolin Alcaraz,Jonjoe Kenny,Cuco Martina,Matthew Pennington"}
+{t:"E",p:"Name an Everton defender from the 2010s",s:1,a:"Leighton Baines,Phil Jagielka,Seamus Coleman,John Stones,Sylvain Distin,Ashley Williams,Michael Keane,Lucas Digne,Yerry Mina,Kurt Zouma,Mason Holgate,Tony Hibbert,John Heitinga,Phil Neville,Ramiro Funes Mori,Bryan Oviedo,Antolin Alcaraz,Jonjoe Kenny,Cuco Martina,Matthew Pennington"},
+{t:"C",p:"Name a club Everton have beaten in 2026–27 (all competitions, up to 6 December)",a:"Newcastle United/Newcastle,Crystal Palace/Palace,Wolverhampton Wanderers/Wolves,Ipswich Town/Ipswich,Coventry City/Coventry,Preston North End/Preston"},
+{t:"C",p:"Name a club Everton kept a clean sheet against in 2026–27 (all competitions, up to 6 December)",a:"Crystal Palace/Palace,Tottenham Hotspur/Tottenham/Spurs,Newcastle United/Newcastle,Wolverhampton Wanderers/Wolves,Ipswich Town/Ipswich,Preston North End/Preston"},
+{t:"T",p:"Name a club that finished above Everton in the 2025–26 Premier League",a:"Arsenal,Manchester City/Man City,Liverpool,Manchester United/Man United/Man Utd,Aston Villa/Villa,Chelsea,Newcastle United/Newcastle,Brighton and Hove Albion/Brighton,Bournemouth/AFC Bournemouth,Sunderland,Brentford,Fulham"}
 ],
 draftKo:[
 {t:"O",p:"Name a club Dixie Dean played for",a:"Everton,Tranmere Rovers/Tranmere,Notts County,Sligo Rovers/Sligo,Hurst"},
 {t:"M",p:"Name a club Howard Kendall managed",a:"Everton,Manchester City/Man City,Athletic Club/Athletic Bilbao/Bilbao,Blackburn Rovers/Blackburn,Notts County,Sheffield United/Sheff Utd,Xanthi,Ethnikos Piraeus/Ethnikos"}
+],
+// Penalty-shootout questions (a few answers each). pens is served; draftPens waits for review.
+pens:[
+],
+draftPens:[
+{t:"F",p:"Name the Everton scorer in the 1995 FA Cup final",s:1,a:"Paul Rideout"},
+{t:"F",p:"Name an Everton scorer in the 1984 FA Cup final",s:1,a:"Graeme Sharp,Andy Gray"},
+{t:"F",p:"Name an Everton scorer in the 1966 FA Cup final",s:1,a:"Mike Trebilcock,Derek Temple"},
+{t:"F",p:"Name the club Everton beat in the 1966 FA Cup final",a:"Sheffield Wednesday/Sheff Wed"},
+{t:"F",p:"Name the club Everton beat in the 1984 FA Cup final",a:"Watford"},
+{t:"F",p:"Name the club Everton beat in the 1985 Cup Winners' Cup final",a:"Rapid Vienna/Rapid Wien"}
 ]
 };
 export const bluemoon={
@@ -347,14 +392,29 @@ draftLeague:[
 {t:"S",p:"Name a City goalscorer in 2008–09",s:1,a:"Robinho,Stephen Ireland,Felipe Caicedo,Elano,Shaun Wright-Phillips,Craig Bellamy,Daniel Sturridge,Benjani,Jo,Gelson Fernandes,Nedum Onuoha,Martin Petrov,Valeri Bojinov,Vedran Corluka,Richard Dunne,Ched Evans,Javier Garrido,Dietmar Hamann,Vincent Kompany,Micah Richards,Darius Vassell,Pablo Zabaleta"},
 {t:"E",p:"Name a City midfielder from the 1990s",s:1,a:"Georgi Kinkladze,Garry Flitcroft,Steve McMahon,Peter Reid,Nicky Summerbee,Kevin Horlock,Steve Lomas,Gerry Creaney,Ian Brightwell,David White,Fitzroy Simpson,Michael Brown,Jamie Pollock,Jeff Whitley,Peter Beagrie,Terry Cooke,Gary Megson"},
 {t:"E",p:"Name a City defender from the 2000s",s:1,a:"Richard Dunne,Sylvain Distin,Micah Richards,Nedum Onuoha,Vincent Kompany,Pablo Zabaleta,Stephen Jordan,Danny Mills,Ben Thatcher,Michael Ball,David Sommeil,Steve Howey,Richard Jobson,Vedran Corluka,Javier Garrido,Wayne Bridge,Joleon Lescott,Kolo Toure,Tal Ben Haim"},
-{t:"E",p:"Name a City striker from the 2000s",s:1,a:"Shaun Goater,Robbie Fowler,Nicolas Anelka,Darius Vassell,Paulo Wanchope,Jon Macken,Andy Cole,Jo,Benjani,Robinho,Craig Bellamy,Carlos Tevez,Emmanuel Adebayor,Roque Santa Cruz,Rolando Bianchi,Daniel Sturridge,Georgios Samaras,Felipe Caicedo,Bernardo Corradi,Paul Dickov"}
+{t:"E",p:"Name a City striker from the 2000s",s:1,a:"Shaun Goater,Robbie Fowler,Nicolas Anelka,Darius Vassell,Paulo Wanchope,Jon Macken,Andy Cole,Jo,Benjani,Robinho,Craig Bellamy,Carlos Tevez,Emmanuel Adebayor,Roque Santa Cruz,Rolando Bianchi,Daniel Sturridge,Georgios Samaras,Felipe Caicedo,Bernardo Corradi,Paul Dickov"},
+{t:"C",p:"Name a club City have beaten in 2026–27 (all competitions, up to 6 December)",a:"Liverpool,Manchester United/Man United/Man Utd,Crystal Palace/Palace,Bournemouth/AFC Bournemouth,Sunderland,Leeds United/Leeds,Ipswich Town/Ipswich,Coventry City/Coventry,Porto/FC Porto,RB Leipzig/Leipzig,Norwich City/Norwich,AEK Athens/AEK"},
+{t:"C",p:"Name a club City kept a clean sheet against in 2026–27 (all competitions, up to 6 December)",a:"Liverpool,Manchester United/Man United/Man Utd,Leeds United/Leeds,Coventry City/Coventry,Porto/FC Porto,Norwich City/Norwich"},
+{t:"T",p:"Name a club that finished in the top seven of the 2025–26 Premier League, apart from City",a:"Arsenal,Manchester United/Man United/Man Utd,Liverpool,Aston Villa/Villa,Bournemouth/AFC Bournemouth,Sunderland"},
+{t:"H",p:"Name a City player who won the Premier League Golden Boot",s:1,a:"Erling Haaland,Sergio Aguero,Carlos Tevez"}
 ],
 draftKo:[
 {t:"R",p:"Name a club City beat in the 2022–23 FA Cup",a:"Manchester United/Man United/Man Utd,Arsenal,Chelsea,Sheffield United/Sheff Utd,Burnley,Bristol City"},
-{t:"F",p:"Name a City scorer in the 1999 play-off final against Gillingham",s:1,a:"Paul Dickov,Kevin Horlock"},
 {t:"R",p:"Name a club City played in the 2023–24 Champions League",a:"Real Madrid,RB Leipzig/Leipzig,Copenhagen/FC Copenhagen,Young Boys/BSC Young Boys,Red Star Belgrade/Red Star/Crvena Zvezda"},
 {t:"R",p:"Name a club City played in the 2020–21 Champions League",a:"Chelsea,Paris Saint-Germain/PSG,Borussia Dortmund/Dortmund/BVB,Borussia Monchengladbach/Gladbach,Porto/FC Porto,Marseille/Olympique de Marseille,Olympiacos"},
 {t:"F",p:"Name a City starter in the 2023 Champions League final",s:1,a:"Erling Haaland,Kevin De Bruyne,Rodri,Ederson,Ruben Dias,Bernardo Silva,Jack Grealish,John Stones,Ilkay Gundogan,Manuel Akanji,Nathan Ake"}
+],
+// Penalty-shootout questions (a few answers each). pens is served; draftPens waits for review.
+pens:[
+],
+draftPens:[
+{t:"F",p:"Name a City scorer in the 1999 play-off final against Gillingham",s:1,a:"Paul Dickov,Kevin Horlock"},
+{t:"F",p:"Name the City scorer in the 2023 Champions League final",s:1,a:"Rodri"},
+{t:"F",p:"Name the City scorer in the 2011 FA Cup final",s:1,a:"Yaya Toure"},
+{t:"F",p:"Name a City scorer in the 1970 Cup Winners' Cup final",s:1,a:"Francis Lee/Franny Lee,Neil Young"},
+{t:"F",p:"Name a City scorer in the 2014 League Cup final win over Sunderland",s:1,a:"Yaya Toure,Samir Nasri,Jesus Navas"},
+{t:"F",p:"Name the club City beat in the 2023 Champions League final",a:"Inter Milan/Inter/Internazionale"},
+{t:"F",p:"Name the club City beat in the 2011 FA Cup final",a:"Stoke City/Stoke"}
 ]
 };
 export const dosacero={
@@ -426,5 +486,17 @@ draftLeague:[
 ],
 draftKo:[
 {t:"M",p:"Name a team Gregg Berhalter has managed",a:"USA/United States/USMNT,Columbus Crew/Columbus,Chicago Fire/Chicago,Hammarby"}
+],
+// Penalty-shootout questions (a few answers each). pens is served; draftPens waits for review.
+pens:[
+],
+draftPens:[
+{t:"F",p:"Name the US scorer in the 1–0 win over England at the 1950 World Cup",s:1,a:"Joe Gaetjens"},
+{t:"F",p:"Name the US scorer of the stoppage-time winner against Algeria at the 2010 World Cup",s:1,a:"Landon Donovan"},
+{t:"F",p:"Name a US scorer in the 2–1 win over Ghana at the 2014 World Cup",s:1,a:"Clint Dempsey,John Brooks"},
+{t:"F",p:"Name a US scorer in the 2–0 win over Mexico at the 2002 World Cup",s:1,a:"Brian McBride,Landon Donovan"},
+{t:"F",p:"Name a US scorer in the 2021 Nations League final win over Mexico",s:1,a:"Christian Pulisic,Gio Reyna/Giovanni Reyna,Weston McKennie"},
+{t:"F",p:"Name the US scorer in the 2021 Gold Cup final",s:1,a:"Miles Robinson"},
+{t:"F",p:"Name a US scorer in the 2009 Confederations Cup final against Brazil",s:1,a:"Clint Dempsey,Landon Donovan"}
 ]
 };
