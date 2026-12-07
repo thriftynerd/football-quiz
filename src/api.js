@@ -16,12 +16,9 @@ async function player(env, req) {
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const utcDays = d => Math.round(Date.parse(d + "T00:00:00Z") / 864e5);
-// A player's "today" is their local date, which is at most a day either side of UTC.
-function dayOk(day) {
-  if (!DAY.test(day) || isNaN(Date.parse(day + "T00:00:00Z"))) return false;
-  return Math.abs(utcDays(day) - Math.floor(Date.now() / 864e5)) <= 1;
-}
+// Everyone's day changes at midnight UK time (Wrexham time).
+const ukToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const prevDay = k => { const [y, m, d] = k.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10); };
 
 async function register(env, body) {
   const name = String(body.name || "").trim().replace(/\s+/g, " ");
@@ -50,11 +47,14 @@ async function play(kind, env, req, body) {
   const { quiz, day, slot, pen } = body;
   if (!QUIZZES[quiz] || !validSlot(quiz, slot || "")) return fail("Unknown quiz or question.");
   if (body.practice) return practice(kind, body);
-  if (!dayOk(day)) return fail("That's not today's quiz. Reload the page.");
+  const now0 = ukToday();
+  if (!DAY.test(day || "") || (day !== now0 && day !== prevDay(now0))) return fail("That's not today's quiz. Reload the page.");
   const me = await player(env, req);
   if (!me) return fail("Pick a name to play today's quiz.", 401);
 
   const row = await env.DB.prepare("SELECT state FROM runs WHERE player_id = ? AND quiz = ? AND day = ?").bind(me.id, quiz, day).first();
+  // Just past midnight, you can finish a season you'd started, but not begin yesterday's.
+  if (day !== now0 && !row) return fail("A new day has started. Reload the page for today's quiz.", 409);
   const st = row ? JSON.parse(row.state) : { s: {} };
   if (!canPlay(quiz, day, st, slot)) return fail("That question isn't open for you.", 409);
   const q = question(quiz, day, slot), now = Date.now();
