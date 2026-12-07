@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purple Ocean: Suga Edition | Daily Suga and Agust D Quiz</title>
+<meta name="claude:search" content="A daily Suga and Agust D trivia quiz played as a world tour. Each day everyone gets the same seven open questions about Suga of BTS, one per tour city, and rarer correct answers make for bigger nights. Keep three hearts of energy to finish all seven cities. Night-purple stage with a shareable emoji result.">
+<meta name="description" content="A free daily Suga quiz for ARMY, played as a world tour. Seven cities, seven questions on Suga and Agust D, and the rarer your answer, the bigger the night. Keep your energy up and see how far you get. New tour every day.">
+<meta property="og:title" content="Purple Ocean: Suga Edition">
+<meta property="og:description" content="Seven cities, seven Suga questions. The rarer your answer, the bigger the night.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232a1a55'/%3E%3Cpath d='M50 80C18 58 22 30 38 28c6-1 10 3 12 8 2-5 6-9 12-8 16 2 20 30-12 52z' fill='%23b79cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../tour.css">
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Purple <span>Ocean</span></h1><span class="meta" id="meta"></span></div><div class="tally"><div><b class="hearts" id="hearts" role="img"></b><span>Energy</span></div><div><b id="cities">0</b><span>Cities</span></div><div><b id="stk">0</b><span>Streak</span></div></div></header>
+<section class="route" aria-label="Your tour route"><div class="bh"><span>The world tour</span><span id="route"></span></div><div class="tiles" id="tiles"></div></section>
+<section class="panel" id="panel" aria-live="polite"></section>
+<p class="note">Also play the <a href="../">all-member edition</a>. A fan-made quiz, not affiliated with BTS, BigHit Music or HYBE.</p>
+</div>
+<script>
+window.TOUR={
+id:"suga",
+edition:"Suga",
+intro:"Yoongi's out of service and back on stage for ARIRANG. Seven cities, seven nights, all Suga. See how far the tour goes.",
+// Answers run from the one we guess most ARMY give to the rarest. Aliases after "/".
+questions:[
+{p:"Name a song from D-Day, Agust D's 2023 album",a:"Haegeum,People Pt. 2/People Pt 2/People Part 2,Amygdala,D-Day/D Day,Snooze,Life Goes On,Huh?!/Huh,SDL/Sdl,Polar Night,Interlude: Dawn/Dawn"},
+{p:"Name a song from D-2, Agust D's 2020 mixtape",a:"Daechwita,Moonlight,People,Burn It,Strange,Dear My Friend,Honsool,28,What Do You Think?/What Do You Think,Interlude: Set Me Free/Set Me Free"},
+{p:"Name a song from Agust D, the 2016 mixtape",a:"Agust D,Give It to Me,The Last,So Far Away,Tony Montana,724148,Intro: Dt sugA/Dt Suga,140503 at Dawn/140503"},
+{p:"Name a Suga solo track on a BTS album",a:"Interlude: Shadow/Shadow,Trivia: Seesaw/Seesaw,First Love,Intro: Never Mind/Never Mind,Intro: The Most Beautiful Moment in Life/The Most Beautiful Moment in Life"},
+{p:"Name an artist outside BTS who has released a song with Suga",a:"IU,Halsey,Psy,Juice WRLD/Juice World,Max,Ryuichi Sakamoto/Sakamoto,Suran,Lee So-ra/Lee Sora,Woosung,Kim Jong-wan/Kim Jongwan,NiiHWA/Niihwa,Yankie"},
+{p:"Name another artist's song that features Suga",a:"That That,Eight,Suga's Interlude/Sugas Interlude,Lilith,Blueberry Eyes,Girl of My Dreams,Song Request"},
+{p:"Name a song Suga produced or co-produced for another artist",a:"That That,Eight,Wine,We Don't Talk Together/We Dont Talk Together,Song Request"},
+{p:"Name a city on Suga's 2023 D-Day solo tour",a:"Seoul,Los Angeles/LA/Inglewood,New York/Elmont/Long Island,Chicago/Rosemont,Singapore,Jakarta/Banten/Tangerang,Bangkok/Pak Kret,Oakland/San Francisco/Bay Area,Yokohama,Newark/New Jersey"},
+{p:"Name a song from the D-Day tour setlist",a:"Haegeum,Daechwita,People Pt. 2/People Pt 2,Agust D,Amygdala,Give It to Me,The Last,Moonlight,D-Day/D Day,People,Burn It,Snooze,SDL,Polar Night,Intro: Never Mind/Never Mind"},
+{p:"Name one of Suga's names or nicknames",a:"Agust D,Min Yoongi/Yoongi/Min Yoon-gi,Min PD/Min Producer,Lil Meow Meow,Gloss"},
+{p:"Name something Suga has said his stage names come from",a:"Shooting guard/Basketball,Daegu Town/DT/D Town/Daegu,Suga backwards/Agus/Backwards,Sugar Ray Leonard/Sugar Ray"},
+{p:"Name a Suga solo project that isn't an album",a:"Suchwita,SUGA: Road to D-Day/Road to D-Day,D-Day Tour/Agust D Tour/D Day Tour,Agust D Tour D-Day: The Movie/D-Day The Movie/D Day the Movie,Agust D Radio"},
+{p:"Name a year Suga released a solo album or mixtape",a:"2023,2020,2016"},
+{p:"Name a track where Suga raps with RM or J-Hope but not the whole group",a:"UGH!/Ugh,Ddaeng,Outro: Tear/Tear,Respect,Huh?!/Huh,Strange,BTS Cypher 4/Cypher 4,Cypher Pt. 3: Killer/Cypher Pt 3/Cypher 3,Cypher Pt. 2: Triptych/Cypher Pt 2/Cypher 2,BTS Cypher Pt. 1/Cypher Pt 1/Cypher 1"},
+{p:"Name a song on ARIRANG, the 2026 BTS album",a:"SWIM,Hooligan,Body to Body,Merry Go Round,NORMAL,Aliens,FYA,Into the Sun,Please,One More Night,2.0/2 0/Two Point O,Like Animals,they don't know 'bout us/They Dont Know Bout Us/They Dont Know About Us,No. 29/No 29/Number 29"},
+{p:"Name a city on the ARIRANG world tour",a:"Las Vegas,Los Angeles/LA/Inglewood,Tokyo,London,Paris/Saint-Denis,New Jersey/East Rutherford/New York,Busan,Goyang,Mexico City,Madrid,Chicago,Toronto,Singapore,Bangkok,Sydney,Melbourne,Jakarta,Sao Paulo,Munich,Foxborough/Boston,Arlington/Dallas,Tampa,Hong Kong,Manila/Bocaue/Bulacan,Kuala Lumpur,Bogota,Lima,Santiago,Buenos Aires/La Plata,Brussels,Baltimore,Stanford/San Francisco/Bay Area,Kaohsiung,El Paso"},
+{p:"Name a BTS song that hit No. 1 on the Billboard Hot 100",a:"Dynamite,Butter,SWIM,Permission to Dance,My Universe,Life Goes On,Savage Love"}
+]};
+</script>
+<script src="../tour.js"></script>
+</body>
+</html>
