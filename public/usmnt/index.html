@@ -128,7 +128,7 @@ const fresh=(key,practice)=>{const r=rng(hash("dosacero"+key));return{mode:"star
 let S=fresh(today(),false),timerId=null;
 const $=id=>document.getElementById(id);
 const pts=()=>S.lres.reduce((a,r)=>a+(r.o==="W"?3:r.o==="D"?1:0),0);
-const NL=k=>!/^\d{4}-\d{2}-\d{2}$/.test(k)||k>="2026-12-09"?8:10;// league matchdays: 8 a day from 9 Dec 2026
+const NL=k=>!/^\d{4}-\d{2}-\d{2}$/.test(k)||k>="2026-12-07"?8:10;// league matchdays: 8 a day from 7 Dec 2026
 const position10=p=>p>=25?1:p>=22?2:p>=19?3:p>=16?4:p>=11?5:6;
 const position=p=>position10(NL(S.key)===8?Math.round(p*1.25):p); // CONCACAF final round of six, top three qualify
 const QUAL=3;

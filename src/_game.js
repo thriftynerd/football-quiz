@@ -10,8 +10,8 @@ const GRACE = 3; // extra seconds allowed for slow connections
 // seed: the word each page used to pick the day's questions (kept so sets don't change).
 // pos: points to league position. ko: positions that reach the knockouts.
 // koCount: number of knockout ties. autoUp: positions that skip the knockouts but count as a full run.
-// League questions per day: 10 until 8 Dec 2026, then 8 (practice seasons too).
-const SHORT_FROM = { deeprun: "2026-12-09", climb: "2026-12-09", nilsatis: "2026-12-09", bluemoon: "2026-12-09", dosacero: "2026-12-09" };
+// League questions per day: 10 before 7 Dec 2026, then 8 (practice seasons too).
+const SHORT_FROM = { deeprun: "2026-12-07", climb: "2026-12-07", nilsatis: "2026-12-07", bluemoon: "2026-12-07", dosacero: "2026-12-07" };
 export const leagueN = (quiz, key) => SHORT_FROM[quiz] && (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key >= SHORT_FROM[quiz]) ? 8 : 10;
 // League position for a points total; 8-question seasons scale points up to the 10-question table (x1.25), as the pages do.
 export const position = (quiz, key, p) => QUIZZES[quiz].pos(leagueN(quiz, key) === 8 ? Math.round(p * 1.25) : p);

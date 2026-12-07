@@ -128,7 +128,7 @@ const fresh=(key,practice)=>{const r=rng(hash("bluemoon"+key));return{mode:"star
 let S=fresh(today(),false),timerId=null;
 const $=id=>document.getElementById(id);
 const pts=()=>S.lres.reduce((a,r)=>a+(r.o==="W"?3:r.o==="D"?1:0),0);
-const NL=k=>!/^\d{4}-\d{2}-\d{2}$/.test(k)||k>="2026-12-09"?8:10;// league matchdays: 8 a day from 9 Dec 2026
+const NL=k=>!/^\d{4}-\d{2}-\d{2}$/.test(k)||k>="2026-12-07"?8:10;// league matchdays: 8 a day from 7 Dec 2026
 const position10=p=>p>=27?1:p>=25?2:p>=22?3:p>=20?4:p>=18?5:p>=16?7:p>=14?9:p>=12?11:p>=10?14:p>=8?16:p>=5?18:20;
 const position=p=>position10(NL(S.key)===8?Math.round(p*1.25):p);
 const ord=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
