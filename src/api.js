@@ -45,7 +45,7 @@ function practice(kind, body) {
 
 async function play(kind, env, req, body) {
   const { quiz, day, slot, pen } = body;
-  if (!QUIZZES[quiz] || !validSlot(quiz, slot || "")) return fail("Unknown quiz or question.");
+  if (!QUIZZES[quiz] || !validSlot(quiz, slot || "", body.day)) return fail("Unknown quiz or question.");
   if (body.practice) return practice(kind, body);
   const now0 = ukToday();
   if (!DAY.test(day || "") || (day !== now0 && day !== prevDay(now0))) return fail("That's not today's quiz. Reload the page.");

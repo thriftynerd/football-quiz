@@ -10,6 +10,11 @@ const GRACE = 3; // extra seconds allowed for slow connections
 // seed: the word each page used to pick the day's questions (kept so sets don't change).
 // pos: points to league position. ko: positions that reach the knockouts.
 // koCount: number of knockout ties. autoUp: positions that skip the knockouts but count as a full run.
+// League questions per day: 10 until 8 Dec 2026, then 8 (practice seasons too).
+const SHORT_FROM = { deeprun: "2026-12-09", climb: "2026-12-09", nilsatis: "2026-12-09", bluemoon: "2026-12-09", dosacero: "2026-12-09" };
+export const leagueN = (quiz, key) => SHORT_FROM[quiz] && (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key >= SHORT_FROM[quiz]) ? 8 : 10;
+// League position for a points total; 8-question seasons scale points up to the 10-question table (x1.25), as the pages do.
+export const position = (quiz, key, p) => QUIZZES[quiz].pos(leagueN(quiz, key) === 8 ? Math.round(p * 1.25) : p);
 export const QUIZZES = {
   deeprun: { seed: "set", koCount: 4, pos: p => p>=27?1:p>=24?2:p>=22?3:p>=20?4:p>=17?6:p>=14?9:p>=11?12:p>=8?15:p>=5?18:20, ko: x => x <= 4 },
   climb: { seed: "climb", koCount: 3, pos: p => p>=27?1:p>=25?2:p>=24?3:p>=23?4:p>=22?5:p>=20?6:p>=19?7:p>=17?9:p>=15?12:p>=13?15:p>=11?18:p>=9?20:p>=6?22:24, ko: x => x >= 3 && x <= 6, autoUp: x => x <= 2 },
@@ -59,9 +64,9 @@ for (const id in QUIZZES) {
   SCHED[id] = { league: build(nl, PREPPED[id].league.length, "L"), ko: build(nk, PREPPED[id].ko.length, "K") };
 }
 const dayIndex = key => Math.round((Date.parse(key + "T00:00:00Z") - Date.parse(FIRST_DAY + "T00:00:00Z")) / 864e5);
-export function dealt(sched, seed, d, per) {
+export function dealt(sched, seed, g0, per) {
   const L = sched.length, out = [], perms = {};
-  for (let g = d * per; out.length < Math.min(per, L); g++) {
+  for (let g = g0; out.length < Math.min(per, L); g++) {
     const c = Math.floor(g / L), j = g % L;
     if (c > 0 && !perms[c]) perms[c] = shuffle(L, rng(hash(seed + ":cycle" + c)));
     const q = c === 0 ? sched[j] : sched[perms[c][j]];
@@ -71,17 +76,19 @@ export function dealt(sched, seed, d, per) {
 }
 export function questionSet(quiz, key) {
   const c = QUIZZES[quiz], b = PREPPED[quiz];
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) { const r = rng(hash(c.seed + key)); return { lq: shuffle(b.league.length, r).slice(0, 10), kq: shuffle(b.ko.length, r).slice(0, c.koCount) }; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) { const r = rng(hash(c.seed + key)); return { lq: shuffle(b.league.length, r).slice(0, leagueN(quiz, key)), kq: shuffle(b.ko.length, r).slice(0, c.koCount) }; }
   if (key < FIRST_DAY) return legacySet(quiz, key, ...LEGACY_N[quiz]);
   const d = dayIndex(key);
-  return { lq: dealt(SCHED[quiz].league, c.seed + ":L", d, 10), kq: dealt(SCHED[quiz].ko, c.seed + ":K", d, c.koCount) };
+  // League start position: sum of earlier days' counts (10 a day, 8 a day once a quiz switches).
+  let g0 = 0; for (let i = 0; i < d; i++) g0 += leagueN(quiz, new Date(Date.parse(FIRST_DAY + "T00:00:00Z") + i * 864e5).toISOString().slice(0, 10));
+  return { lq: dealt(SCHED[quiz].league, c.seed + ":L", g0, leagueN(quiz, key)), kq: dealt(SCHED[quiz].ko, c.seed + ":K", d * c.koCount, c.koCount) };
 }
-export const freshDays = quiz => ({ league: Math.floor(SCHED[quiz].league.length / 10), ko: Math.floor(SCHED[quiz].ko.length / QUIZZES[quiz].koCount) });
+export const freshDays = quiz => ({ league: Math.floor(SCHED[quiz].league.length / (SHORT_FROM[quiz] ? 8 : 10)), ko: Math.floor(SCHED[quiz].ko.length / QUIZZES[quiz].koCount) });
 export function question(quiz, key, slot) {
   const set = questionSet(quiz, key), n = +slot.slice(1);
   return slot[0] === "L" ? PREPPED[quiz].league[set.lq[n]] : PREPPED[quiz].ko[set.kq[n]];
 }
-export const validSlot = (quiz, slot) => /^L[0-9]$/.test(slot) || (new RegExp(`^K[0-${QUIZZES[quiz].koCount - 1}]$`)).test(slot);
+export const validSlot = (quiz, slot, key) => (/^L[0-9]$/.test(slot) && +slot.slice(1) < leagueN(quiz, String(key))) || (new RegExp(`^K[0-${QUIZZES[quiz].koCount - 1}]$`)).test(slot);
 
 const share = (q, i) => q.items.length > 1 ? i / (q.items.length - 1) : 1;
 export const popular = (q, i) => share(q, i) < .34;
@@ -96,7 +103,7 @@ export function reveal(q, idx, finished) {
 // state.s[slot] = {t: served at (ms), i: answer index or -1, pt: penalty started, pw: won penalty (true/false)}
 export function leaguePoints(quiz, key, st) {
   let pts = 0, done = 0;
-  for (let n = 0; n < 10; n++) {
+  for (let n = 0, N = leagueN(quiz, key); n < N; n++) {
     const s = st.s["L" + n]; if (!s || s.i === undefined) continue; done++;
     if (s.i < 0) continue; pts += popular(question(quiz, key, "L" + n), s.i) ? 1 : 3;
   }
@@ -113,8 +120,8 @@ export function koResult(quiz, key, st, n) {
 export function canPlay(quiz, key, st, slot) {
   const n = +slot.slice(1);
   if (slot[0] === "L") return n === 0 || (st.s["L" + (n - 1)] && st.s["L" + (n - 1)].i !== undefined);
-  const lp = leaguePoints(quiz, key, st); if (lp.done < 10) return false;
-  if (!QUIZZES[quiz].ko(QUIZZES[quiz].pos(lp.pts))) return false;
+  const lp = leaguePoints(quiz, key, st); if (lp.done < leagueN(quiz, key)) return false;
+  if (!QUIZZES[quiz].ko(position(quiz, key, lp.pts))) return false;
   for (let k = 0; k < n; k++) if (koResult(quiz, key, st, k) !== "W") return false;
   return true;
 }
@@ -122,14 +129,14 @@ export function canPlay(quiz, key, st, slot) {
 export function score(quiz, key, st) {
   const c = QUIZZES[quiz], lp = leaguePoints(quiz, key, st);
   let s = lp.pts;
-  if (lp.done === 10 && c.autoUp && c.autoUp(c.pos(lp.pts))) return s + 3 * c.koCount;
+  if (lp.done === leagueN(quiz, key) && c.autoUp && c.autoUp(position(quiz, key, lp.pts))) return s + 3 * c.koCount;
   for (let k = 0; k < c.koCount; k++) if (koResult(quiz, key, st, k) === "W") s += 3; else break;
   return s;
 }
 export function finished(quiz, key, st) {
   const c = QUIZZES[quiz], lp = leaguePoints(quiz, key, st);
-  if (lp.done < 10) return false;
-  if (!c.ko(c.pos(lp.pts))) return true;
+  if (lp.done < leagueN(quiz, key)) return false;
+  if (!c.ko(position(quiz, key, lp.pts))) return true;
   for (let k = 0; k < c.koCount; k++) { const r = koResult(quiz, key, st, k); if (r !== "W") return r === "L"; }
   return true;
 }
