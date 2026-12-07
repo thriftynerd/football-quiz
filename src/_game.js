@@ -74,16 +74,54 @@ export function dealt(sched, seed, g0, per) {
   }
   return out;
 }
+// From TYPED_FROM each day is dealt with at most one question of each type (q.t in the banks:
+// S season scorer, P player from a season, E position + era, C current season, H history/records,
+// O a player's other clubs, R clubs played in a season or cup run, T league table, M managers,
+// F cup finals and famous games, X one-off specials; Deep Run also uses A awards, N nations, L leagues;
+// USMNT uses A players abroad, W 2026 World Cup). Each day walks the schedule (new questions first, then
+// the originals) and takes the first unused question of each type not yet used that day; only if that
+// can't fill the day does it allow a second question of a type. When a bank runs out, a new cycle starts
+// in a fresh seeded order. Days already dealt are pinned in _frozen.js (scripts/freeze.mjs), so
+// appending questions to a bank never changes a day that has started.
+import { FROZEN } from "./_frozen.js";
+const TYPED_FROM = "2026-12-08";
+const typeOf = (quiz, kind, i) => BANKS[quiz][kind][i].t || "?";
+const nextDay = k => new Date(Date.parse(k + "T00:00:00Z") + 864e5).toISOString().slice(0, 10);
+function pickDay(quiz, kind, st, n, types) {
+  const out = [];
+  const pass = strict => { for (const q of st.order) { if (out.length >= n) return; if (st.used.has(q) || out.includes(q)) continue;
+    const t = typeOf(quiz, kind, q); if (strict && types.has(t)) continue; out.push(q); types.add(t); } };
+  pass(true); pass(false);
+  if (out.length < n) { // bank used up: new cycle in a fresh order, keeping today's picks out
+    st.cycle++; st.used = new Set(out); st.order = shuffle(st.order.length, rng(hash(QUIZZES[quiz].seed + ":" + kind + ":cycle" + st.cycle)));
+    pass(true); pass(false);
+  }
+  out.forEach(q => st.used.add(q)); return out;
+}
+const MEMO = {};
+function typedSet(quiz, key) {
+  const c = QUIZZES[quiz];
+  let m = MEMO[quiz];
+  if (!m) {
+    const first = { lq: dealt(SCHED[quiz].league, c.seed + ":L", 0, leagueN(quiz, FIRST_DAY)), kq: dealt(SCHED[quiz].ko, c.seed + ":K", 0, c.koCount) };
+    m = MEMO[quiz] = { day: FIRST_DAY, days: { [FIRST_DAY]: first },
+      L: { order: SCHED[quiz].league, used: new Set(first.lq), cycle: 0 }, K: { order: SCHED[quiz].ko, used: new Set(first.kq), cycle: 0 } };
+  }
+  while (m.day < key) {
+    const d = nextDay(m.day), fz = FROZEN[quiz] && FROZEN[quiz][d];
+    let set;
+    if (fz) { set = fz; fz.lq.forEach(q => m.L.used.add(q)); fz.kq.forEach(q => m.K.used.add(q)); }
+    else { const types = new Set(); const lq = pickDay(quiz, "league", m.L, leagueN(quiz, d), types); set = { lq, kq: pickDay(quiz, "ko", m.K, c.koCount, types) }; }
+    m.days[d] = set; m.day = d;
+  }
+  return m.days[key];
+}
 export function questionSet(quiz, key) {
   const c = QUIZZES[quiz], b = PREPPED[quiz];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) { const r = rng(hash(c.seed + key)); return { lq: shuffle(b.league.length, r).slice(0, leagueN(quiz, key)), kq: shuffle(b.ko.length, r).slice(0, c.koCount) }; }
   if (key < FIRST_DAY) return legacySet(quiz, key, ...LEGACY_N[quiz]);
-  const d = dayIndex(key);
-  // League start position: sum of earlier days' counts (10 a day, 8 a day once a quiz switches).
-  let g0 = 0; for (let i = 0; i < d; i++) g0 += leagueN(quiz, new Date(Date.parse(FIRST_DAY + "T00:00:00Z") + i * 864e5).toISOString().slice(0, 10));
-  return { lq: dealt(SCHED[quiz].league, c.seed + ":L", g0, leagueN(quiz, key)), kq: dealt(SCHED[quiz].ko, c.seed + ":K", d * c.koCount, c.koCount) };
+  return typedSet(quiz, key);
 }
-export const freshDays = quiz => ({ league: Math.floor(SCHED[quiz].league.length / (SHORT_FROM[quiz] ? 8 : 10)), ko: Math.floor(SCHED[quiz].ko.length / QUIZZES[quiz].koCount) });
 export function question(quiz, key, slot) {
   const set = questionSet(quiz, key), n = +slot.slice(1);
   return slot[0] === "L" ? PREPPED[quiz].league[set.lq[n]] : PREPPED[quiz].ko[set.kq[n]];
