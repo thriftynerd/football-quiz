@@ -40,11 +40,43 @@ const hash = s => { let h = 1779033703; for (const ch of s) h = Math.imul(h ^ ch
 const rng = seed => { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 const shuffle = (n, r) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-// The same pick the pages made before, so a day's questions match for everyone.
-export function questionSet(quiz, key) {
-  const c = QUIZZES[quiz], b = PREPPED[quiz], r = rng(hash(c.seed + key));
-  return { lq: shuffle(b.league.length, r).slice(0, 10), kq: shuffle(b.ko.length, r).slice(0, c.koCount) };
+// Daily pick. From 2026-12-08 each day takes the next questions in bank order, so nothing repeats until
+// the whole bank has been used; then each later cycle walks the bank in a fresh seeded order.
+// New questions are appended to the banks, which never changes a day that has already been dealt.
+// Days before the switch (and practice keys) keep the old random pick over the original banks.
+const LEGACY_DAY = "2026-12-07", FIRST_DAY = "2026-12-08";
+const LEGACY_N = { deeprun: [16, 9], climb: [12, 5], nilsatis: [12, 5], bluemoon: [12, 5], dosacero: [13, 7] };
+function legacySet(quiz, key, nl, nk) {
+  const c = QUIZZES[quiz], r = rng(hash(c.seed + key));
+  return { lq: shuffle(nl, r).slice(0, 10), kq: shuffle(nk, r).slice(0, c.koCount) };
 }
+// Schedule: the original questions not used on the last legacy day, then everything added since,
+// then the ones that were used that day.
+const SCHED = {};
+for (const id in QUIZZES) {
+  const [nl, nk] = LEGACY_N[id], used = legacySet(id, LEGACY_DAY, nl, nk);
+  const build = (n0, n, usedIdx) => [...[...Array(n0).keys()].filter(i => !usedIdx.includes(i)), ...[...Array(n - n0).keys()].map(i => n0 + i), ...usedIdx];
+  SCHED[id] = { league: build(nl, PREPPED[id].league.length, used.lq), ko: build(nk, PREPPED[id].ko.length, used.kq) };
+}
+const dayIndex = key => Math.round((Date.parse(key + "T00:00:00Z") - Date.parse(FIRST_DAY + "T00:00:00Z")) / 864e5);
+export function dealt(sched, seed, d, per) {
+  const L = sched.length, out = [], perms = {};
+  for (let g = d * per; out.length < Math.min(per, L); g++) {
+    const c = Math.floor(g / L), j = g % L;
+    if (c > 0 && !perms[c]) perms[c] = shuffle(L, rng(hash(seed + ":cycle" + c)));
+    const q = c === 0 ? sched[j] : sched[perms[c][j]];
+    if (!out.includes(q)) out.push(q);
+  }
+  return out;
+}
+export function questionSet(quiz, key) {
+  const c = QUIZZES[quiz], b = PREPPED[quiz];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) { const r = rng(hash(c.seed + key)); return { lq: shuffle(b.league.length, r).slice(0, 10), kq: shuffle(b.ko.length, r).slice(0, c.koCount) }; }
+  if (key < FIRST_DAY) return legacySet(quiz, key, ...LEGACY_N[quiz]);
+  const d = dayIndex(key);
+  return { lq: dealt(SCHED[quiz].league, c.seed + ":L", d, 10), kq: dealt(SCHED[quiz].ko, c.seed + ":K", d, c.koCount) };
+}
+export const freshDays = quiz => ({ league: Math.floor(SCHED[quiz].league.length / 10), ko: Math.floor(SCHED[quiz].ko.length / QUIZZES[quiz].koCount) });
 export function question(quiz, key, slot) {
   const set = questionSet(quiz, key), n = +slot.slice(1);
   return slot[0] === "L" ? PREPPED[quiz].league[set.lq[n]] : PREPPED[quiz].ko[set.kq[n]];
