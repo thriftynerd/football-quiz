@@ -1,0 +1,142 @@
+// The quiz server: /api/register, /api/ask, /api/answer, /api/timeout, /api/board.
+// Runs as a Cloudflare Pages Function with a D1 database bound as DB.
+import { QUIZZES, ANSWER_SECONDS, PENALTY_SECONDS, LIMITS, match, question, validSlot, popular, reveal, canPlay, score, finished } from "../_game.js";
+
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+const fail = (msg, status = 400) => json({ error: msg }, status);
+
+async function sha(s) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function player(env, req) {
+  const m = (req.headers.get("authorization") || "").match(/^Bearer ([a-f0-9]{64})$/);
+  if (!m) return null;
+  return await env.DB.prepare("SELECT id, name FROM players WHERE token_hash = ?").bind(await sha(m[1])).first();
+}
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const utcDays = d => Math.round(Date.parse(d + "T00:00:00Z") / 864e5);
+// A player's "today" is their local date, which is at most a day either side of UTC.
+function dayOk(day) {
+  if (!DAY.test(day) || isNaN(Date.parse(day + "T00:00:00Z"))) return false;
+  return Math.abs(utcDays(day) - Math.floor(Date.now() / 864e5)) <= 1;
+}
+
+async function register(env, body) {
+  const name = String(body.name || "").trim().replace(/\s+/g, " ");
+  if (!/^[\p{L}\p{N} _.'-]{2,20}$/u.test(name)) return fail("Pick a name of 2 to 20 letters or numbers.");
+  const taken = await env.DB.prepare("SELECT 1 FROM players WHERE name = ? COLLATE NOCASE").bind(name).first();
+  if (taken) return fail("That name's taken. Try another.", 409);
+  const token = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, "0")).join("");
+  await env.DB.prepare("INSERT INTO players (name, token_hash, created) VALUES (?, ?, ?)").bind(name, await sha(token), Date.now()).run();
+  return json({ name, token });
+}
+
+// Practice seasons: graded by the server, never saved, no clock.
+function practice(kind, body) {
+  const { quiz, day: key, slot } = body;
+  if (!/^p[a-z0-9]{4,16}$/.test(key)) return fail("Bad practice key.");
+  const q = question(quiz, key, slot);
+  if (kind === "ask") return json({ p: q.p, left: body.pen ? PENALTY_SECONDS : ANSWER_SECONDS, ...reveal(q, [], false) });
+  if (kind === "timeout") return json({ i: -1, ok: false, ...reveal(q, [], true) });
+  const m = match(q, body.raw);
+  if (m.err) return json({ err: m.err });
+  if (body.pen && m.i === body.taken) return json({ err: "You already said that one." });
+  return json({ i: m.i, ok: true, ...reveal(q, [m.i], true) });
+}
+
+async function play(kind, env, req, body) {
+  const { quiz, day, slot, pen } = body;
+  if (!QUIZZES[quiz] || !validSlot(quiz, slot || "")) return fail("Unknown quiz or question.");
+  if (body.practice) return practice(kind, body);
+  if (!dayOk(day)) return fail("That's not today's quiz. Reload the page.");
+  const me = await player(env, req);
+  if (!me) return fail("Pick a name to play today's quiz.", 401);
+
+  const row = await env.DB.prepare("SELECT state FROM runs WHERE player_id = ? AND quiz = ? AND day = ?").bind(me.id, quiz, day).first();
+  const st = row ? JSON.parse(row.state) : { s: {} };
+  if (!canPlay(quiz, day, st, slot)) return fail("That question isn't open for you.", 409);
+  const q = question(quiz, day, slot), now = Date.now();
+  const s = st.s[slot] || (st.s[slot] = {});
+  let out, dirty = false;
+  const save = () => { dirty = true; };
+  const ko = slot[0] === "K";
+  const settled = () => !ko || !popular(q, s.i) || s.pw !== undefined;
+  const over = (t, sec) => (now - t) / 1000 > sec + LIMITS.GRACE;
+
+  if (!pen) {
+    if (s.t === undefined) { s.t = now; save(); }
+    if (s.i === undefined && over(s.t, ANSWER_SECONDS)) { s.i = -1; save(); }
+    const left = Math.max(0, ANSWER_SECONDS - (now - s.t) / 1000);
+    if (s.i !== undefined && kind !== "timeout") {
+      // Already answered (a reload, or the clock ran out): hand back what stands.
+      out = kind === "ask" ? { p: q.p, prev: s.i } : { late: s.i < 0, i: s.i };
+      Object.assign(out, reveal(q, [s.i], s.i < 0 || settled()));
+    } else if (kind === "ask") out = { p: q.p, left, ...reveal(q, [], false) };
+    else if (kind === "timeout") {
+      if (s.i === undefined) { s.i = -1; save(); }
+      out = { i: s.i, ...reveal(q, [s.i], s.i < 0 || settled()) };
+    } else {
+      const m = match(q, body.raw);
+      if (m.err) out = { err: m.err };
+      else { s.i = m.i; save(); out = { i: m.i, ...reveal(q, [m.i], settled()) }; }
+    }
+  } else {
+    if (!ko || s.i === undefined || s.i < 0 || !popular(q, s.i)) return fail("No penalties here.", 409);
+    if (s.pt === undefined) { s.pt = now; save(); }
+    if (s.pw === undefined && over(s.pt, PENALTY_SECONDS)) { s.pw = false; save(); }
+    const left = Math.max(0, PENALTY_SECONDS - (now - s.pt) / 1000);
+    if (s.pw !== undefined && kind !== "timeout") {
+      out = kind === "ask" ? { p: q.p, prev: s.pw } : { late: !s.pw, ok: s.pw };
+      Object.assign(out, reveal(q, [s.i], true));
+    } else if (kind === "ask") out = { p: q.p, left, ...reveal(q, [s.i], false) };
+    else if (kind === "timeout") {
+      if (s.pw === undefined) { s.pw = false; save(); }
+      out = { ok: s.pw, ...reveal(q, [s.i], true) };
+    } else {
+      const m = match(q, body.raw);
+      if (m.err) out = { err: m.err };
+      else if (m.i === s.i) out = { err: "You already said that one." };
+      else { s.pw = true; save(); out = { ok: true, ...reveal(q, [s.i, m.i], true) }; }
+    }
+  }
+  if (dirty) {
+    await env.DB.prepare(`INSERT INTO runs (player_id, quiz, day, state, score, finished, updated) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT (player_id, quiz, day) DO UPDATE SET state = excluded.state, score = excluded.score, finished = excluded.finished, updated = excluded.updated`)
+      .bind(me.id, quiz, day, JSON.stringify(st), score(quiz, day, st), finished(quiz, day, st) ? 1 : 0, now).run();
+  }
+  return json(out);
+}
+
+function range(period, day) {
+  if (period === "day") return [day, day];
+  if (period === "all") return ["0000-00-00", "9999-99-99"];
+  const d = new Date(day + "T00:00:00Z");
+  if (period === "month") return [day.slice(0, 8) + "01", day.slice(0, 8) + "31"];
+  const back = (d.getUTCDay() + 6) % 7; // weeks start on Monday
+  const mon = new Date(d.getTime() - back * 864e5), sun = new Date(mon.getTime() + 6 * 864e5);
+  return [mon.toISOString().slice(0, 10), sun.toISOString().slice(0, 10)];
+}
+async function board(env, url) {
+  const quiz = url.searchParams.get("quiz"), period = url.searchParams.get("period"), day = url.searchParams.get("day");
+  if (!QUIZZES[quiz] || !["day", "week", "month", "all"].includes(period) || !DAY.test(day || "")) return fail("Bad leaderboard request.");
+  const [from, to] = range(period, day);
+  const { results } = await env.DB.prepare(`SELECT p.name AS name, SUM(r.score) AS score, COUNT(*) AS played FROM runs r JOIN players p ON p.id = r.player_id
+    WHERE r.quiz = ? AND r.day BETWEEN ? AND ? GROUP BY r.player_id ORDER BY score DESC, played ASC, p.name LIMIT 50`).bind(quiz, from, to).all();
+  return json({ period, from, to, rows: results });
+}
+
+export async function onRequest({ request, env, params }) {
+  const route = (params.route || []).join("/");
+  try {
+    if (request.method === "GET" && route === "board") return await board(env, new URL(request.url));
+    if (request.method !== "POST") return fail("Not found.", 404);
+    const body = await request.json().catch(() => ({}));
+    if (route === "register") return await register(env, body);
+    if (["ask", "answer", "timeout"].includes(route)) return await play(route, env, request, body);
+    return fail("Not found.", 404);
+  } catch (e) {
+    return fail("Something went wrong on our side. Try again.", 500);
+  }
+}
