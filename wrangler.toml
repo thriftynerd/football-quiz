@@ -1,0 +1,15 @@
+# Cloudflare Worker settings. "npx wrangler deploy" reads this file.
+name = "football-quiz"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# The website files. Only /api/ requests run the Worker code.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# The leaderboard database. The tables are created automatically on first use.
+[[d1_databases]]
+binding = "DB"
+database_name = "football-quiz"

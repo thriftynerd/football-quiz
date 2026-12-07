@@ -1,6 +1,6 @@
 // The quiz server: /api/register, /api/ask, /api/answer, /api/timeout, /api/board.
-// Runs as a Cloudflare Pages Function with a D1 database bound as DB.
-import { QUIZZES, ANSWER_SECONDS, PENALTY_SECONDS, LIMITS, match, question, validSlot, popular, reveal, canPlay, score, finished } from "../_game.js";
+// Called by src/worker.js for every /api/ request. Uses the D1 database bound as DB.
+import { QUIZZES, ANSWER_SECONDS, PENALTY_SECONDS, LIMITS, match, question, validSlot, popular, reveal, canPlay, score, finished } from "./_game.js";
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const fail = (msg, status = 400) => json({ error: msg }, status);
@@ -127,8 +127,8 @@ async function board(env, url) {
   return json({ period, from, to, rows: results });
 }
 
-export async function onRequest({ request, env, params }) {
-  const route = (params.route || []).join("/");
+export async function api(request, env) {
+  const route = new URL(request.url).pathname.replace(/^\/api\//, "");
   try {
     if (request.method === "GET" && route === "board") return await board(env, new URL(request.url));
     if (request.method !== "POST") return fail("Not found.", 404);
