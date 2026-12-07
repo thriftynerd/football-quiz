@@ -107,6 +107,9 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:32px}
 </div>
 <script>
 {
+// SETTINGS: change these numbers to tune the game.
+const ANSWER_SECONDS=45; // time to answer each question
+const PENALTY_SECONDS=8; // time for a sudden-death penalty answer
 // Answers run from the one we guess most fans give to the rarest. Aliases after "/". s:1 also accepts a surname.
 const LEAGUE=[
 {p:"Name a player in Wrexham's 2026–27 squad",s:1,a:"Kieffer Moore,Danny Ward,Josh Windass,Nathan Broadhead,Max Cleworth,Lewis O'Brien,Dominic Hyam,Sam Smith,Anthony Patterson,Matty James,Oliver Rathbone/Ollie Rathbone,Callum Doyle,George Dobson,Callum O'Hare,Ryan Longman,Liberato Cacace,Ben Sheaf,Issa Kabore,Joe Worrall,Danny Imray,Jacques Ekomie,Benjamin Whiteman/Ben Whiteman,George Thomason,Bailey Cadamarteri,Zak Vyner,Sebastian Revan,Aaron James,Callum Burton"},
@@ -144,7 +147,7 @@ const today=()=>dkey(new Date());
 const dayNo=k=>{const[y,m,d]=k.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,7))/864e5)+1};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LIMIT=20,PEN=8,ROUNDS=["Semi-final, first leg","Semi-final, second leg","Play-off final at Wembley"],SHORT=["SF 1","SF 2","Final"];
+const LIMIT=ANSWER_SECONDS,PEN=PENALTY_SECONDS,ROUNDS=["Semi-final, first leg","Semi-final, second leg","Play-off final at Wembley"],SHORT=["SF 1","SF 2","Final"];
 const fresh=(key,practice)=>{const r=rng(hash("climb"+key));return{mode:"start",key,practice,lq:shuffle(LQ.length,r).slice(0,10),pq:shuffle(PQ.length,r).slice(0,3),lres:[],pres:[],phase:"league",n:0,pend:null}};
 let S=fresh(today(),false),timerId=null;
 const $=id=>document.getElementById(id);
