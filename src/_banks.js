@@ -126,7 +126,7 @@ league:[
 {p:"Name a club Ian Rush played for",a:"Liverpool,Juventus/Juve,Leeds United/Leeds,Newcastle United/Newcastle,Chester City/Chester,Wrexham,Sheffield United/Sheff Utd,Sydney Olympic"},
 {p:"Name a club Wrexham have knocked out of the FA Cup as giant-killers",a:"Arsenal,Coventry City/Coventry,West Ham United/West Ham,Nottingham Forest/Forest,Ipswich Town/Ipswich,Middlesbrough/Boro,Sunderland,Charlton Athletic/Charlton"},
 {p:"Name a club Steven Fletcher has played for",a:"Wrexham,Sunderland,Wolverhampton Wanderers/Wolves,Burnley,Hibernian/Hibs,Sheffield Wednesday/Sheff Wed,Stoke City/Stoke,Dundee United,Marseille/Olympique de Marseille"},
-{p:"Name a club Wrexham played in the 2021–22 National League, the first Welcome to Wrexham season",a:"Stockport County/Stockport,Notts County,Grimsby Town/Grimsby,Chesterfield,Solihull Moors/Solihull,FC Halifax Town/Halifax,Southend United/Southend,Yeovil Town/Yeovil,Torquay United/Torquay,Bromley,Barnet,Boreham Wood,Dagenham & Redbridge/Dagenham,Woking,Aldershot Town/Aldershot,Altrincham,Eastleigh,Maidenhead United/Maidenhead,Wealdstone,Dover Athletic/Dover,King's Lynn Town/Kings Lynn,Weymouth"},
+{p:"Name a club Wrexham played in the 2021–22 National League",a:"Stockport County/Stockport,Notts County,Grimsby Town/Grimsby,Chesterfield,Solihull Moors/Solihull,FC Halifax Town/Halifax,Southend United/Southend,Yeovil Town/Yeovil,Torquay United/Torquay,Bromley,Barnet,Boreham Wood,Dagenham & Redbridge/Dagenham,Woking,Aldershot Town/Aldershot,Altrincham,Eastleigh,Maidenhead United/Maidenhead,Wealdstone,Dover Athletic/Dover,King's Lynn Town/Kings Lynn,Weymouth"},
 {p:"Name a club Ben Foster played for",a:"Wrexham,Manchester United/Man United/Man Utd,Watford,West Bromwich Albion/West Brom/WBA,Birmingham City/Birmingham,Stoke City/Stoke,Kidderminster Harriers/Kidderminster"},
 {p:"Name a club James McClean has played for",a:"Wrexham,Sunderland,Stoke City/Stoke,West Bromwich Albion/West Brom/WBA,Wigan Athletic/Wigan,Derry City/Derry,Institute"},
 {p:"Name a club Wrexham played in the 2025–26 Championship",a:"Leicester City/Leicester,Southampton,Ipswich Town/Ipswich,Birmingham City/Birmingham,Sheffield United/Sheff Utd,Middlesbrough/Boro,Coventry City/Coventry,West Bromwich Albion/West Brom/WBA,Swansea City/Swansea,Stoke City/Stoke,Derby County/Derby,Norwich City/Norwich,Watford,Hull City/Hull,Sheffield Wednesday/Sheff Wed,Blackburn Rovers/Blackburn,Bristol City,Millwall,Queens Park Rangers/QPR,Preston North End/Preston,Portsmouth/Pompey,Charlton Athletic/Charlton,Oxford United/Oxford"},
@@ -149,14 +149,15 @@ ko:[
 {p:"Name a club Wrexham played in the 2022–23 FA Cup",a:"Sheffield United/Sheff Utd,Coventry City/Coventry,Oldham Athletic/Oldham,Farnborough,Blyth Spartans/Blyth"},
 {p:"Name a club that finished in the top seven of the 2021–22 National League, apart from Wrexham",a:"Stockport County/Stockport,Grimsby Town/Grimsby,Notts County,Chesterfield,Solihull Moors/Solihull,FC Halifax Town/Halifax"},
 {p:"Name a Wrexham scorer in the famous 2–1 FA Cup win over Arsenal in 1992",s:1,a:"Mickey Thomas,Steve Watkin"},
-{p:"Name a club Arthur Okonkwo has played for",a:"Wrexham,Arsenal,Crewe Alexandra/Crewe,Sturm Graz"}
+{p:"Name a club Arthur Okonkwo has played for",a:"Wrexham,Arsenal,Crewe Alexandra/Crewe,Sturm Graz"},
+{p:"Name a club Mickey Thomas played for",a:"Wrexham,Manchester United/Man United/Man Utd,Everton,Chelsea,Leeds United/Leeds,Stoke City/Stoke,Brighton & Hove Albion/Brighton,West Bromwich Albion/West Brom/WBA,Shrewsbury Town/Shrewsbury,Wichita Wings"}
 ],
 // Drafts waiting for Michael's review. Not served until moved (appended) into league/ko.
 draftLeague:[
 
 ],
 draftKo:[
-{p:"Name a club Mickey Thomas played for",a:"Wrexham,Manchester United/Man United/Man Utd,Everton,Chelsea,Leeds United/Leeds,Stoke City/Stoke,Brighton & Hove Albion/Brighton,West Bromwich Albion/West Brom/WBA,Shrewsbury Town/Shrewsbury,Wichita Wings"}
+
 ]
 };
 export const nilsatis={
