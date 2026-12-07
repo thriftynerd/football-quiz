@@ -25,7 +25,14 @@ const dayNo=k=>{const[y,m,d]=k.split("-").map(Number);return Math.max(1,Math.rou
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY="purpleocean-"+T.id;
-const fresh=(key,practice)=>{const r=rng(hash(KEY+key));const from=Math.floor(r()*(CITIES.length-STOPS+1));return{mode:"start",key,practice,qs:shuffle(QS.length,r).slice(0,STOPS),cities:CITIES.slice(from,from+STOPS),res:[],n:0,energy:START_ENERGY}};
+// Daily questions: from 2026-12-08 each day takes the next ones in list order (questions added since then first,
+// the ones already seen before that last), so nothing repeats until the whole list is used; later cycles reshuffle.
+// New questions are appended to the end of an edition's list, which never changes a day already dealt.
+const FIRST_DAY="2026-12-08",N0={ot7:20,suga:17}[T.id]||QS.length;
+const SCHED=[...[...Array(QS.length-N0).keys()].map(i=>N0+i),...shuffle(N0,rng(hash(KEY+":old")))];
+const dealt=key=>{const d=Math.round((Date.parse(key+"T00:00:00Z")-Date.parse(FIRST_DAY+"T00:00:00Z"))/864e5),L=SCHED.length,out=[],perms={};for(let g=d*STOPS;out.length<Math.min(STOPS,L);g++){const c=Math.floor(g/L),j=g%L;if(c>0&&!perms[c])perms[c]=shuffle(L,rng(hash(KEY+":cycle"+c)));const q=c===0?SCHED[j]:SCHED[perms[c][j]];if(!out.includes(q))out.push(q)}return out};
+const pick=(key,practice,r)=>practice?shuffle(QS.length,r).slice(0,STOPS):key<FIRST_DAY?shuffle(N0,r).slice(0,STOPS):dealt(key);
+const fresh=(key,practice)=>{const r=rng(hash(KEY+key));const from=Math.floor(r()*(CITIES.length-STOPS+1));return{mode:"start",key,practice,qs:pick(key,practice,r),cities:CITIES.slice(from,from+STOPS),res:[],n:0,energy:START_ENERGY}};
 let S=fresh(today(),false),timerId=null;
 const $=id=>document.getElementById(id);
 const hearts=e=>"💜".repeat(Math.max(0,e))+"🤍".repeat(Math.max(0,START_ENERGY-e));
