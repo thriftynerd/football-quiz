@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nil Satis: Daily Everton FC Quiz | Everton Football Trivia</title>
+<meta name="description" content="A free daily Everton FC quiz. Ten Premier League matchdays of Everton questions, then European nights and a final to end the wait since 1995. The rarer your answer, the bigger the win. New questions every day.">
+<meta property="og:title" content="Nil Satis: Daily Everton FC Quiz">
+<meta property="og:description" content="Ten Premier League matchdays, then European nights. The rarer your answer, the bigger the win. Nil satis nisi optimum.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231d44a6'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A daily Everton FC football quiz played as a Premier League season at Hill Dickinson Stadium. Each day everyone gets the same ten open questions about the club, and rarer correct answers win bigger. Finish in the top seven to reach European nights, with harder questions, penalty shootouts and a final to end the wait for a trophy since 1995. Royal blue fixture board with a shareable emoji result.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+/* VOICE a Blue's daily ritual: proud, a bit long-suffering, gallows humour about survival, hungry for a trophy
+   IDEA a Premier League fixture board at Hill Dickinson Stadium, then European nights that end the wait since 1995
+   PICTURE royal blue kit stripes filling with result tiles, ending in a drawn Prince Rupert's Tower pennant
+   COLOUR Everton royal blue as the field, kit white, European night black for the knockouts, amber gold for the trophy
+   TYPE Barlow Condensed for scores and prompts + Barlow for text
+   LAYOUT one column up to 820px: title and points, the board, then the prompt card; phone the same, tiles wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#070b17);--ink:light-dark(#0b1229,#e9edf8);--mute:light-dark(#4b5677,#a3aed0);--panel:light-dark(#fff,#0f1630);--edge:light-dark(#cfd6ea,#1f2b55);--red:#1d44a6;--red2:#173a92;--night:#0d0e17;--night2:#262a44;--gold:#f2b632;--star:#eef0ff;--win:light-dark(#1f9d4c,#35c46a);--draw:#f2c230;--loss:#0b1229}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.prompt,.num,.rec{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:16px max(16px,4vw) 32px}
+header{display:flex;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(36px,6vw,50px)}
+header h1 span{color:var(--red)}
+.meta{color:var(--mute);font-size:15px;font-weight:600}
+.tally{margin-left:auto;display:flex;gap:18px}
+.tally div{text-align:right}
+.tally b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif}
+.tally span{font-size:13px;color:var(--mute)}
+.board{border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,10fr) minmax(0,5fr)}
+@media(max-width:640px){.board{grid-template-columns:minmax(0,1fr)}}
+.lg{background:repeating-linear-gradient(90deg,var(--red) 0 10%,var(--red2) 10% 20%);padding:16px}
+.po{background:radial-gradient(120% 90% at 50% 0%,var(--night2),var(--night));padding:16px;color:var(--star)}
+.po.locked .tiles,.po.locked svg{opacity:.45}
+.bh{display:flex;justify-content:space-between;color:#fff;font-weight:600;font-size:14px;margin-bottom:10px;gap:8px}
+.tiles{display:grid;gap:6px}
+.lg .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+.po .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.t{aspect-ratio:1/1.05;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.45);color:#fff;text-align:center}
+.t b{font:700 clamp(18px,3.4vw,26px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.t small{font-size:13px;font-weight:600;opacity:.92}
+.t.W{background:#fff;color:var(--red2);border:0}.t.D{background:var(--draw);color:#1b1500;border:0}.t.L{background:var(--loss);border:0}
+.t.cur{border:3px solid #fff;background:rgba(255,255,255,.28)}
+.po .t.W{background:var(--gold);color:var(--night)}
+.flagwrap{display:flex;align-items:center;gap:10px;margin-top:10px}
+.flagwrap svg{width:58px;height:58px;flex:none}
+.flagwrap p{margin:0;font-size:14px;line-height:1.3}
+.panel{margin-top:18px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:clamp(18px,3.4vw,30px)}
+.panel.night{background:var(--night);border-color:var(--night2);color:var(--star)}
+.panel.night .lbl,.panel.night .note{color:#b4b9d6}
+.lbl{color:var(--mute);font-size:15px;font-weight:600}
+.prompt{font-size:clamp(30px,5vw,46px);margin:8px 0 14px;text-wrap:balance}
+.timer{height:10px;border-radius:5px;background:var(--edge);overflow:hidden;margin-bottom:16px}
+.night .timer{background:var(--night2)}
+.timer i{display:block;height:100%;background:var(--win);transform-origin:left}
+.timer.hot i{background:#e0393e}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{flex:1 1 220px;font:600 18px Barlow,sans-serif;padding:11px 14px;min-height:50px;border-radius:8px;border:2px solid var(--edge);background:var(--bg);color:var(--ink)}
+.night input[type=text]{background:#06070d;border-color:var(--night2);color:#fff}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:700 19px "Barlow Condensed",sans-serif;min-height:50px;padding:0 22px;border-radius:8px;border:0;cursor:pointer;background:var(--red);color:#fff}
+.night button{background:var(--gold);color:var(--night)}
+button.ghost{background:transparent;color:inherit;border:2px solid var(--edge)}
+.night button.ghost{border-color:var(--night2)}
+button:hover{filter:brightness(1.1)}
+button:active{transform:translateY(1px)}
+.fb{min-height:26px;margin-top:10px;font-weight:600}
+.fb.bad{color:light-dark(#c8102e,#ff8a8a)}
+.night .fb.bad{color:#ff8a8a}
+.res{display:flex;gap:18px;align-items:center;padding:14px 16px;border-radius:10px;background:var(--bg);margin-top:4px}
+.night .res{background:#06070d}
+.res .num{font-size:54px;white-space:nowrap;flex:none}
+.res p{margin:0}
+.rules{margin:10px 0 18px;padding-left:20px}
+.rules li{margin:5px 0}
+.rec{font-size:clamp(40px,7vw,60px);margin:4px 0 10px;text-wrap:balance}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--edge);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+th{font-size:13px;color:var(--mute);font-weight:600}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.t.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.shake,.t.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Nil <span>Satis</span></h1><span class="meta" id="meta"></span></div><div class="tally"><div><b id="pts">0</b><span>Points</span></div><div><b id="pos">–</b><span>Position</span></div><div><b id="stk">0</b><span>Streak</span></div></div></header>
+<section class="board" aria-label="Your season">
+<div class="lg"><div class="bh"><span>Premier League season</span><span>Top seven go to Europe</span></div><div class="tiles" id="lg"></div></div>
+<div class="po locked" id="po"><div class="bh"><span>European nights</span><span id="poh">Top seven</span></div><div class="tiles" id="pl"></div><div class="flagwrap"><svg viewBox="0 0 58 58" aria-hidden="true"><rect x="6" y="4" width="3" height="52" rx="1.5" fill="#c9d0ee"/><path d="M9 6h40l-7 12 7 12H9z" fill="#1d44a6"/><path d="M9 6h40l-3 5H9z" fill="#fff" opacity=".25"/><path d="M19 27V15h2v2h2v-2h2v2h2v-2h2v2h2v-2h2v12z" fill="#fff"/><rect x="22.5" y="12" width="9" height="3" fill="#fff"/><path d="M25.5 27v-4a1.5 1.5 0 0 1 3 0v4z" fill="#1d44a6"/></svg><p id="flagt">Finish in the top seven for European nights: harder questions, then a final.</p></div></div>
+</section>
+<section class="panel" id="panel" aria-live="polite"></section>
+<p class="note">Also try <a href="../" style="color:inherit">Deep Run, the daily football quiz</a> , <a href="../wrexham/" style="color:inherit">The Climb, the daily Wrexham quiz</a> and <a href="../mancity/" style="color:inherit">Blue Moon, the daily Man City quiz</a>.</p>
+</div>
+<script>
+{
+// SETTINGS: change these numbers to tune the game.
+const ANSWER_SECONDS=45; // time to answer each question
+const PENALTY_SECONDS=8; // time for a sudden-death penalty answer
+// Answers run from the one we guess most fans give to the rarest. Aliases after "/". s:1 also accepts a surname.
+const LEAGUE=[
+{p:"Name a player in Everton's 2026–27 squad",s:1,a:"Jordan Pickford,Jack Grealish,James Tarkowski,Jarrad Branthwaite,Kiernan Dewsbury-Hall,James Garner,Brennan Johnson,Michael Keane,Vitaliy Mykolenko,Thierno Barry,Jake O'Brien,Tyler Dibling,Ainsley Maitland-Niles,Christian Norgaard,Charly Alcaraz/Carlos Alcaraz,Hayden Hackney,Tyrique George,Harrison Armstrong,Merlin Rohl,Mark Travers,Tom King"},
+{p:"Name a player who played for Everton in 2025–26, the first season at Hill Dickinson",s:1,a:"Jordan Pickford,Jack Grealish,James Tarkowski,Iliman Ndiaye,Beto,Kiernan Dewsbury-Hall,Jarrad Branthwaite,Seamus Coleman,Dwight McNeil,James Garner,Idrissa Gueye/Idrissa Gana Gueye,Michael Keane,Vitaliy Mykolenko,Thierno Barry,Jake O'Brien,Tyler Dibling,Nathan Patterson,Charly Alcaraz/Carlos Alcaraz,Tyrique George,Harrison Armstrong,Merlin Rohl,Tim Iroegbunam,Mark Travers,Adam Aznou,Reece Welch,Elijah Campbell/Eli Campbell"},
+{p:"Name an Everton manager since 1990, caretakers included",s:1,a:"David Moyes,Sean Dyche,Carlo Ancelotti,Rafael Benitez/Rafa Benitez,Frank Lampard,Roberto Martinez,Ronald Koeman,Sam Allardyce,Marco Silva,Joe Royle,Walter Smith,Howard Kendall,Duncan Ferguson,David Unsworth,Mike Walker,Colin Harvey,Leighton Baines,Seamus Coleman,Jimmy Gabriel,Dave Watson"},
+{p:"Name a trophy Everton have won",a:"FA Cup,League title/First Division/League Championship/First Division title/Football League,European Cup Winners' Cup/Cup Winners Cup/ECWC,Charity Shield/Community Shield/FA Charity Shield,Second Division/Second Division title,FA Youth Cup/Youth Cup"},
+{p:"Name one of Everton's nicknames",a:"The Toffees/Toffees/Toffeemen/The Toffeemen,The Blues/Blues,The People's Club/Peoples Club,The School of Science/School of Science,The Grand Old Team/Grand Old Team"},
+{p:"Name a ground where Everton have played their home games",a:"Goodison Park/Goodison,Hill Dickinson Stadium/Hill Dickinson/Bramley-Moore Dock/Everton Stadium,Anfield,Stanley Park,Priory Road"},
+{p:"Name a player Everton signed in summer 2025",s:1,a:"Jack Grealish,Thierno Barry,Kiernan Dewsbury-Hall,Mark Travers,Charly Alcaraz/Carlos Alcaraz,Tyler Dibling,Adam Aznou,Tom King,Reuben Gokah"},
+{p:"Name a player Everton signed in summer 2026",s:1,a:"Brennan Johnson,Jack Grealish,Christian Norgaard,Hayden Hackney,Ainsley Maitland-Niles,Merlin Rohl,Tyrique George"},
+{p:"Name a club Everton have beaten in an FA Cup final",a:"Manchester United/Man United/Man Utd,Watford,Sheffield Wednesday/Sheff Wed,Manchester City/Man City,Newcastle United/Newcastle"},
+{p:"Name a club David Moyes has managed, apart from Everton",a:"Manchester United/Man United/Man Utd,West Ham United/West Ham,Preston North End/Preston,Sunderland,Real Sociedad/Sociedad"},
+{p:"Name a player Everton sold for £20 million or more",s:1,a:"Romelu Lukaku,Richarlison,John Stones,Wayne Rooney,Anthony Gordon,Amadou Onana,Iliman Ndiaye,Marouane Fellaini,Joleon Lescott"},
+{p:"Name a goalkeeper who has played for Everton in the Premier League",s:1,a:"Jordan Pickford,Neville Southall,Tim Howard,Nigel Martyn,Richard Wright,Joel Robles,Maarten Stekelenburg,Asmir Begovic,Robin Olsen,Thomas Myhre,Paul Gerrard,Steve Simonsen,Sander Westerveld,Stefan Wessels,Joao Virginia"}
+];
+const PLAYOFF=[
+{p:"Name a club Everton beat on the way to winning the 1985 Cup Winners' Cup",a:"Bayern Munich/Bayern/FC Bayern,Rapid Vienna/Rapid Wien/Rapid,Fortuna Sittard/Sittard,Inter Bratislava/Internacional Bratislava,University College Dublin/UCD"},
+{p:"Name a player from Everton's 1984–85 title-winning side",s:1,a:"Neville Southall,Peter Reid,Graeme Sharp,Kevin Sheedy,Trevor Steven,Kevin Ratcliffe,Andy Gray,Gary Stevens,Paul Bracewell,Derek Mountfield,Pat van den Hauwe/Pat Van Den Hauwe,Adrian Heath,John Bailey,Kevin Richardson,Alan Harper,Paul Wilkinson,Terry Curran"},
+{p:"Name an Everton player who played in the 1995 FA Cup final win over Manchester United",s:1,a:"Neville Southall,Paul Rideout,Duncan Ferguson,Dave Watson,Anders Limpar,David Unsworth,Andy Hinchcliffe,Barry Horne,Joe Parkinson,Graham Stuart,Daniel Amokachi,Gary Ablett,Matt Jackson"},
+{p:"Name a club Everton played in European competition between 2005 and 2018",a:"Villarreal,Fiorentina,Zenit St Petersburg/Zenit,Benfica,Sporting CP/Sporting Lisbon/Sporting,Atalanta,Lyon/Olympique Lyonnais,Wolfsburg/VfL Wolfsburg,Dynamo Kyiv/Dynamo Kiev,Lille,Standard Liege/Standard,AZ Alkmaar/AZ,Hajduk Split/Hajduk,Young Boys/BSC Young Boys,Krasnodar/FC Krasnodar,Nurnberg/Nuremberg/FC Nurnberg,AEK Athens/AEK,Metalist Kharkiv/Metalist,Larissa/AEL Larissa,Dinamo Bucharest/Dinamo Bucuresti,BATE Borisov/BATE,Brann/SK Brann,Apollon Limassol/Apollon,Sigma Olomouc,Ruzomberok/MFK Ruzomberok"},
+{p:"Name a club that has beaten Everton in an FA Cup final",a:"Liverpool,Manchester United/Man United/Man Utd,Chelsea,West Bromwich Albion/West Brom/WBA,Aston Villa/Villa,Sheffield Wednesday/Sheff Wed,Wolverhampton Wanderers/Wolves"}
+];
+const norm=s=>{s=s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/&/g," and ").replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").trim();return s.replace(/^(the|fc|afc) /,"")};
+const prep=list=>list.map(q=>({p:q.p,items:q.a.split(",").map(e=>{const parts=e.split("/");const d=parts[0];const al=[...parts];if(q.s)parts.forEach(x=>x.includes(" ")&&al.push(x.split(" ").pop()));return{d,k:[...new Set(al.map(norm))]}})}));
+const LQ=prep(LEAGUE),PQ=prep(PLAYOFF);
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+const SAME="That could be more than one answer. Be more specific.";
+function match(q,raw){const x=norm(raw);if(!x)return{err:"Type an answer first."};const ex=q.items.map((it,i)=>it.k.includes(x)?i:-1).filter(i=>i>=0);if(ex.length===1)return{i:ex[0]};if(ex.length>1)return{err:SAME};let best=9,hits=new Set();q.items.forEach((it,i)=>it.k.forEach(k=>{const d=lev(x,k);if(d<best){best=d;hits=new Set([i])}else if(d===best)hits.add(i)}));const ok=best<=(x.length>=9?2:x.length>=5?1:0);if(ok&&hits.size===1)return{i:[...hits][0]};if(ok)return{err:SAME};return{err:"Not on our list. Try another."}}
+const hash=s=>{let h=1779033703;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;return h>>>0};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuffle=(n,r)=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dkey(new Date());
+const dayNo=k=>{const[y,m,d]=k.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,7))/864e5)+1};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LIMIT=ANSWER_SECONDS,PEN=PENALTY_SECONDS,ROUNDS=["European quarter-final","European semi-final","The European final"],SHORT=["QF","SF","Final"];
+const fresh=(key,practice)=>{const r=rng(hash("everton"+key));return{mode:"start",key,practice,lq:shuffle(LQ.length,r).slice(0,10),pq:shuffle(PQ.length,r).slice(0,3),lres:[],pres:[],phase:"league",n:0,pend:null}};
+let S=fresh(today(),false),timerId=null;
+const $=id=>document.getElementById(id);
+const pts=()=>S.lres.reduce((a,r)=>a+(r.o==="W"?3:r.o==="D"?1:0),0);
+const position=p=>p>=27?1:p>=25?2:p>=24?3:p>=23?4:p>=22?5:p>=21?6:p>=20?7:p>=19?8:p>=17?10:p>=15?12:p>=13?14:p>=11?16:p>=9?17:p>=6?18:20;
+const ord=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+const curQ=()=>S.phase==="league"?LQ[S.lq[S.n]]:PQ[S.pq[S.n]];
+const share=(q,i)=>q.items.length>1?i/(q.items.length-1):1;
+function leagueResult(q,i){if(i<0)return{o:"L",s:"0–1",why:"Out of time. A defeat."};const f=share(q,i);if(f<.34)return{o:"D",s:"1–1",why:"A popular answer, so it's a draw."};if(f<.67)return{o:"W",s:"2–1",why:"A decent pick. A narrow win."};if(f<.9)return{o:"W",s:"3–0",why:"Not many fans will say that. A comfortable win."};return{o:"W",s:"4–0",why:"A real deep cut. A thrashing at Hill Dickinson."}}
+function drawBoard(){$("lg").innerHTML=Array.from({length:10},(_,k)=>{const r=S.lres[k];const cur=S.mode!=="start"&&S.phase==="league"&&k===S.n&&!r;return r?`<div class="t ${r.o}${r.pop?" pop":""}"><b>${r.s}</b><small>${r.o}</small></div>`:`<div class="t${cur?" cur":""}"><small>MD ${k+1}</small></div>`}).join("");$("pl").innerHTML=SHORT.map((sh,k)=>{const r=S.pres[k];const cur=S.phase==="playoff"&&k===S.n&&!r&&S.mode!=="done";return r?`<div class="t ${r.o}${r.pop?" pop":""}"><b>${r.s}</b><small>${r.pens?sh+" (p)":sh}</small></div>`:`<div class="t${cur?" cur":""}"><small>${sh}</small></div>`}).join("");S.lres.concat(S.pres).forEach(r=>r&&(r.pop=false));const inPo=S.phase==="playoff"||S.pres.length;$("po").classList.toggle("locked",!inPo);$("poh").textContent=inPo?"You're in":"Top seven";const lost=S.pres.find(r=>r.o==="L");const p=pts(),pos=position(p);$("flagt").textContent=S.pres.length===3&&!lost?"A trophy at last. The first since 1995.":lost?`Out in the ${["quarter-final","semi-final","final"][S.pres.length-1]}.`:inPo?"Three knockout ties. Lose once and you're out.":"Finish in the top seven for European nights: harder questions, then a final.";$("pts").textContent=p;$("pos").textContent=S.lres.length?ord(pos):"–";const st=store.get("nilsatis:streak");$("stk").textContent=st&&st.n||0}
+function render(){clearInterval(timerId);drawBoard();$("meta").textContent=S.practice?"A daily Everton quiz · practice season":`A daily Everton quiz · Season #${dayNo(S.key)}, same questions for everyone today`;$("panel").classList.toggle("night",S.phase==="playoff");({start:renderStart,ask:renderAsk,pens:renderPens,after:renderAfter,done:renderDone})[S.mode]()}
+function renderStart(){const saved=store.get("nilsatis:"+S.key);if(saved&&!S.practice){Object.assign(S,saved,{mode:"done"});return render()}$("panel").innerHTML=`<h2 class="prompt" style="font-size:34px">No trophy since 1995. Can you end the wait?</h2><ol class="rules"><li>Ten Premier League matchdays at Hill Dickinson, one Everton question each, ${LIMIT} seconds to answer. Every question has lots of right answers, and wrong guesses cost nothing.</li><li>The answer every Blue gives gets you a draw. The rarer your answer, the bigger the win. Run out of time and you lose.</li><li>Finish in the top seven and you're into European nights: three knockout ties with harder questions, and a popular answer there means penalties. Win all three for the first trophy since 1995.</li></ol><div class="row"><button id="go">Kick off</button></div><p class="note">How rare an answer is comes from our own estimate for now, not from real players. Squads and signings are as of late 2026.</p>`;$("go").onclick=()=>{S.mode="ask";render()}}
+function timer(sec,onEnd){const end=Date.now()+sec*1000;const tick=()=>{const left=Math.max(0,end-Date.now());$("bar").style.transform=`scaleX(${left/(sec*1000)})`;$("tm").classList.toggle("hot",left<4000);if(!left){clearInterval(timerId);onEnd()}};tick();timerId=setInterval(tick,100)}
+function form(q,onOk,taken){const inp=$("ans");inp.focus({preventScroll:true});$("f").onsubmit=e=>{e.preventDefault();const m=match(q,inp.value);let err=m.err;if(!err&&taken!=null&&m.i===taken)err="You already said that one.";if(err){$("fb").textContent=err;$("fb").className="fb bad";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select();return}clearInterval(timerId);onOk(m.i)}}
+const askHTML=(head,q,sec,ph)=>`<span class="lbl">${head}</span><h2 class="prompt">${esc(q.p)}</h2><div class="timer" id="tm"><i id="bar"></i></div><form class="row" id="f" autocomplete="off"><input type="text" id="ans" aria-label="Your answer" placeholder="${ph}" spellcheck="false"><button type="submit">Answer</button></form><div class="fb" id="fb"></div><p class="note">${sec} seconds. Wrong answers cost nothing, so keep trying.</p>`;
+function renderAsk(){const q=curQ();const po=S.phase==="playoff";const head=po?ROUNDS[S.n]:`Matchday ${S.n+1} of 10`;$("panel").innerHTML=askHTML(head,q,LIMIT,"Something nobody else will say");timer(LIMIT,()=>answered(-1));form(q,answered)}
+function answered(i){const q=curQ();if(S.phase==="league"){const r=leagueResult(q,i);S.lres.push({...r,a:i<0?"No answer":q.items[i].d,qi:S.lq[S.n],rank:i,pop:true});S.mode="after";return render()}if(i<0){S.pres.push({o:"L",s:"0–2",why:"Out of time. Knocked out.",a:"No answer",qi:S.pq[S.n],rank:-1,pop:true});S.mode="after";return render()}const f=share(q,i);if(f<.34){S.pend={i,a:q.items[i].d};S.mode="pens";return render()}const r=f<.67?{s:"2–1",why:"Through, but it was nervy."}:f<.9?{s:"3–1",why:"A big night. Through."}:{s:"4–0",why:"A deep cut when it mattered. Through in style."};S.pres.push({o:"W",...r,a:q.items[i].d,qi:S.pq[S.n],rank:i,pop:true});S.mode="after";render()}
+function renderPens(){const q=curQ();$("panel").innerHTML=`<span class="lbl">${esc(S.pend.a)} is a popular answer. It's 1–1, and this goes to penalties.</span><br>`+askHTML(`Sudden death: name a different answer in ${PEN} seconds`,q,PEN,"Your penalty");const fin=ok=>{S.pres.push({o:ok?"W":"L",s:"1–1",why:ok?"Won 5–4 on penalties. Scenes.":"Lost 4–5 on penalties. Heartbreak.",a:S.pend.a,qi:S.pq[S.n],rank:S.pend.i,pens:ok?"won":"lost",pop:true});S.mode="after";render()};timer(PEN,()=>fin(false));form(q,()=>fin(true),S.pend.i)}
+function renderAfter(){const po=S.phase==="playoff";const r=po?S.pres[S.n]:S.lres[S.n];const q=curQ();const rk=r.rank>=0?`${esc(r.a)} is number ${r.rank+1} of ${q.items.length} on our list, from most to least common.`:"";const deep=q.items.slice(-2).map(x=>x.d).reverse().join(" or ");let next="Next match",end=false;if(!po&&S.n===9){const pos=position(pts());end=pos>7;next=end?"See your season":"Into Europe"}if(po&&(r.o==="L"||S.n===2)){end=true;next="See your season"}$("panel").innerHTML=`<span class="lbl">${po?ROUNDS[S.n]:"Matchday "+(S.n+1)+" of 10"}</span><h2 class="prompt">${esc(q.p)}</h2><div class="res"><span class="num">${r.s}</span><div><p><b>${r.why}</b></p><p>${rk}</p></div></div><p class="note">Deepest cuts on our list: ${esc(deep)}.</p><div class="row" style="margin-top:14px"><button id="nx">${next}</button></div>`;$("nx").onclick=()=>{if(end)return finish();if(!po&&S.n===9){S.phase="playoff";S.n=0}else S.n++;S.mode="ask";render()};$("nx").focus({preventScroll:true})}
+function summary(){const p=pts(),pos=position(p);const lost=S.pres.find(r=>r.o==="L");const up=S.pres.length===3&&!lost;const top=pos===1?" Champions of England too.":"";let head,line;if(pos>7){if(pos>=18){head=`${ord(pos)}, relegated`;line="Down for the first time since 1951. Unthinkable."}else if(pos===17){head="17th, survived";line="Escaped on the final day. Wimbledon '94, Palace '22, and now you."}else if(pos===8){head="8th, one off Europe";line="So close. Next season, surely."}else{head=`${ord(pos)}, mid-table`;line="Nil satis nisi optimum, and this wasn't the best."}}else if(up){head="A trophy at last";line="European winners. The first trophy since 1995, and the first in Europe since Rotterdam in 1985."+top}else{const k=S.pres.length-1,r=S.pres[k]||{};const where=["the quarter-final","the semi-final","the final"][k];head=`${ord(pos)}, out in ${["the quarters","the semis","the final"][k]}`;line=(r.pens==="lost"?`So close. Out on penalties in ${where}.`:`Knocked out in ${where}.`)+(k===2?" The wait goes on.":"")+top}return{p,pos,head,line,up}}
+function finish(){S.mode="done";if(!S.practice){store.set("nilsatis:"+S.key,{lres:S.lres,pres:S.pres,phase:S.phase,n:S.n,lq:S.lq,pq:S.pq});const st=store.get("nilsatis:streak")||{};const y=new Date();y.setDate(y.getDate()-1);if(st.last!==S.key)store.set("nilsatis:streak",{last:S.key,n:st.last===dkey(y)?(st.n||0)+1:1})}render()}
+function shareText(){const m=summary();const L=S.lres.map(r=>r.o==="W"?"🟩":r.o==="D"?"🟨":"🟥").join("");const P=S.pres.map(r=>r.o==="W"?(r.pens?"🥅":"⭐"):(r.pens?"💔":"❌")).join("");return`Nil Satis ${S.practice?"practice":"#"+dayNo(S.key)} (Everton)\nLeague ${L} ${m.p} pts, ${ord(m.pos)}\n${P?"Europe "+P+"\n":""}${m.head}${m.up?" 🏆":""}`}
+function renderDone(){const m=summary();const rows=S.lres.map((r,k)=>[`MD ${k+1}`,LQ[r.qi],r]).concat(S.pres.map((r,k)=>[SHORT[k],PQ[r.qi],r])).map(([lab,q,r])=>`<tr><td>${lab}</td><td>${esc(q.p)}<br><span class="lbl">Deepest: ${esc(q.items.slice(-2).map(x=>x.d).reverse().join(", "))}</span></td><td>${esc(r.a)}</td><td class="n">${r.s}</td></tr>`).join("");$("panel").innerHTML=`<span class="lbl">${m.p} points from 10 matchdays</span><h2 class="rec">${esc(m.head)}</h2><p>${esc(m.line)}</p><div class="row"><button id="cp">Copy result</button><button class="ghost" id="pr">Play a practice season</button></div><div class="fb" id="cpm"></div><details><summary>Every question, your answer, and the deepest cuts</summary><div style="overflow-x:auto"><table><thead><tr><th>Match</th><th>Question</th><th>You</th><th>Score</th></tr></thead><tbody>${rows}</tbody></table></div></details><p class="note">${S.practice?"Practice seasons don't count toward your streak.":"A new season starts at midnight, your time."}</p>`;$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(shareText());$("cpm").textContent="Copied. Send it to the group chat."}catch(e){$("cpm").textContent="Couldn't reach the clipboard here."}};$("pr").onclick=()=>{S=fresh("p"+Math.random().toString(36).slice(2),true);S.mode="ask";render()}}
+function start(data){if(data&&data.lq&&data.mode){S=data;if(S.mode==="pens")S.mode="ask"}if(!S.practice&&S.key!==today()&&S.mode!=="ask")S=fresh(today(),false);render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
