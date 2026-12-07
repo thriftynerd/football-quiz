@@ -40,11 +40,11 @@ const hash = s => { let h = 1779033703; for (const ch of s) h = Math.imul(h ^ ch
 const rng = seed => { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 const shuffle = (n, r) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-// Daily pick. From 2026-12-08 each day takes the next questions in bank order, so nothing repeats until
+// Daily pick. From 2026-12-07 each day takes the next questions in bank order, so nothing repeats until
 // the whole bank has been used; then each later cycle walks the bank in a fresh seeded order.
 // New questions are appended to the banks, which never changes a day that has already been dealt.
 // Days before the switch keep the old random pick over the original banks; practice keys pick at random.
-const LEGACY_DAY = "2026-12-07", FIRST_DAY = "2026-12-08";
+const FIRST_DAY = "2026-12-07";
 const LEGACY_N = { deeprun: [16, 9], climb: [12, 5], nilsatis: [12, 5], bluemoon: [12, 5], dosacero: [13, 7] };
 function legacySet(quiz, key, nl, nk) {
   const c = QUIZZES[quiz], r = rng(hash(c.seed + key));
