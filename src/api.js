@@ -109,6 +109,15 @@ async function play(kind, env, req, body) {
   return json(out);
 }
 
+// Lets a page check that the finished day it remembers is still on the server, with the same questions.
+async function status(env, req, body) {
+  const { quiz, day } = body;
+  if (!QUIZZES[quiz] || !DAY.test(day || "")) return fail("Bad status request.");
+  const me = await player(env, req);
+  const row = me && await env.DB.prepare("SELECT 1 FROM runs WHERE player_id = ? AND quiz = ? AND day = ?").bind(me.id, quiz, day).first();
+  return json({ run: !!row, first: question(quiz, day, "L0").p });
+}
+
 function range(period, day) {
   if (period === "day") return [day, day];
   if (period === "all") return ["0000-00-00", "9999-99-99"];
@@ -134,6 +143,7 @@ export async function api(request, env) {
     if (request.method !== "POST") return fail("Not found.", 404);
     const body = await request.json().catch(() => ({}));
     if (route === "register") return await register(env, body);
+    if (route === "status") return await status(env, request, body);
     if (["ask", "answer", "timeout"].includes(route)) return await play(route, env, request, body);
     return fail("Not found.", 404);
   } catch (e) {

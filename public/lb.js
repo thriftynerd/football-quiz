@@ -85,5 +85,17 @@ window.LB = (() => {
     } catch (e) { $("lbt").innerHTML = `<p class="lbl">Couldn't load the leaderboard.</p>`; }
   }
 
-  return { ask, answer, timeout, claim, save, resume, who, ready, board, me };
+  // If the server has no record of a day this browser thinks is finished (scores wiped, or the
+  // questions changed), forget the local copy so the day can be played.
+  async function verify(S, saved, storeKey) {
+    try {
+      const r = await call("status", { quiz: QUIZ, day: S.key });
+      const p0 = saved.qs && saved.qs.L0 && saved.qs.L0.p;
+      if (r.run && (!p0 || p0 === r.first)) return;
+      localStorage.removeItem(storeKey); localStorage.removeItem(PROG);
+      location.reload();
+    } catch (e) {}
+  }
+
+  return { verify, ask, answer, timeout, claim, save, resume, who, ready, board, me };
 })();
