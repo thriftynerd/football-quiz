@@ -158,7 +158,10 @@ draftLeague:[
 {p:"Name a Wrexham scorer in 2024–25, promotion from League One",s:1,a:"Elliot Lee,Oliver Rathbone/Ollie Rathbone,Max Cleworth,Steven Fletcher,Sam Smith,Jack Marriott,Paul Mullin,James McClean,Andy Cannon,Ollie Palmer,Jay Rodriguez,George Dobson,Matty James,Ryan Barnett,Modou Faal,Ryan Longman,Will Boyle,Lewis Brunt,Aaron James,Harry Ashfield,Sebastian Revan"},
 {p:"Name a goalkeeper who has played for Wrexham since 2021",s:1,a:"Ben Foster,Arthur Okonkwo,Mark Howard,Danny Ward,Rob Lainton,Anthony Patterson,Callum Burton,Christian Dibble"},
 {p:"Name a Wrexham player since 2021 who has also played in the Premier League",s:1,a:"Ben Foster,Conor Coady,James McClean,Jay Rodriguez,Steven Fletcher,Kieffer Moore,Danny Ward,Lewis O'Brien,Matty James,Joe Worrall,Anthony Patterson,Nathan Broadhead,Issa Kabore"},
-{p:"Name a player who went from Wrexham to play in England's top flight",s:1,a:"Joey Jones,Mickey Thomas,Bryan Hughes,Chris Armstrong,Billy Ashcroft"}
+{p:"Name a player who went from Wrexham to play in England's top flight",s:1,a:"Joey Jones,Mickey Thomas,Bryan Hughes,Chris Armstrong,Billy Ashcroft"},
+{p:"Name a Wrexham goalscorer in 2022–23",s:1,a:"Paul Mullin,Ollie Palmer,Elliot Lee,Aaron Hayden,Sam Dalby,Thomas O'Connor/Tom O'Connor,Jordan Davies,Ben Tozer,Jacob Mendy,James Jones,Jake Bickerstaff,Anthony Forde,Luke Young,Jordan Tunnicliffe,Eoghan O'Connell,Reece Hall-Johnson"},
+{p:"Name a Wrexham league goalscorer in 2004–05",s:1,a:"Juan Ugarte,Hector Sam,Chris Llewellyn,Andy Holt,Dennis Lawrence,Darren Ferguson,Mark Jones,Stephen Roberts,Carlos Edwards"},
+{p:"Name a Wrexham league goalscorer in 2007–08",s:1,a:"Michael Proctor,Neil Roberts,Marc Williams,Chris Llewellyn,Wes Baynes,Drewe Broughton,Steve Evans,Danny Sonner,Levi Mackin,Paul Hall,Simon Spender"}
 ],
 draftKo:[
 {p:"Name a Wrexham player who went to the 2026 World Cup",s:1,a:"Liberato Cacace,Dominic Hyam/Dom Hyam"},
@@ -230,7 +233,24 @@ draftLeague:[
 {p:"Name a club Peter Beardsley played for",a:"Newcastle United/Newcastle,Liverpool,Everton,Manchester United/Man United/Man Utd,Bolton Wanderers/Bolton,Fulham,Carlisle United/Carlisle,Vancouver Whitecaps/Whitecaps,Manchester City/Man City,Hartlepool United/Hartlepool"},
 {p:"Name a club Marouane Fellaini played for",a:"Manchester United/Man United/Man Utd,Everton,Standard Liege/Standard,Shandong Luneng/Shandong Taishan/Shandong"},
 {p:"Name a team Ronald Koeman has managed",a:"Barcelona/Barca,Everton,Netherlands/Holland,Southampton,Ajax,Valencia,PSV Eindhoven/PSV,Benfica,Feyenoord,AZ Alkmaar/AZ,Vitesse"},
-{p:"Name a team Wayne Rooney has managed",a:"Derby County/Derby,Birmingham City/Birmingham,D.C. United/DC United,Plymouth Argyle/Plymouth"}
+{p:"Name a team Wayne Rooney has managed",a:"Derby County/Derby,Birmingham City/Birmingham,D.C. United/DC United,Plymouth Argyle/Plymouth"},
+{p:"Name an Everton goalscorer in 1984–85",s:1,a:"Graeme Sharp,Kevin Sheedy,Trevor Steven,Andy Gray,Derek Mountfield,Adrian Heath,Peter Reid,Paul Bracewell,Gary Stevens,Kevin Richardson,Paul Wilkinson,Ian Atkins"},
+{p:"Name an Everton goalscorer in 1994–95",s:1,a:"Paul Rideout,Duncan Ferguson,Graham Stuart,Daniel Amokachi,Dave Watson,Andy Hinchcliffe,Gary Ablett,David Unsworth,Anders Limpar,Vinny Samways,Stuart Barlow,Matt Jackson,Joe Parkinson"},
+{p:"Name an Everton goalscorer in 1995–96",s:1,a:"Andrei Kanchelskis,Graham Stuart,Daniel Amokachi,Duncan Ferguson,Paul Rideout,John Ebbrell,Anders Limpar,Joe Parkinson,David Unsworth,Andy Hinchcliffe,Craig Short,Vinny Samways,Tony Grant,Dave Watson,Barry Horne,Marc Hottiger,Gary Ablett"},
+{p:"Name an Everton goalscorer in 2002–03",s:1,a:"Kevin Campbell,Tomasz Radzinski,Wayne Rooney,David Unsworth,Steve Watson,Brian McBride,Lee Carsley,Gary Naysmith,Niclas Alexandersson,Mark Pembridge,Thomas Gravesen,David Weir"},
+{p:"Name an Everton goalscorer in 2004–05",s:1,a:"Tim Cahill,Marcus Bent,Leon Osman,Duncan Ferguson,Lee Carsley,Thomas Gravesen,James McFadden,James Beattie,Nick Chadwick,Alan Stubbs,Mikel Arteta,Kevin Kilbane,James Vaughan"},
+{p:"Name an Everton goalscorer in 2007–08",s:1,a:"Yakubu,Andrew Johnson/Andy Johnson,Tim Cahill,Joleon Lescott,Leon Osman,Victor Anichebe,James McFadden,Mikel Arteta,Phil Neville,Steven Pienaar,Phil Jagielka,James Vaughan,Joseph Yobo,Lee Carsley,Alan Stubbs"},
+{p:"Name an Everton goalscorer in 2009–10",s:1,a:"Louis Saha,Tim Cahill,Steven Pienaar,Diniyar Bilyaletdinov,Mikel Arteta,Yakubu,Leon Osman,Jack Rodwell,Marouane Fellaini,Dan Gosling,Landon Donovan,Leighton Baines,James Vaughan,Joseph Yobo,Sylvain Distin,Jo,Victor Anichebe"},
+{p:"Name an Everton goalscorer in 2013–14",s:1,a:"Romelu Lukaku,Steven Naismith,Kevin Mirallas,Ross Barkley,Seamus Coleman,Leighton Baines,Gerard Deulofeu,Gareth Barry,Leon Osman,Nikica Jelavic,Bryan Oviedo,Marouane Fellaini,Magaye Gueye,John Heitinga,James McCarthy,Steven Pienaar,Lacina Traore"},
+{p:"Name an Everton goalscorer in 2014–15",s:1,a:"Romelu Lukaku,Kevin Mirallas,Steven Naismith,Phil Jagielka,Seamus Coleman,Samuel Eto'o,Leighton Baines,Leon Osman,Ross Barkley,Aaron Lennon,James McCarthy,Arouna Kone,Aiden McGeady,John Stones"},
+{p:"Name an Everton goalscorer in 2016–17",s:1,a:"Romelu Lukaku,Ross Barkley,Seamus Coleman,Kevin Mirallas,Phil Jagielka,Enner Valencia,Arouna Kone,Leighton Baines,Gareth Barry,Tom Davies,Ashley Williams,Morgan Schneiderlin,Aaron Lennon,Yannick Bolasie,James McCarthy,Idrissa Gueye/Idrissa Gana Gueye,Dominic Calvert-Lewin,Ademola Lookman,Matthew Pennington"},
+{p:"Name an Everton goalscorer in 2018–19",s:1,a:"Gylfi Sigurdsson/Sigurdsson,Richarlison,Dominic Calvert-Lewin,Theo Walcott,Lucas Digne,Cenk Tosun,Kurt Zouma,Seamus Coleman,Bernard,Michael Keane,Phil Jagielka,Yerry Mina,Andre Gomes,Ademola Lookman"},
+{p:"Name an Everton goalscorer in 2020–21",s:1,a:"Dominic Calvert-Lewin,Richarlison,Gylfi Sigurdsson/Sigurdsson,James Rodriguez,Michael Keane,Yerry Mina,Abdoulaye Doucoure,Bernard,Moise Kean,Alex Iwobi,Mason Holgate,Cenk Tosun"},
+{p:"Name an Everton goalscorer in 2022–23",s:1,a:"Dwight McNeil,Demarai Gray,Abdoulaye Doucoure,Anthony Gordon,Dominic Calvert-Lewin,Alex Iwobi,Conor Coady,Yerry Mina,James Tarkowski,Michael Keane,Amadou Onana,Neal Maupay,Seamus Coleman,Ellis Simms"},
+{p:"Name an Everton goalscorer in 2024–25",s:1,a:"Iliman Ndiaye,Beto,Dwight McNeil,Abdoulaye Doucoure,Dominic Calvert-Lewin,Michael Keane,Jake O'Brien,Charly Alcaraz/Carlos Alcaraz,James Tarkowski,Ashley Young,Vitaliy Mykolenko,Jack Harrison,Orel Mangala"},
+{p:"Name an Everton midfielder or winger from the 1990s",s:1,a:"Graham Stuart,Andrei Kanchelskis,Anders Limpar,Barry Horne,John Ebbrell,Joe Parkinson,Gary Speed,Nick Barmby,Kevin Sheedy,John Collins,Olivier Dacourt,Don Hutchison,Vinny Samways,Tony Grant,Peter Beagrie,Pat Nevin,Mark Ward,Robert Warzycha,Ray Atteveld,Scot Gemmill,Claus Thomsen"},
+{p:"Name an Everton striker from the 2000s",s:1,a:"Wayne Rooney,Duncan Ferguson,Yakubu,Louis Saha,Kevin Campbell,Andrew Johnson/Andy Johnson,James Beattie,Tomasz Radzinski,Marcus Bent,Victor Anichebe,James Vaughan,Brian McBride,Francis Jeffers,Jo,Nick Chadwick,Joe-Max Moore"},
+{p:"Name an Everton defender from the 2010s",s:1,a:"Leighton Baines,Phil Jagielka,Seamus Coleman,John Stones,Sylvain Distin,Ashley Williams,Michael Keane,Lucas Digne,Yerry Mina,Kurt Zouma,Mason Holgate,Tony Hibbert,John Heitinga,Phil Neville,Ramiro Funes Mori,Bryan Oviedo,Antolin Alcaraz,Jonjoe Kenny,Cuco Martina,Matthew Pennington"}
 ],
 draftKo:[
 {p:"Name a club Dixie Dean played for",a:"Everton,Tranmere Rovers/Tranmere,Notts County,Sligo Rovers/Sligo,Hurst"},
@@ -303,7 +323,17 @@ draftLeague:[
 {p:"Name a club Julian Alvarez or Gabriel Jesus has played for",a:"Manchester City/Man City,Atletico Madrid/Atletico,Arsenal,River Plate/River,Palmeiras"},
 {p:"Name a club Raheem Sterling has played for",a:"Manchester City/Man City,Liverpool,Chelsea,Arsenal"},
 {p:"Name a club Emmanuel Adebayor played for",a:"Arsenal,Manchester City/Man City,Tottenham Hotspur/Tottenham/Spurs,Real Madrid,Monaco/AS Monaco,Crystal Palace/Palace,Metz,Istanbul Basaksehir/Basaksehir,Kayserispor,Olimpia"},
-{p:"Name a club Ilkay Gundogan has played for",a:"Manchester City/Man City,Borussia Dortmund/Dortmund/BVB,Barcelona/Barca,Galatasaray,Nurnberg/Nuremberg,Bochum"}
+{p:"Name a club Ilkay Gundogan has played for",a:"Manchester City/Man City,Borussia Dortmund/Dortmund/BVB,Barcelona/Barca,Galatasaray,Nurnberg/Nuremberg,Bochum"},
+{p:"Name a City goalscorer in 2011–12",s:1,a:"Sergio Aguero,Edin Dzeko,Mario Balotelli,Yaya Toure,David Silva,Adam Johnson,Samir Nasri,Carlos Tevez,Aleksandar Kolarov,Vincent Kompany,James Milner,Joleon Lescott,Gareth Barry,Micah Richards,Stefan Savic,Pablo Zabaleta,David Pizarro,Nigel de Jong,Owen Hargreaves"},
+{p:"Name a City goalscorer in 2013–14",s:1,a:"Sergio Aguero,Edin Dzeko,Yaya Toure,Alvaro Negredo,Samir Nasri,David Silva,Jesus Navas,Stevan Jovetic,Fernandinho,Vincent Kompany,Aleksandar Kolarov,Martin Demichelis,James Milner,Pablo Zabaleta"},
+{p:"Name a City goalscorer in 2017–18",s:1,a:"Sergio Aguero,Raheem Sterling,Gabriel Jesus,Leroy Sane,Kevin De Bruyne,David Silva,Bernardo Silva,Ilkay Gundogan,Fernandinho,Nicolas Otamendi,Danilo,John Stones,Vincent Kompany,Fabian Delph"},
+{p:"Name a City goalscorer in 2018–19",s:1,a:"Sergio Aguero,Raheem Sterling,Gabriel Jesus,Leroy Sane,Bernardo Silva,Riyad Mahrez,David Silva,Phil Foden,Kevin De Bruyne,Ilkay Gundogan,Aymeric Laporte,Brahim Diaz,Kyle Walker,Danilo,Fernandinho,Vincent Kompany,Nicolas Otamendi,Oleksandr Zinchenko"},
+{p:"Name a City goalscorer in 2022–23",s:1,a:"Erling Haaland,Julian Alvarez,Phil Foden,Riyad Mahrez,Ilkay Gundogan,Kevin De Bruyne,Bernardo Silva,Jack Grealish,Rodri,Nathan Ake,John Stones,Joao Cancelo,Manuel Akanji,Ruben Dias,Rico Lewis,Cole Palmer"},
+{p:"Name a City goalscorer in 2004–05",s:1,a:"Robbie Fowler,Shaun Wright-Phillips,Nicolas Anelka,Antoine Sibierski,Jon Macken,Kiki Musampa,Joey Barton,Paul Bosvelt,Willo Flood,Claudio Reyna,Sylvain Distin,Richard Dunne,Trevor Sinclair,Bradley Wright-Phillips"},
+{p:"Name a City goalscorer in 2008–09",s:1,a:"Robinho,Stephen Ireland,Felipe Caicedo,Elano,Shaun Wright-Phillips,Craig Bellamy,Daniel Sturridge,Benjani,Jo,Gelson Fernandes,Nedum Onuoha,Martin Petrov,Valeri Bojinov,Vedran Corluka,Richard Dunne,Ched Evans,Javier Garrido,Dietmar Hamann,Vincent Kompany,Micah Richards,Darius Vassell,Pablo Zabaleta"},
+{p:"Name a City midfielder from the 1990s",s:1,a:"Georgi Kinkladze,Garry Flitcroft,Steve McMahon,Peter Reid,Nicky Summerbee,Kevin Horlock,Steve Lomas,Gerry Creaney,Ian Brightwell,David White,Fitzroy Simpson,Michael Brown,Jamie Pollock,Jeff Whitley,Peter Beagrie,Terry Cooke,Gary Megson"},
+{p:"Name a City defender from the 2000s",s:1,a:"Richard Dunne,Sylvain Distin,Micah Richards,Nedum Onuoha,Vincent Kompany,Pablo Zabaleta,Stephen Jordan,Danny Mills,Ben Thatcher,Michael Ball,David Sommeil,Steve Howey,Richard Jobson,Vedran Corluka,Javier Garrido,Wayne Bridge,Joleon Lescott,Kolo Toure,Tal Ben Haim"},
+{p:"Name a City striker from the 2000s",s:1,a:"Shaun Goater,Robbie Fowler,Nicolas Anelka,Darius Vassell,Paulo Wanchope,Jon Macken,Andy Cole,Jo,Benjani,Robinho,Craig Bellamy,Carlos Tevez,Emmanuel Adebayor,Roque Santa Cruz,Rolando Bianchi,Daniel Sturridge,Georgios Samaras,Felipe Caicedo,Bernardo Corradi,Paul Dickov"}
 ],
 draftKo:[
 {p:"Name a club City beat in the 2022–23 FA Cup",a:"Manchester United/Man United/Man Utd,Arsenal,Chelsea,Sheffield United/Sheff Utd,Burnley,Bristol City"},
@@ -373,7 +403,12 @@ draftLeague:[
 {p:"Name a club Matt Turner has played for",a:"Arsenal,New England Revolution/New England,Nottingham Forest/Forest,Crystal Palace/Palace,Lyon/Olympique Lyonnais,Richmond Kickers/Richmond,Jacksonville Armada/Jacksonville"},
 {p:"Name a club Tim Howard played for",a:"Everton,Manchester United/Man United/Man Utd,MetroStars/New York MetroStars,Colorado Rapids/Colorado,Memphis 901"},
 {p:"Name a club DeAndre Yedlin has played for",a:"Seattle Sounders/Seattle,Tottenham Hotspur/Tottenham/Spurs,Newcastle United/Newcastle,Sunderland,Galatasaray,Inter Miami/Miami,FC Cincinnati/Cincinnati"},
-{p:"Name a club Brad Friedel played for",a:"Blackburn Rovers/Blackburn,Aston Villa/Villa,Tottenham Hotspur/Tottenham/Spurs,Liverpool,Galatasaray,Columbus Crew/Columbus"}
+{p:"Name a club Brad Friedel played for",a:"Blackburn Rovers/Blackburn,Aston Villa/Villa,Tottenham Hotspur/Tottenham/Spurs,Liverpool,Galatasaray,Columbus Crew/Columbus"},
+{p:"Name a USMNT goalscorer in 2022",s:1,a:"Christian Pulisic,Jesus Ferreira,Paul Arriola,Tim Weah/Timothy Weah,Haji Wright,Brenden Aaronson,Weston McKennie,Jordan Morris,Antonee Robinson/Jedi Robinson,Walker Zimmerman"},
+{p:"Name a USMNT goalscorer in 2023",s:1,a:"Christian Pulisic,Jesus Ferreira,Ricardo Pepi,Folarin Balogun,Gio Reyna/Giovanni Reyna,Brandon Vazquez,Weston McKennie,Brenden Aaronson,Antonee Robinson/Jedi Robinson,Tim Weah/Timothy Weah,Djordje Mihailovic,Chris Richards,Gianluca Busio,Cade Cowell,Bryan Reynolds,Alex Zendejas/Alejandro Zendejas"},
+{p:"Name a USMNT goalscorer in 2024",s:1,a:"Christian Pulisic,Folarin Balogun,Gio Reyna/Giovanni Reyna,Tim Weah/Timothy Weah,Ricardo Pepi,Haji Wright,Tyler Adams,Yunus Musah,Luca de la Torre"},
+{p:"Name a USMNT goalscorer in 2025",s:1,a:"Folarin Balogun,Haji Wright,Malik Tillman,Patrick Agyemang,Diego Luna,Gio Reyna/Giovanni Reyna,Chris Richards,Brenden Aaronson,Alex Freeman,Jack McGlynn,Max Arfsten,Sebastian Berhalter,Caden Clark,Matko Miljevic,Tanner Tessmann,Brian White,Alex Zendejas/Alejandro Zendejas"},
+{p:"Name a player with an assist for the USMNT in 2025",s:1,a:"Christian Pulisic,Malik Tillman,Diego Luna,Max Arfsten,Gio Reyna/Giovanni Reyna,Sergino Dest,Brenden Aaronson,Sebastian Berhalter,Jack McGlynn,Cristian Roldan,Auston Trusty,Caden Clark,Emeka Eneli,DeJuan Jones,John Tolkin"}
 ],
 draftKo:[
 {p:"Name a team Gregg Berhalter has managed",a:"USA/United States/USMNT,Columbus Crew/Columbus,Chicago Fire/Chicago,Hammarby"}
