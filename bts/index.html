@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purple Ocean: Daily BTS Quiz | BTS Trivia World Tour</title>
+<meta name="claude:search" content="A daily BTS trivia quiz played as a world tour. Each day everyone gets the same seven open questions about BTS, one per tour city, and rarer correct answers make for bigger nights. Keep three hearts of energy to finish all seven cities. Night-purple stage with a shareable emoji result.">
+<meta name="description" content="A free daily BTS quiz played as a world tour. Seven cities, seven BTS questions, and the rarer your answer, the bigger the night. Keep your energy up and see how far you get. New tour every day.">
+<meta property="og:title" content="Purple Ocean: Daily BTS Quiz">
+<meta property="og:description" content="Seven cities, seven BTS questions. The rarer your answer, the bigger the night.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232a1a55'/%3E%3Cpath d='M50 80C18 58 22 30 38 28c6-1 10 3 12 8 2-5 6-9 12-8 16 2 20 30-12 52z' fill='%23b79cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Purple <span>Ocean</span></h1><span class="meta" id="meta"></span></div><div class="tally"><div><b class="hearts" id="hearts" role="img"></b><span>Energy</span></div><div><b id="cities">0</b><span>Cities</span></div><div><b id="stk">0</b><span>Streak</span></div></div></header>
+<section class="route" aria-label="Your tour route"><div class="bh"><span>The world tour</span><span id="route"></span></div><div class="tiles" id="tiles"></div></section>
+<section class="panel" id="panel" aria-live="polite"></section>
+<p class="note">A fan-made quiz, not affiliated with BTS, BigHit Music or HYBE.</p>
+</div>
+<script>
+window.TOUR={
+id:"ot7",
+edition:"BTS",
+intro:"BTS are back on the road with ARIRANG. You've got seven cities in seven nights. Keep the energy up and see how far the tour goes.",
+// Answers run from the one we guess most ARMY give to the rarest. Aliases after "/". s:1 also accepts a surname.
+questions:[
+{p:"Name a BTS member by their birth name",a:"Jeon Jungkook/Jeon Jung-kook/Jeon Jung Kook,Kim Taehyung/Kim Tae-hyung,Min Yoongi/Min Yoon-gi,Park Jimin/Park Ji-min,Kim Namjoon/Kim Nam-joon/Kim Namjun,Kim Seokjin/Kim Seok-jin,Jung Hoseok/Jung Ho-seok/Jung Hosok"},
+{p:"Name a BTS song that hit No. 1 on the Billboard Hot 100",a:"Dynamite,Butter,SWIM,Permission to Dance,My Universe,Life Goes On,Savage Love"},
+{p:"Name a BTS album that hit No. 1 on the Billboard 200",a:"Map of the Soul: 7/Map of the Soul 7/MOTS 7/MOTS7,BE,ARIRANG,Proof,Map of the Soul: Persona/Persona,Love Yourself: Answer/Answer/Love Yourself Answer,Love Yourself: Tear/Tear/Love Yourself Tear"},
+{p:"Name a song on ARIRANG, the 2026 album",a:"SWIM,Hooligan,Body to Body,Merry Go Round,NORMAL,Aliens,FYA,Into the Sun,Please,One More Night,2.0/2 0/Two Point O,Like Animals,they don't know 'bout us/They Dont Know Bout Us/They Dont Know About Us,No. 29/No 29/Number 29"},
+{p:"Name a city on the ARIRANG world tour",a:"Las Vegas,Los Angeles/LA/Inglewood,Tokyo,London,Paris/Saint-Denis,New Jersey/East Rutherford/New York,Busan,Goyang,Mexico City,Madrid,Chicago,Toronto,Singapore,Bangkok,Sydney,Melbourne,Jakarta,Sao Paulo,Munich,Foxborough/Boston,Arlington/Dallas,Tampa,Hong Kong,Manila/Bocaue/Bulacan,Kuala Lumpur,Bogota,Lima,Santiago,Buenos Aires/La Plata,Brussels,Baltimore,Stanford/San Francisco/Bay Area,Kaohsiung,El Paso"},
+{p:"Name a BTS single released before 2017",a:"Blood Sweat & Tears/Blood Sweat and Tears,Fire,I Need U,Dope,Save Me,Run,Boy in Luv/Boy in Love,No More Dream,N.O/NO,Danger,Just One Day,War of Hormone,Young Forever,We Are Bulletproof Pt. 2/We Are Bulletproof Pt 2/We Are Bulletproof"},
+{p:"Name an artist BTS have released a song with",a:"Coldplay,Halsey,Nicki Minaj,Steve Aoki,Jason Derulo,Lauv,Snoop Dogg,Benny Blanco,Desiigner/Designer,Jawsh 685/Jawsh,Juice WRLD/Juice World"},
+{p:"Name a solo single by a BTS member",a:"Seven,Like Crazy,Standing Next to You,The Astronaut,Haegeum,Daechwita,Who,Set Me Free Pt. 2/Set Me Free Pt 2/Set Me Free,Slow Dancing,Love Me Again,Wild Flower,Arson,People Pt. 2/People Pt 2/People,Dreamers,Running Wild,Rainy Days,Come Back to Me,Lost!/Lost,Sweet Dreams,Mona Lisa,Super Tuna,FRI(END)S/Friends,Killin' It Girl/Killing It Girl,Don't Say You Love Me/Dont Say You Love Me,I'll Be There/Ill Be There,Daydream,Chicken Noodle Soup,Neuron"},
+{p:"Name a solo album or mixtape by a BTS member",a:"Golden,FACE,Layover,Indigo,D-Day/D Day,Jack in the Box,MUSE,Happy,D-2/D 2,Right Place Wrong Person,Echo,Hope World,Agust D,mono./Mono,Hope on the Street Vol. 1/Hope on the Street,RM"},
+{p:"Name a song from Map of the Soul: 7",a:"ON,Black Swan,Boy With Luv/Boy With Love,Filter,Make It Right,My Time,Inner Child,Moon,Dionysus,Friends,Louder Than Bombs,Interlude: Shadow/Shadow,Outro: Ego/Ego,Intro: Persona/Persona,UGH!/Ugh,00:00 (Zero O'Clock)/Zero O Clock/Zero Oclock/00 00,We Are Bulletproof: the Eternal/We Are Bulletproof the Eternal/The Eternal,Jamais Vu,Respect"},
+{p:"Name a BTS variety or behind-the-scenes series",a:"Run BTS!/Run BTS,In the SOOP/In the Soop,Bon Voyage/BTS Bon Voyage,Bangtan Bomb/Bangtan Bombs,BTS Festa/Festa,Are You Sure?!/Are You Sure,American Hustle Life,Rookie King,BTS Gayo"},
+{p:"Name a BTS concert film or documentary, group or solo",a:"Burn the Stage,Bring the Soul,Yet to Come in Cinemas/Yet to Come,Break the Silence,Permission to Dance on Stage/PTD on Stage,BTS Monuments: Beyond the Star/Beyond the Star/Monuments,Jung Kook: I Am Still/I Am Still,SUGA: Road to D-Day/Road to D-Day,j-hope IN THE BOX/Hope in the Box/J-Hope in the Box,Love Yourself in Seoul,RM: Right People Wrong Place/Right People Wrong Place,Agust D Tour D-Day: The Movie/D-Day the Movie"},
+{p:"Name a BTS world tour before ARIRANG",a:"Love Yourself: Speak Yourself/Speak Yourself,Love Yourself World Tour/Love Yourself,Permission to Dance on Stage/Permission to Dance/PTD,The Wings Tour/Wings Tour/Wings,The Most Beautiful Moment in Life On Stage/HYYH On Stage/Most Beautiful Moment in Life,The Red Bullet/Red Bullet"},
+{p:"Name a song from BE",a:"Life Goes On,Dynamite,Blue & Grey/Blue and Grey,Telepathy,Fly to My Room,Stay,Dis-ease/Disease"},
+{p:"Name a song from Wings or You Never Walk Alone",a:"Blood Sweat & Tears/Blood Sweat and Tears,Spring Day,Not Today,Lie,Awake,Stigma,Begin,First Love,Reflection,Mama,21st Century Girl,Am I Wrong,Lost,2! 3!/Two Three/2 3,Intro: Boy Meets Evil/Boy Meets Evil,A Supplementary Story: You Never Walk Alone/You Never Walk Alone,BTS Cypher 4/Cypher 4,Interlude: Wings,Outro: Wings"},
+{p:"Name a song from the Love Yourself series: Her, Tear or Answer",a:"DNA,Fake Love,Idol,Mic Drop,Euphoria,Serendipity,Best of Me,Epiphany,Singularity,Magic Shop,The Truth Untold,Airplane Pt. 2/Airplane Pt 2/Airplane,Go Go,Answer: Love Myself/Love Myself,Anpanman,Pied Piper,Love Maze,Dimple,I'm Fine/Im Fine,So What,Paradise,134340,Trivia: Seesaw/Seesaw,Trivia: Just Dance/Just Dance,Trivia: Love,Outro: Tear,Sea,Outro: Her"},
+{p:"Name a song BTS have performed at the Grammys",a:"Dynamite,Butter,Old Town Road"},
+{p:"Name a BTS song with a number in its title",a:"00:00 (Zero O'Clock)/Zero O Clock/00 00,2! 3!/2 3,Airplane Pt. 2/Airplane Pt 2,21st Century Girl,134340,We Are Bulletproof Pt. 2/We Are Bulletproof Pt 2,2.0/2 0,No. 29/No 29,BTS Cypher 4/Cypher 4/Cypher Pt. 4,Cypher Pt. 3: Killer/Cypher Pt 3/Cypher 3,Cypher Pt. 2: Triptych/Cypher Pt 2/Cypher 2,BTS Cypher Pt. 1/Cypher Pt 1/Cypher 1"},
+{p:"Name a city a BTS member was born or grew up in",a:"Busan,Daegu,Gwangju,Seoul,Ilsan/Goyang,Gwacheon,Geochang,Anyang"},
+{p:"Name a BTS song first released in Japanese",a:"Film Out,Lights,Stay Gold,Your Eyes Tell,Crystal Snow,Don't Leave Me/Dont Leave Me,For You,Let Go,Bird,Good Day,The Stars,Wake Up"}
+]};
+</script>
+<script src="tour.js"></script>
+</body>
+</html>
