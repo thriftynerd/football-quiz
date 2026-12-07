@@ -156,26 +156,7 @@ league:[
 {t:"S",p:"Name a Wrexham scorer in 2024–25, promotion from League One",s:1,a:"Elliot Lee,Oliver Rathbone/Ollie Rathbone,Max Cleworth,Steven Fletcher,Sam Smith,Jack Marriott,Paul Mullin,James McClean,Andy Cannon,Ollie Palmer,Jay Rodriguez,George Dobson,Matty James,Ryan Barnett,Modou Faal,Ryan Longman,Will Boyle,Lewis Brunt,Aaron James,Harry Ashfield,Sebastian Revan"},
 {t:"S",p:"Name a Wrexham goalscorer in 2022–23",s:1,a:"Paul Mullin,Ollie Palmer,Elliot Lee,Aaron Hayden,Sam Dalby,Thomas O'Connor/Tom O'Connor,Jordan Davies,Ben Tozer,Jacob Mendy,James Jones,Jake Bickerstaff,Anthony Forde,Luke Young,Jordan Tunnicliffe,Eoghan O'Connell,Reece Hall-Johnson"},
 {t:"S",p:"Name a Wrexham league goalscorer in 2004–05",s:1,a:"Juan Ugarte,Hector Sam,Chris Llewellyn,Andy Holt,Dennis Lawrence,Darren Ferguson,Mark Jones,Stephen Roberts,Carlos Edwards"},
-{t:"S",p:"Name a Wrexham league goalscorer in 2007–08",s:1,a:"Michael Proctor,Neil Roberts,Marc Williams,Chris Llewellyn,Wes Baynes,Drewe Broughton,Steve Evans,Danny Sonner,Levi Mackin,Paul Hall,Simon Spender"}
-],
-ko:[
-{t:"R",p:"Name a club Wrexham faced in the European Cup Winners' Cup",a:"Manchester United/Man United,Roma/AS Roma,Porto/FC Porto,Anderlecht,Real Zaragoza/Zaragoza,Hajduk Split,FC Zurich/Zurich,Magdeburg/FC Magdeburg,Djurgarden/Djurgardens,Rijeka,Lyngby,Petrolul Ploiesti/Petrolul,Stal Rzeszow,Zurrieq/FC Zurrieq"},
-{t:"X",p:"Name a member of the Wrexham Hall of Fame",s:1,a:"Mickey Thomas,Joey Jones,Arfon Griffiths,Brian Flynn,Dixie McNeil,Andy Morrell,Tommy Bamford,Denis Smith,Gary Bennett,John Neal,Kevin Russell,Mel Sutton,Eddie May,Ken Barnes"},
-{t:"M",p:"Name a club Phil Parkinson managed before Wrexham",a:"Bolton Wanderers/Bolton,Sunderland,Bradford City/Bradford,Charlton Athletic/Charlton,Hull City/Hull,Colchester United/Colchester"},
-{t:"O",p:"Name a club Paul Mullin has played for, apart from Wrexham",a:"Tranmere Rovers/Tranmere,Cambridge United/Cambridge,Rotherham United/Rotherham,Wigan Athletic/Wigan,Morecambe,Swindon Town/Swindon,Bradford City/Bradford,Huddersfield Town/Huddersfield,Vauxhall Motors"},
-{t:"P",p:"Name a player who played for Wrexham in the 2022–23 National League title season",s:1,a:"Paul Mullin,Ben Foster,Ollie Palmer,Elliot Lee,Ben Tozer,Aaron Hayden,Jordan Davies,Luke Young,Mark Howard,Thomas O'Connor/Tom O'Connor,Sam Dalby,Andy Cannon,Anthony Forde,Callum McFadzean,Jordan Tunnicliffe,Eoghan O'Connell,Jacob Mendy,Rob Lainton,Bryce Hosannah,Max Cleworth,Ryan Barnett,James Jones,Reece Hall-Johnson,Liam McAlinden,Scott Butler,Harry Lennon,Ryan Austin,Jake Bickerstaff,Aaron James,Kai Evans,David Jones"},
-{t:"R",p:"Name a club Wrexham played in the 2025–26 FA Cup",a:"Chelsea,Nottingham Forest/Forest,Ipswich Town/Ipswich"},
-{t:"O",p:"Name a club Kieffer Moore has played for, apart from Wrexham",a:"Cardiff City/Cardiff,Bournemouth/AFC Bournemouth,Ipswich Town/Ipswich,Sheffield United/Sheff Utd,Wigan Athletic/Wigan,Barnsley,Rotherham United/Rotherham,Yeovil Town/Yeovil,Forest Green Rovers/Forest Green,Torquay United/Torquay,Viking/Viking FK,Dorchester Town/Dorchester,Truro City/Truro"},
-{t:"R",p:"Name a club Wrexham played in the 2022–23 FA Cup",a:"Sheffield United/Sheff Utd,Coventry City/Coventry,Oldham Athletic/Oldham,Farnborough,Blyth Spartans/Blyth"},
-{t:"T",p:"Name a club that finished in the top seven of the 2021–22 National League, apart from Wrexham",a:"Stockport County/Stockport,Grimsby Town/Grimsby,Notts County,Chesterfield,Solihull Moors/Solihull,FC Halifax Town/Halifax"},
-{t:"F",p:"Name a Wrexham scorer in the famous 2–1 FA Cup win over Arsenal in 1992",s:1,a:"Mickey Thomas,Steve Watkin"},
-{t:"O",p:"Name a club Arthur Okonkwo has played for",a:"Wrexham,Arsenal,Crewe Alexandra/Crewe,Sturm Graz"},
-{t:"O",p:"Name a club Mickey Thomas played for",a:"Wrexham,Manchester United/Man United/Man Utd,Everton,Chelsea,Leeds United/Leeds,Stoke City/Stoke,Brighton & Hove Albion/Brighton,West Bromwich Albion/West Brom/WBA,Shrewsbury Town/Shrewsbury,Wichita Wings"},
-{t:"X",p:"Name a Wrexham player who went to the 2026 World Cup",s:1,a:"Liberato Cacace,Dominic Hyam/Dom Hyam"},
-{t:"X",p:"Name a club Wrexham have played at Wembley",a:"Bromley,Grimsby Town/Grimsby,Newport County/Newport"}
-],
-// Drafts waiting for Michael's review. Not served until moved (appended) into league/ko.
-draftLeague:[
+{t:"S",p:"Name a Wrexham league goalscorer in 2007–08",s:1,a:"Michael Proctor,Neil Roberts,Marc Williams,Chris Llewellyn,Wes Baynes,Drewe Broughton,Steve Evans,Danny Sonner,Levi Mackin,Paul Hall,Simon Spender"},
 {t:"R",p:"Name a club Wrexham played in the 1977–78 Third Division title season",a:"Sheffield Wednesday/Sheff Wed,Portsmouth,Chester/Chester City,Tranmere Rovers/Tranmere,Shrewsbury Town/Shrewsbury,Preston North End/Preston,Port Vale,Plymouth Argyle/Plymouth,Swindon Town/Swindon,Walsall,Carlisle United/Carlisle,Oxford United/Oxford,Bradford City/Bradford,Gillingham,Peterborough United/Peterborough,Cambridge United/Cambridge,Rotherham United/Rotherham,Lincoln City/Lincoln,Hereford United/Hereford,Exeter City/Exeter,Colchester United/Colchester,Chesterfield,Bury"},
 {t:"P",p:"Name a player in Wrexham's 1977–78 Third Division title-winning squad",s:1,a:"Mickey Thomas,Dixie McNeil,Arfon Griffiths,Bobby Shinton,Graham Whittle,Dai Davies,Mel Sutton,Gareth Davies,Les Cartwright,Alan Hill,Alan Dwyer,Wayne Cegielski,John Lyons,Billy Ashcroft,Brian Lloyd,Eddie Niedzwiecki,Mickey Evans,John Roberts,Steve Kenworthy,Steve Buxton,Stuart Lee,Mike Williams"},
 {t:"M",p:"Name a Wrexham manager from the 1970s or 1980s",s:1,a:"Brian Flynn,Arfon Griffiths,John Neal,Dixie McNeil,Mel Sutton,Bobby Roberts"},
@@ -192,7 +173,21 @@ draftLeague:[
 {t:"T",p:"Name a club that finished in the top seven of 2023–24 League Two, apart from Wrexham",a:"Stockport County/Stockport,Mansfield Town/Mansfield,Milton Keynes Dons/MK Dons,Crawley Town/Crawley,Doncaster Rovers/Doncaster,Crewe Alexandra/Crewe"},
 {t:"T",p:"Name a club that finished in the top seven of the 2022–23 National League, apart from Wrexham",a:"Notts County,Chesterfield,Woking,Barnet,Bromley,Boreham Wood"}
 ],
-draftKo:[
+ko:[
+{t:"R",p:"Name a club Wrexham faced in the European Cup Winners' Cup",a:"Manchester United/Man United,Roma/AS Roma,Porto/FC Porto,Anderlecht,Real Zaragoza/Zaragoza,Hajduk Split,FC Zurich/Zurich,Magdeburg/FC Magdeburg,Djurgarden/Djurgardens,Rijeka,Lyngby,Petrolul Ploiesti/Petrolul,Stal Rzeszow,Zurrieq/FC Zurrieq"},
+{t:"X",p:"Name a member of the Wrexham Hall of Fame",s:1,a:"Mickey Thomas,Joey Jones,Arfon Griffiths,Brian Flynn,Dixie McNeil,Andy Morrell,Tommy Bamford,Denis Smith,Gary Bennett,John Neal,Kevin Russell,Mel Sutton,Eddie May,Ken Barnes"},
+{t:"M",p:"Name a club Phil Parkinson managed before Wrexham",a:"Bolton Wanderers/Bolton,Sunderland,Bradford City/Bradford,Charlton Athletic/Charlton,Hull City/Hull,Colchester United/Colchester"},
+{t:"O",p:"Name a club Paul Mullin has played for, apart from Wrexham",a:"Tranmere Rovers/Tranmere,Cambridge United/Cambridge,Rotherham United/Rotherham,Wigan Athletic/Wigan,Morecambe,Swindon Town/Swindon,Bradford City/Bradford,Huddersfield Town/Huddersfield,Vauxhall Motors"},
+{t:"P",p:"Name a player who played for Wrexham in the 2022–23 National League title season",s:1,a:"Paul Mullin,Ben Foster,Ollie Palmer,Elliot Lee,Ben Tozer,Aaron Hayden,Jordan Davies,Luke Young,Mark Howard,Thomas O'Connor/Tom O'Connor,Sam Dalby,Andy Cannon,Anthony Forde,Callum McFadzean,Jordan Tunnicliffe,Eoghan O'Connell,Jacob Mendy,Rob Lainton,Bryce Hosannah,Max Cleworth,Ryan Barnett,James Jones,Reece Hall-Johnson,Liam McAlinden,Scott Butler,Harry Lennon,Ryan Austin,Jake Bickerstaff,Aaron James,Kai Evans,David Jones"},
+{t:"R",p:"Name a club Wrexham played in the 2025–26 FA Cup",a:"Chelsea,Nottingham Forest/Forest,Ipswich Town/Ipswich"},
+{t:"O",p:"Name a club Kieffer Moore has played for, apart from Wrexham",a:"Cardiff City/Cardiff,Bournemouth/AFC Bournemouth,Ipswich Town/Ipswich,Sheffield United/Sheff Utd,Wigan Athletic/Wigan,Barnsley,Rotherham United/Rotherham,Yeovil Town/Yeovil,Forest Green Rovers/Forest Green,Torquay United/Torquay,Viking/Viking FK,Dorchester Town/Dorchester,Truro City/Truro"},
+{t:"R",p:"Name a club Wrexham played in the 2022–23 FA Cup",a:"Sheffield United/Sheff Utd,Coventry City/Coventry,Oldham Athletic/Oldham,Farnborough,Blyth Spartans/Blyth"},
+{t:"T",p:"Name a club that finished in the top seven of the 2021–22 National League, apart from Wrexham",a:"Stockport County/Stockport,Grimsby Town/Grimsby,Notts County,Chesterfield,Solihull Moors/Solihull,FC Halifax Town/Halifax"},
+{t:"F",p:"Name a Wrexham scorer in the famous 2–1 FA Cup win over Arsenal in 1992",s:1,a:"Mickey Thomas,Steve Watkin"},
+{t:"O",p:"Name a club Arthur Okonkwo has played for",a:"Wrexham,Arsenal,Crewe Alexandra/Crewe,Sturm Graz"},
+{t:"O",p:"Name a club Mickey Thomas played for",a:"Wrexham,Manchester United/Man United/Man Utd,Everton,Chelsea,Leeds United/Leeds,Stoke City/Stoke,Brighton & Hove Albion/Brighton,West Bromwich Albion/West Brom/WBA,Shrewsbury Town/Shrewsbury,Wichita Wings"},
+{t:"X",p:"Name a Wrexham player who went to the 2026 World Cup",s:1,a:"Liberato Cacace,Dominic Hyam/Dom Hyam"},
+{t:"X",p:"Name a club Wrexham have played at Wembley",a:"Bromley,Grimsby Town/Grimsby,Newport County/Newport"},
 {t:"R",p:"Name a club Wrexham beat in the 1977–78 FA Cup, when they reached the quarter-finals",a:"Newcastle United/Newcastle,Blyth Spartans/Blyth,Bristol City,Preston North End/Preston,Burton Albion/Burton"},
 {t:"R",p:"Name a club Wrexham beat in the 1977–78 League Cup before losing to Liverpool in the quarter-finals",a:"Charlton Athletic/Charlton,Bristol City,Swindon Town/Swindon,Stockport County/Stockport"},
 {t:"F",p:"Name a Wrexham player who scored, in the match or the shootout, in the 2013 FA Trophy final",s:1,a:"Kevin Thornton,Danny Wright,Johnny Hunt,Chris Westwood,Adrian Cieslewicz"},
@@ -200,10 +195,15 @@ draftKo:[
 {t:"X",p:"Name a club Wrexham have played on a summer tour since 2023",a:"Manchester United/Man United/Man Utd,Chelsea,Liverpool,Leeds United/Leeds,Sunderland,Bournemouth/AFC Bournemouth,Vancouver Whitecaps/Vancouver,LA Galaxy II/LA Galaxy/Galaxy,Philadelphia Union II/Philadelphia Union/Union,Melbourne Victory,Sydney FC/Sydney,Wellington Phoenix/Wellington"},
 {t:"X",p:"Name a city where Wrexham have played on a summer tour since 2023",a:"New York/New York City/NYC/Bronx,Philadelphia/Chester,San Diego,Los Angeles/LA/Carson,Sydney,Melbourne,Vancouver,Tampa,Wellington,Santa Clara,Santa Barbara,Chapel Hill"}
 ],
+// Drafts waiting for Michael's review. Not served until moved (appended) into league/ko.
+draftLeague:[
+
+],
+draftKo:[
+
+],
 // Penalty-shootout questions (a few answers each). pens is served; draftPens waits for review.
 pens:[
-],
-draftPens:[
 {t:"F",p:"Name a Wrexham scorer in the 2005 Football League Trophy final",s:1,a:"Juan Ugarte,Darren Ferguson"},
 {t:"X",p:"Name a Hollywood star who bought Wrexham in 2021",s:1,a:"Ryan Reynolds,Rob McElhenney"},
 {t:"X",p:"Name the goalkeeper who saved a stoppage-time penalty against Notts County in April 2023",s:1,a:"Ben Foster"},
@@ -211,6 +211,9 @@ draftPens:[
 {t:"H",p:"Name Wrexham's record appearance maker",s:1,a:"Arfon Griffiths"},
 {t:"X",p:"Name the player Wrexham paid a club-record fee for in 2025",s:1,a:"Nathan Broadhead"},
 {t:"T",p:"Name the club that finished above Wrexham in 2024–25 League One",a:"Birmingham City/Birmingham"}
+],
+draftPens:[
+
 ],
 };
 export const nilsatis={
