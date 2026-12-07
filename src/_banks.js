@@ -136,7 +136,12 @@ league:[
 {p:"Name a club Nathan Broadhead has played for",a:"Wrexham,Ipswich Town/Ipswich,Everton,Sunderland,Wigan Athletic/Wigan,Burton Albion/Burton"},
 {p:"Name a club Wrexham played in the 2024–25 League One season",a:"Birmingham City/Birmingham,Stockport County/Stockport,Charlton Athletic/Charlton,Huddersfield Town/Huddersfield,Bolton Wanderers/Bolton,Reading,Wycombe Wanderers/Wycombe,Leyton Orient/Orient,Barnsley,Blackpool,Wigan Athletic/Wigan,Rotherham United/Rotherham,Peterborough United/Peterborough/Posh,Lincoln City/Lincoln,Mansfield Town/Mansfield,Exeter City/Exeter,Stevenage,Bristol Rovers,Northampton Town/Northampton,Burton Albion/Burton,Crawley Town/Crawley,Cambridge United/Cambridge,Shrewsbury Town/Shrewsbury"},
 {p:"Name a club Conor Coady has played for",a:"Wrexham,Wolverhampton Wanderers/Wolves,Liverpool,Everton,Leicester City/Leicester,Huddersfield Town/Huddersfield,Sheffield United/Sheff Utd"},
-{p:"Name a player who won international caps while playing for Wrexham",s:1,a:"Joey Jones,Mickey Thomas,Kieffer Moore,Nathan Broadhead,Dominic Hyam/Dom Hyam,Dennis Lawrence,Carlos Edwards,Liberato Cacace,Dai Davies,Arfon Griffiths,Hector Sam"}
+{p:"Name a player who won international caps while playing for Wrexham",s:1,a:"Joey Jones,Mickey Thomas,Kieffer Moore,Nathan Broadhead,Dominic Hyam/Dom Hyam,Dennis Lawrence,Carlos Edwards,Liberato Cacace,Dai Davies,Arfon Griffiths,Hector Sam"},
+{p:"Name a Wrexham scorer in 2023–24, promotion from League Two",s:1,a:"Paul Mullin,Elliot Lee,Ollie Palmer,Steven Fletcher,Andy Cannon,Sam Dalby,James McClean,Will Boyle,Jordan Davies,James Jones,Luke Young,Jacob Mendy,Ryan Barnett,Jake Bickerstaff,Anthony Forde,Aaron Hayden,Jordan Tunnicliffe,Ben Tozer,Thomas O'Connor/Tom O'Connor,Max Cleworth,Jack Marriott"},
+{p:"Name a goalkeeper who has played for Wrexham since 2021",s:1,a:"Ben Foster,Arthur Okonkwo,Mark Howard,Danny Ward,Rob Lainton,Anthony Patterson,Callum Burton,Christian Dibble"},
+{p:"Name a Wrexham player since 2021 who has also played in the Premier League",s:1,a:"Ben Foster,Conor Coady,James McClean,Jay Rodriguez,Steven Fletcher,Kieffer Moore,Danny Ward,Lewis O'Brien,Matty James,Joe Worrall,Anthony Patterson,Nathan Broadhead,Issa Kabore"},
+{p:"Name a player who went from Wrexham to play in England's top flight",s:1,a:"Joey Jones,Mickey Thomas,Bryan Hughes,Chris Armstrong,Billy Ashcroft"},
+{p:"Name a Wrexham scorer in 2024–25, promotion from League One",s:1,a:"Elliot Lee,Oliver Rathbone/Ollie Rathbone,Max Cleworth,Steven Fletcher,Sam Smith,Jack Marriott,Paul Mullin,James McClean,Andy Cannon,Ollie Palmer,Jay Rodriguez,George Dobson,Matty James,Ryan Barnett,Modou Faal,Ryan Longman,Will Boyle,Lewis Brunt,Aaron James,Harry Ashfield,Sebastian Revan"}
 ],
 ko:[
 {p:"Name a club Wrexham faced in the European Cup Winners' Cup",a:"Manchester United/Man United,Roma/AS Roma,Porto/FC Porto,Anderlecht,Real Zaragoza/Zaragoza,Hajduk Split,FC Zurich/Zurich,Magdeburg/FC Magdeburg,Djurgarden/Djurgardens,Rijeka,Lyngby,Petrolul Ploiesti/Petrolul,Stal Rzeszow,Zurrieq/FC Zurrieq"},
@@ -150,22 +155,20 @@ ko:[
 {p:"Name a club that finished in the top seven of the 2021–22 National League, apart from Wrexham",a:"Stockport County/Stockport,Grimsby Town/Grimsby,Notts County,Chesterfield,Solihull Moors/Solihull,FC Halifax Town/Halifax"},
 {p:"Name a Wrexham scorer in the famous 2–1 FA Cup win over Arsenal in 1992",s:1,a:"Mickey Thomas,Steve Watkin"},
 {p:"Name a club Arthur Okonkwo has played for",a:"Wrexham,Arsenal,Crewe Alexandra/Crewe,Sturm Graz"},
-{p:"Name a club Mickey Thomas played for",a:"Wrexham,Manchester United/Man United/Man Utd,Everton,Chelsea,Leeds United/Leeds,Stoke City/Stoke,Brighton & Hove Albion/Brighton,West Bromwich Albion/West Brom/WBA,Shrewsbury Town/Shrewsbury,Wichita Wings"}
+{p:"Name a club Mickey Thomas played for",a:"Wrexham,Manchester United/Man United/Man Utd,Everton,Chelsea,Leeds United/Leeds,Stoke City/Stoke,Brighton & Hove Albion/Brighton,West Bromwich Albion/West Brom/WBA,Shrewsbury Town/Shrewsbury,Wichita Wings"},
+{p:"Name a Wrexham player who went to the 2026 World Cup",s:1,a:"Liberato Cacace,Dominic Hyam/Dom Hyam"},
+{p:"Name a club Wrexham have played at Wembley",a:"Bromley,Grimsby Town/Grimsby,Newport County/Newport"}
 ],
 // Drafts waiting for Michael's review. Not served until moved (appended) into league/ko.
 draftLeague:[
-{p:"Name a Wrexham scorer in 2023–24, promotion from League Two",s:1,a:"Paul Mullin,Elliot Lee,Ollie Palmer,Steven Fletcher,Andy Cannon,Sam Dalby,James McClean,Will Boyle,Jordan Davies,James Jones,Luke Young,Jacob Mendy,Ryan Barnett,Jake Bickerstaff,Anthony Forde,Aaron Hayden,Jordan Tunnicliffe,Ben Tozer,Thomas O'Connor/Tom O'Connor,Max Cleworth,Jack Marriott"},
-{p:"Name a Wrexham scorer in 2024–25, promotion from League One",s:1,a:"Elliot Lee,Oliver Rathbone/Ollie Rathbone,Max Cleworth,Steven Fletcher,Sam Smith,Jack Marriott,Paul Mullin,James McClean,Andy Cannon,Ollie Palmer,Jay Rodriguez,George Dobson,Matty James,Ryan Barnett,Modou Faal,Ryan Longman,Will Boyle,Lewis Brunt,Aaron James,Harry Ashfield,Sebastian Revan"},
-{p:"Name a goalkeeper who has played for Wrexham since 2021",s:1,a:"Ben Foster,Arthur Okonkwo,Mark Howard,Danny Ward,Rob Lainton,Anthony Patterson,Callum Burton,Christian Dibble"},
-{p:"Name a Wrexham player since 2021 who has also played in the Premier League",s:1,a:"Ben Foster,Conor Coady,James McClean,Jay Rodriguez,Steven Fletcher,Kieffer Moore,Danny Ward,Lewis O'Brien,Matty James,Joe Worrall,Anthony Patterson,Nathan Broadhead,Issa Kabore"},
-{p:"Name a player who went from Wrexham to play in England's top flight",s:1,a:"Joey Jones,Mickey Thomas,Bryan Hughes,Chris Armstrong,Billy Ashcroft"},
+],
+draftKo:[
+],
+// Approved but held back so each day gets only one season-scorer question; append one per day later.
+heldLeague:[
 {p:"Name a Wrexham goalscorer in 2022–23",s:1,a:"Paul Mullin,Ollie Palmer,Elliot Lee,Aaron Hayden,Sam Dalby,Thomas O'Connor/Tom O'Connor,Jordan Davies,Ben Tozer,Jacob Mendy,James Jones,Jake Bickerstaff,Anthony Forde,Luke Young,Jordan Tunnicliffe,Eoghan O'Connell,Reece Hall-Johnson"},
 {p:"Name a Wrexham league goalscorer in 2004–05",s:1,a:"Juan Ugarte,Hector Sam,Chris Llewellyn,Andy Holt,Dennis Lawrence,Darren Ferguson,Mark Jones,Stephen Roberts,Carlos Edwards"},
 {p:"Name a Wrexham league goalscorer in 2007–08",s:1,a:"Michael Proctor,Neil Roberts,Marc Williams,Chris Llewellyn,Wes Baynes,Drewe Broughton,Steve Evans,Danny Sonner,Levi Mackin,Paul Hall,Simon Spender"}
-],
-draftKo:[
-{p:"Name a Wrexham player who went to the 2026 World Cup",s:1,a:"Liberato Cacace,Dominic Hyam/Dom Hyam"},
-{p:"Name a club Wrexham have played at Wembley",a:"Bromley,Grimsby Town/Grimsby,Newport County/Newport"}
 ]
 };
 export const nilsatis={
