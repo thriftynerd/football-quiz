@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Climb: Daily Wrexham AFC Quiz | Wrexham Football Trivia</title>
+<meta name="description" content="A free daily Wrexham AFC quiz. Ten Championship matchdays of Wrexham questions, then the play-offs and Wembley. The rarer your answer, the bigger the win. New questions every day.">
+<meta property="og:title" content="The Climb: Daily Wrexham AFC Quiz">
+<meta property="og:description" content="Ten Championship matchdays, then the play-offs. The rarer your answer, the bigger the win. Up the Town.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23c8102e'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A daily Wrexham AFC football quiz played as a Championship season. Each day everyone gets the same ten open questions about the club, and rarer correct answers win bigger. Finish in the top six to reach the play-offs, with harder questions, penalty shootouts and a final at Wembley. Red and white fixture board with a shareable emoji result.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+/* VOICE a fan's daily ritual with matchday energy: quick, tidy, a little dramatic, proud of the town
+   IDEA a Championship fixture board: ten matchdays at the Racecourse, then play-off nights and Wembley
+   PICTURE the board itself: red-and-white kit stripes filling with result tiles, ending in a drawn dragon pennant
+   COLOUR Wrexham red as the field, kit white, Wembley night navy for the play-offs, gold for promotion
+   TYPE Barlow Condensed for scores and prompts + Barlow for text
+   LAYOUT one column up to 820px: title and points, the board, then the prompt card; phone the same, tiles wrap */
+:root{color-scheme:light dark;--bg:light-dark(#f6efee,#170708);--ink:light-dark(#1d0b0d,#f3e9e8);--mute:light-dark(#6a4b4e,#c3a3a6);--panel:light-dark(#fff,#260d10);--edge:light-dark(#e3cfd0,#4a1c21);--red:#c8102e;--red2:#b30d28;--night:#10183d;--night2:#1c2860;--gold:#f2c230;--star:#e6eaff;--win:light-dark(#1f9d4c,#35c46a);--draw:#f2c230;--loss:#1d0b0d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.prompt,.num,.rec{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:16px max(16px,4vw) 32px}
+header{display:flex;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(36px,6vw,50px)}
+header h1 span{color:var(--red)}
+.meta{color:var(--mute);font-size:15px;font-weight:600}
+.tally{margin-left:auto;display:flex;gap:18px}
+.tally div{text-align:right}
+.tally b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif}
+.tally span{font-size:13px;color:var(--mute)}
+.board{border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,10fr) minmax(0,5fr)}
+@media(max-width:640px){.board{grid-template-columns:minmax(0,1fr)}}
+.lg{background:repeating-linear-gradient(90deg,var(--red) 0 10%,var(--red2) 10% 20%);padding:16px}
+.po{background:radial-gradient(120% 90% at 50% 0%,var(--night2),var(--night));padding:16px;color:var(--star)}
+.po.locked .tiles,.po.locked svg{opacity:.45}
+.bh{display:flex;justify-content:space-between;color:#fff;font-weight:600;font-size:14px;margin-bottom:10px;gap:8px}
+.tiles{display:grid;gap:6px}
+.lg .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+.po .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.t{aspect-ratio:1/1.05;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.45);color:#fff;text-align:center}
+.t b{font:700 clamp(18px,3.4vw,26px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.t small{font-size:13px;font-weight:600;opacity:.92}
+.t.W{background:#fff;color:var(--red2);border:0}.t.D{background:var(--draw);color:#1b1500;border:0}.t.L{background:var(--loss);border:0}
+.t.cur{border:3px solid #fff;background:rgba(255,255,255,.28)}
+.po .t.W{background:var(--gold);color:var(--night)}
+.flagwrap{display:flex;align-items:center;gap:10px;margin-top:10px}
+.flagwrap svg{width:58px;height:58px;flex:none}
+.flagwrap p{margin:0;font-size:14px;line-height:1.3}
+.panel{margin-top:18px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:clamp(18px,3.4vw,30px)}
+.panel.night{background:var(--night);border-color:var(--night2);color:var(--star)}
+.panel.night .lbl,.panel.night .note{color:#aab6e6}
+.lbl{color:var(--mute);font-size:15px;font-weight:600}
+.prompt{font-size:clamp(30px,5vw,46px);margin:8px 0 14px;text-wrap:balance}
+.timer{height:10px;border-radius:5px;background:var(--edge);overflow:hidden;margin-bottom:16px}
+.night .timer{background:var(--night2)}
+.timer i{display:block;height:100%;background:var(--win);transform-origin:left}
+.timer.hot i{background:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{flex:1 1 220px;font:600 18px Barlow,sans-serif;padding:11px 14px;min-height:50px;border-radius:8px;border:2px solid var(--edge);background:var(--bg);color:var(--ink)}
+.night input[type=text]{background:#0a1030;border-color:var(--night2);color:#fff}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:700 19px "Barlow Condensed",sans-serif;min-height:50px;padding:0 22px;border-radius:8px;border:0;cursor:pointer;background:var(--red);color:#fff}
+.night button{background:var(--gold);color:var(--night)}
+button.ghost{background:transparent;color:inherit;border:2px solid var(--edge)}
+.night button.ghost{border-color:var(--night2)}
+button:hover{filter:brightness(1.1)}
+button:active{transform:translateY(1px)}
+.fb{min-height:26px;margin-top:10px;font-weight:600}
+.fb.bad{color:var(--red)}
+.night .fb.bad{color:#ff8a8a}
+.res{display:flex;gap:18px;align-items:center;padding:14px 16px;border-radius:10px;background:var(--bg);margin-top:4px}
+.night .res{background:#0a1030}
+.res .num{font-size:54px;white-space:nowrap}
+.res p{margin:0}
+.rules{margin:10px 0 18px;padding-left:20px}
+.rules li{margin:5px 0}
+.rec{font-size:clamp(40px,7vw,60px);margin:4px 0 10px;text-wrap:balance}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--edge);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+th{font-size:13px;color:var(--mute);font-weight:600}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.t.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.shake,.t.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>The <span>Climb</span></h1><span class="meta" id="meta"></span></div><div class="tally"><div><b id="pts">0</b><span>Points</span></div><div><b id="pos">–</b><span>Position</span></div><div><b id="stk">0</b><span>Streak</span></div></div></header>
+<section class="board" aria-label="Your season">
+<div class="lg"><div class="bh"><span>Championship season</span><span>Top two go straight up</span></div><div class="tiles" id="lg"></div></div>
+<div class="po locked" id="po"><div class="bh"><span>Play-offs</span><span id="poh">3rd to 6th</span></div><div class="tiles" id="pl"></div><div class="flagwrap"><svg viewBox="0 0 58 58" aria-hidden="true"><rect x="6" y="4" width="3" height="52" rx="1.5" fill="#c9d0ee"/><path d="M9 6h40l-7 12 7 12H9z" fill="#c8102e"/><path d="M9 6h40l-3 5H9z" fill="#fff" opacity=".25"/><path d="M15 23c3-6 9-9 15-8l4-4 1 5c4 1 6 4 5 7-3-2-6-2-8 0 2 2 1 4-1 5-1-2-3-3-5-2-2 0-4 1-6 0-2 1-4 0-5-3z" fill="#fff"/><circle cx="33.5" cy="16.5" r="1" fill="#c8102e"/></svg><p id="flagt">Finish third to sixth for the play-offs: harder questions, then Wembley.</p></div></div>
+</section>
+<section class="panel" id="panel" aria-live="polite"></section>
+<p class="note">Also try <a href="../" style="color:inherit">Deep Run, the daily football quiz</a>.</p>
+</div>
+<script>
+{
+// Answers run from the one we guess most fans give to the rarest. Aliases after "/". s:1 also accepts a surname.
+const LEAGUE=[
+{p:"Name a player in Wrexham's 2026–27 squad",s:1,a:"Kieffer Moore,Danny Ward,Josh Windass,Nathan Broadhead,Max Cleworth,Lewis O'Brien,Dominic Hyam,Sam Smith,Anthony Patterson,Matty James,Oliver Rathbone/Ollie Rathbone,Callum Doyle,George Dobson,Callum O'Hare,Ryan Longman,Liberato Cacace,Ben Sheaf,Issa Kabore,Joe Worrall,Danny Imray,Jacques Ekomie,Benjamin Whiteman/Ben Whiteman,George Thomason,Bailey Cadamarteri,Zak Vyner,Sebastian Revan,Aaron James,Callum Burton"},
+{p:"Name a player who played for Wrexham in the 2024–25 promotion from League One",s:1,a:"Paul Mullin,Elliot Lee,James McClean,Ollie Palmer,Arthur Okonkwo,Steven Fletcher,Max Cleworth,Jack Marriott,Sam Smith,Oliver Rathbone/Ollie Rathbone,Andy Cannon,Jay Rodriguez,George Dobson,Lewis Brunt,Matty James,Dan Scarr,Thomas O'Connor/Tom O'Connor,Eoghan O'Connell,Ryan Longman,Mark Howard,Will Boyle,Jacob Mendy,Ryan Barnett,Callum Burton,Luke Bolton,Modou Faal/Mo Faal,Sebastian Revan,George Evans,Aaron James,Brad Foster,Josh Adam,Harry Ashfield,Jon Dadi Bodvarsson,Sam Dalby,Anthony Forde,James Jones"},
+{p:"Name a player who played for Wrexham in the 2023–24 promotion from League Two",s:1,a:"Paul Mullin,Elliot Lee,James McClean,Ollie Palmer,Ben Foster,Steven Fletcher,Andy Cannon,Arthur Okonkwo,Max Cleworth,Jack Marriott,Ben Tozer,Aaron Hayden,George Evans,Jordan Davies,Will Boyle,Luke Young,Thomas O'Connor/Tom O'Connor,Eoghan O'Connell,Mark Howard,Jacob Mendy,Anthony Forde,Sam Dalby,Callum McFadzean,Jordan Tunnicliffe,Luke Bolton,Ryan Barnett,James Jones,Luke McNicholas,Aaron James,Harry Ashfield,Liam McAlinden,Bryce Hosannah,Billy Waters,Jake Bickerstaff,Daniel Davies"},
+{p:"Name a Wrexham manager since 1989",s:1,a:"Phil Parkinson,Dean Saunders,Brian Flynn,Dean Keates,Denis Smith,Andy Morrell,Brian Little,Gary Mills,Sam Ricketts,Graham Barrow,Kevin Wilkin,Bryan Hughes"},
+{p:"Name a club Wrexham fans count as a rival",a:"Chester,Shrewsbury Town/Shrewsbury,Tranmere Rovers/Tranmere,Cardiff City/Cardiff,Swansea City/Swansea,Crewe Alexandra/Crewe,Notts County,Stockport County/Stockport,Birmingham City/Birmingham,Port Vale,Newport County/Newport"},
+{p:"Name one of Wrexham's nicknames",a:"The Red Dragons/Red Dragons/Dragons,The Reds/Reds,The Town/Town,The Robins/Robins,Y Dreigiau/Dreigiau"},
+{p:"Name a trophy Wrexham have won",a:"Welsh Cup,National League/Conference/National League title,FA Trophy,Football League Trophy/LDV Vans Trophy/EFL Trophy/Associate Members Cup,Third Division/Third Division title/Division Three,FAW Premier Cup/Premier Cup"},
+{p:"Name a player Wrexham signed in summer 2025",s:1,a:"Kieffer Moore,Conor Coady,Danny Ward,Josh Windass,Nathan Broadhead,Lewis O'Brien,Callum Doyle,Liberato Cacace,Issa Kabore,Ryan Hardie,Ben Sheaf,Dominic Hyam,George Thomason,Reuben Egan"},
+{p:"Name a player Wrexham signed in summer 2026",s:1,a:"Anthony Patterson,Callum O'Hare,Joe Worrall,Danny Imray,Issa Kabore,Jacques Ekomie,Benjamin Whiteman/Ben Whiteman"},
+{p:"Name a club Wrexham played in the FA Cup or League Cup in 2025–26",a:"Chelsea,Nottingham Forest/Forest,Cardiff City/Cardiff,Ipswich Town/Ipswich,Hull City/Hull,Preston North End/Preston,Reading"},
+{p:"Name a club Wrexham played in the 2023–24 FA Cup",a:"Blackburn Rovers/Blackburn,Shrewsbury Town/Shrewsbury,Mansfield Town/Mansfield,Yeovil Town/Yeovil"},
+{p:"Name a Welsh club that has played in the English Football League, apart from Wrexham",a:"Cardiff City/Cardiff,Swansea City/Swansea,Newport County/Newport,Merthyr Town/Merthyr,Aberdare Athletic/Aberdare"}
+];
+const PLAYOFF=[
+{p:"Name a club Wrexham faced in the European Cup Winners' Cup",a:"Manchester United/Man United,Roma/AS Roma,Porto/FC Porto,Anderlecht,Real Zaragoza/Zaragoza,Hajduk Split,FC Zurich/Zurich,Magdeburg/FC Magdeburg,Djurgarden/Djurgardens,Rijeka,Lyngby,Petrolul Ploiesti/Petrolul,Stal Rzeszow,Zurrieq/FC Zurrieq"},
+{p:"Name a member of the Wrexham Hall of Fame",s:1,a:"Mickey Thomas,Joey Jones,Arfon Griffiths,Brian Flynn,Dixie McNeil,Andy Morrell,Tommy Bamford,Denis Smith,Gary Bennett,John Neal,Kevin Russell,Mel Sutton,Eddie May,Ken Barnes"},
+{p:"Name a club Phil Parkinson managed before Wrexham",a:"Bolton Wanderers/Bolton,Sunderland,Bradford City/Bradford,Charlton Athletic/Charlton,Hull City/Hull,Colchester United/Colchester"},
+{p:"Name a club Paul Mullin has played for, apart from Wrexham",a:"Tranmere Rovers/Tranmere,Cambridge United/Cambridge,Rotherham United/Rotherham,Wigan Athletic/Wigan,Morecambe,Swindon Town/Swindon,Bradford City/Bradford,Huddersfield Town/Huddersfield,Vauxhall Motors"},
+{p:"Name a player who played for Wrexham in the 2022–23 National League title season",s:1,a:"Paul Mullin,Ben Foster,Ollie Palmer,Elliot Lee,Ben Tozer,Aaron Hayden,Jordan Davies,Luke Young,Mark Howard,Thomas O'Connor/Tom O'Connor,Sam Dalby,Andy Cannon,Anthony Forde,Callum McFadzean,Jordan Tunnicliffe,Eoghan O'Connell,Jacob Mendy,Rob Lainton,Bryce Hosannah,Max Cleworth,Ryan Barnett,James Jones,Reece Hall-Johnson,Liam McAlinden,Scott Butler,Harry Lennon,Ryan Austin,Jake Bickerstaff,Aaron James,Kai Evans,David Jones"}
+];
+const norm=s=>{s=s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/&/g," and ").replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").trim();return s.replace(/^(the|fc|afc) /,"")};
+const prep=list=>list.map(q=>({p:q.p,items:q.a.split(",").map(e=>{const parts=e.split("/");const d=parts[0];const al=[...parts];if(q.s)parts.forEach(x=>x.includes(" ")&&al.push(x.split(" ").pop()));return{d,k:[...new Set(al.map(norm))]}})}));
+const LQ=prep(LEAGUE),PQ=prep(PLAYOFF);
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+const SAME="That could be more than one answer. Be more specific.";
+function match(q,raw){const x=norm(raw);if(!x)return{err:"Type an answer first."};const ex=q.items.map((it,i)=>it.k.includes(x)?i:-1).filter(i=>i>=0);if(ex.length===1)return{i:ex[0]};if(ex.length>1)return{err:SAME};let best=9,hits=new Set();q.items.forEach((it,i)=>it.k.forEach(k=>{const d=lev(x,k);if(d<best){best=d;hits=new Set([i])}else if(d===best)hits.add(i)}));const ok=best<=(x.length>=9?2:x.length>=5?1:0);if(ok&&hits.size===1)return{i:[...hits][0]};if(ok)return{err:SAME};return{err:"Not on our list. Try another."}}
+const hash=s=>{let h=1779033703;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;return h>>>0};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuffle=(n,r)=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dkey(new Date());
+const dayNo=k=>{const[y,m,d]=k.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,7))/864e5)+1};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LIMIT=20,PEN=8,ROUNDS=["Semi-final, first leg","Semi-final, second leg","Play-off final at Wembley"],SHORT=["SF 1","SF 2","Final"];
+const fresh=(key,practice)=>{const r=rng(hash("climb"+key));return{mode:"start",key,practice,lq:shuffle(LQ.length,r).slice(0,10),pq:shuffle(PQ.length,r).slice(0,3),lres:[],pres:[],phase:"league",n:0,pend:null}};
+let S=fresh(today(),false),timerId=null;
+const $=id=>document.getElementById(id);
+const pts=()=>S.lres.reduce((a,r)=>a+(r.o==="W"?3:r.o==="D"?1:0),0);
+const position=p=>p>=27?1:p>=25?2:p>=24?3:p>=23?4:p>=22?5:p>=20?6:p>=19?7:p>=17?9:p>=15?12:p>=13?15:p>=11?18:p>=9?20:p>=6?22:24;
+const ord=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+const curQ=()=>S.phase==="league"?LQ[S.lq[S.n]]:PQ[S.pq[S.n]];
+const share=(q,i)=>q.items.length>1?i/(q.items.length-1):1;
+function leagueResult(q,i){if(i<0)return{o:"L",s:"0–1",why:"Out of time. A defeat."};const f=share(q,i);if(f<.34)return{o:"D",s:"1–1",why:"A popular answer, so it's a draw."};if(f<.67)return{o:"W",s:"2–1",why:"A decent pick. A narrow win."};if(f<.9)return{o:"W",s:"3–0",why:"Not many fans will say that. A comfortable win."};return{o:"W",s:"4–0",why:"A real deep cut. A thrashing at the Racecourse."}}
+function drawBoard(){$("lg").innerHTML=Array.from({length:10},(_,k)=>{const r=S.lres[k];const cur=S.mode!=="start"&&S.phase==="league"&&k===S.n&&!r;return r?`<div class="t ${r.o}${r.pop?" pop":""}"><b>${r.s}</b><small>${r.o}</small></div>`:`<div class="t${cur?" cur":""}"><small>MD ${k+1}</small></div>`}).join("");$("pl").innerHTML=SHORT.map((sh,k)=>{const r=S.pres[k];const cur=S.phase==="playoff"&&k===S.n&&!r&&S.mode!=="done";return r?`<div class="t ${r.o}${r.pop?" pop":""}"><b>${r.s}</b><small>${r.pens?sh+" (p)":sh}</small></div>`:`<div class="t${cur?" cur":""}"><small>${sh}</small></div>`}).join("");S.lres.concat(S.pres).forEach(r=>r&&(r.pop=false));const inPo=S.phase==="playoff"||S.pres.length;$("po").classList.toggle("locked",!inPo);$("poh").textContent=inPo?"You're in":"3rd to 6th";const lost=S.pres.find(r=>r.o==="L");const p=pts(),pos=position(p);$("flagt").textContent=S.pres.length===3&&!lost?"Promoted at Wembley. Premier League, here we come.":lost?`Out in the ${SHORT[S.pres.length-1]==="Final"?"final":"semi-final"}.`:inPo?"Three knockout ties. Lose once and you're out.":S.mode==="done"&&S.lres.length===10&&pos<=2?"Promoted automatically. No play-offs needed.":"Finish third to sixth for the play-offs: harder questions, then Wembley.";$("pts").textContent=p;$("pos").textContent=S.lres.length?ord(pos):"–";const st=store.get("climb:streak");$("stk").textContent=st&&st.n||0}
+function render(){clearInterval(timerId);drawBoard();$("meta").textContent=S.practice?"A daily Wrexham quiz · practice season":`A daily Wrexham quiz · Season #${dayNo(S.key)}, same questions for everyone today`;$("panel").classList.toggle("night",S.phase==="playoff");({start:renderStart,ask:renderAsk,pens:renderPens,after:renderAfter,done:renderDone})[S.mode]()}
+function renderStart(){const saved=store.get("climb:"+S.key);if(saved&&!S.practice){Object.assign(S,saved,{mode:"done"});return render()}$("panel").innerHTML=`<h2 class="prompt" style="font-size:34px">Three promotions in three years. Can you make it four?</h2><ol class="rules"><li>Ten Championship matchdays, one Wrexham question each, ${LIMIT} seconds to answer. Every question has lots of right answers, and wrong guesses cost nothing.</li><li>The answer every fan gives gets you a draw. The rarer your answer, the bigger the win. Run out of time and you lose.</li><li>Finish in the top two and you go straight up. Third to sixth means the play-offs: three knockout ties with harder questions, and a popular answer there means penalties.</li></ol><div class="row"><button id="go">Kick off</button></div><p class="note">How rare an answer is comes from our own estimate for now, not from real players. Squads and signings are as of late 2026.</p>`;$("go").onclick=()=>{S.mode="ask";render()}}
+function timer(sec,onEnd){const end=Date.now()+sec*1000;const tick=()=>{const left=Math.max(0,end-Date.now());$("bar").style.transform=`scaleX(${left/(sec*1000)})`;$("tm").classList.toggle("hot",left<4000);if(!left){clearInterval(timerId);onEnd()}};tick();timerId=setInterval(tick,100)}
+function form(q,onOk,taken){const inp=$("ans");inp.focus({preventScroll:true});$("f").onsubmit=e=>{e.preventDefault();const m=match(q,inp.value);let err=m.err;if(!err&&taken!=null&&m.i===taken)err="You already said that one.";if(err){$("fb").textContent=err;$("fb").className="fb bad";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select();return}clearInterval(timerId);onOk(m.i)}}
+const askHTML=(head,q,sec,ph)=>`<span class="lbl">${head}</span><h2 class="prompt">${esc(q.p)}</h2><div class="timer" id="tm"><i id="bar"></i></div><form class="row" id="f" autocomplete="off"><input type="text" id="ans" aria-label="Your answer" placeholder="${ph}" spellcheck="false"><button type="submit">Answer</button></form><div class="fb" id="fb"></div><p class="note">${sec} seconds. Wrong answers cost nothing, so keep trying.</p>`;
+function renderAsk(){const q=curQ();const po=S.phase==="playoff";const head=po?ROUNDS[S.n]:`Matchday ${S.n+1} of 10`;$("panel").innerHTML=askHTML(head,q,LIMIT,"Something nobody else will say");timer(LIMIT,()=>answered(-1));form(q,answered)}
+function answered(i){const q=curQ();if(S.phase==="league"){const r=leagueResult(q,i);S.lres.push({...r,a:i<0?"No answer":q.items[i].d,qi:S.lq[S.n],rank:i,pop:true});S.mode="after";return render()}if(i<0){S.pres.push({o:"L",s:"0–2",why:"Out of time. Knocked out.",a:"No answer",qi:S.pq[S.n],rank:-1,pop:true});S.mode="after";return render()}const f=share(q,i);if(f<.34){S.pend={i,a:q.items[i].d};S.mode="pens";return render()}const r=f<.67?{s:"2–1",why:"Through, but it was nervy."}:f<.9?{s:"3–1",why:"A big night. Through."}:{s:"4–0",why:"A deep cut when it mattered. Through in style."};S.pres.push({o:"W",...r,a:q.items[i].d,qi:S.pq[S.n],rank:i,pop:true});S.mode="after";render()}
+function renderPens(){const q=curQ();$("panel").innerHTML=`<span class="lbl">${esc(S.pend.a)} is a popular answer. It's 1–1, and this goes to penalties.</span><br>`+askHTML(`Sudden death: name a different answer in ${PEN} seconds`,q,PEN,"Your penalty");const fin=ok=>{S.pres.push({o:ok?"W":"L",s:"1–1",why:ok?"Won 5–4 on penalties. Scenes.":"Lost 4–5 on penalties. Heartbreak.",a:S.pend.a,qi:S.pq[S.n],rank:S.pend.i,pens:ok?"won":"lost",pop:true});S.mode="after";render()};timer(PEN,()=>fin(false));form(q,()=>fin(true),S.pend.i)}
+function renderAfter(){const po=S.phase==="playoff";const r=po?S.pres[S.n]:S.lres[S.n];const q=curQ();const rk=r.rank>=0?`${esc(r.a)} is number ${r.rank+1} of ${q.items.length} on our list, from most to least common.`:"";const deep=q.items.slice(-2).map(x=>x.d).reverse().join(" or ");let next="Next match",end=false;if(!po&&S.n===9){const pos=position(pts());end=pos<=2||pos>6;next=end?"See your season":"Into the play-offs"}if(po&&(r.o==="L"||S.n===2)){end=true;next="See your season"}$("panel").innerHTML=`<span class="lbl">${po?ROUNDS[S.n]:"Matchday "+(S.n+1)+" of 10"}</span><h2 class="prompt">${esc(q.p)}</h2><div class="res"><span class="num">${r.s}</span><div><p><b>${r.why}</b></p><p>${rk}</p></div></div><p class="note">Deepest cuts on our list: ${esc(deep)}.</p><div class="row" style="margin-top:14px"><button id="nx">${next}</button></div>`;$("nx").onclick=()=>{if(end)return finish();if(!po&&S.n===9){S.phase="playoff";S.n=0}else S.n++;S.mode="ask";render()};$("nx").focus({preventScroll:true})}
+function summary(){const p=pts(),pos=position(p);const lost=S.pres.find(r=>r.o==="L");const up=pos<=2||(S.pres.length===3&&!lost);let head,line;if(pos===1){head="Champions, and up";line="Top of the Championship. Wrexham in the Premier League."}else if(pos===2){head="Promoted automatically";line="Second place and straight up. Nobody needs the play-offs."}else if(pos>6){head=pos===7?"7th, again":pos>=22?`${ord(pos)}, relegated`:`${ord(pos)}, no play-offs`;line=pos===7?"One place short, just like 2025–26.":pos>=22?"Back down to League One. Frankly, a disaster.":"Mid-table. There's always next season."}else if(up){head="Promoted at Wembley";line="Through the play-offs and into the Premier League. Up the Town."}else{const k=S.pres.length-1,r=S.pres[k]||{};const where=k===2?"the play-off final":"the play-off semi-final";head=`${ord(pos)}, out in ${k===2?"the final":"the semis"}`;line=r.pens==="lost"?`So close. Out on penalties in ${where}.`:`Knocked out in ${where}.`}return{p,pos,head,line,up}}
+function finish(){S.mode="done";if(!S.practice){store.set("climb:"+S.key,{lres:S.lres,pres:S.pres,phase:S.phase,n:S.n,lq:S.lq,pq:S.pq});const st=store.get("climb:streak")||{};const y=new Date();y.setDate(y.getDate()-1);if(st.last!==S.key)store.set("climb:streak",{last:S.key,n:st.last===dkey(y)?(st.n||0)+1:1})}render()}
+function shareText(){const m=summary();const L=S.lres.map(r=>r.o==="W"?"🟩":r.o==="D"?"🟨":"🟥").join("");const P=S.pres.map(r=>r.o==="W"?(r.pens?"🥅":"⭐"):(r.pens?"💔":"❌")).join("");return`The Climb ${S.practice?"practice":"#"+dayNo(S.key)} (Wrexham)\nLeague ${L} ${m.p} pts, ${ord(m.pos)}\n${P?"Play-offs "+P+"\n":""}${m.head}${m.up?" 🐉":""}`}
+function renderDone(){const m=summary();const rows=S.lres.map((r,k)=>[`MD ${k+1}`,LQ[r.qi],r]).concat(S.pres.map((r,k)=>[SHORT[k],PQ[r.qi],r])).map(([lab,q,r])=>`<tr><td>${lab}</td><td>${esc(q.p)}<br><span class="lbl">Deepest: ${esc(q.items.slice(-2).map(x=>x.d).reverse().join(", "))}</span></td><td>${esc(r.a)}</td><td class="n">${r.s}</td></tr>`).join("");$("panel").innerHTML=`<span class="lbl">${m.p} points from 10 matchdays</span><h2 class="rec">${esc(m.head)}</h2><p>${esc(m.line)}</p><div class="row"><button id="cp">Copy result</button><button class="ghost" id="pr">Play a practice season</button></div><div class="fb" id="cpm"></div><details><summary>Every question, your answer, and the deepest cuts</summary><div style="overflow-x:auto"><table><thead><tr><th>Match</th><th>Question</th><th>You</th><th>Score</th></tr></thead><tbody>${rows}</tbody></table></div></details><p class="note">${S.practice?"Practice seasons don't count toward your streak.":"A new season starts at midnight, your time."}</p>`;$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(shareText());$("cpm").textContent="Copied. Send it to the group chat."}catch(e){$("cpm").textContent="Couldn't reach the clipboard here."}};$("pr").onclick=()=>{S=fresh("p"+Math.random().toString(36).slice(2),true);S.mode="ask";render()}}
+function start(data){if(data&&data.lq&&data.mode){S=data;if(S.mode==="pens")S.mode="ask"}if(!S.practice&&S.key!==today()&&S.mode!=="ask")S=fresh(today(),false);render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

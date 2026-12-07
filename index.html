@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Run: Daily Football Quiz | Premier League &amp; Champions League Trivia</title>
+<meta name="description" content="A free daily football quiz. Answer 10 league questions, finish top four, then survive harder Champions League knockout rounds. The rarer your answer, the bigger the win. New questions every day.">
+<meta name="keywords" content="daily football quiz, soccer trivia, Premier League quiz, Champions League quiz, football trivia game">
+<meta property="og:title" content="Deep Run: Daily Football Quiz">
+<meta property="og:description" content="Ten league matchdays, then the Champions League. The rarer your answer, the bigger the win. New quiz every day.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%232a7d43'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+/* VOICE everyday game with matchday energy: quick, tidy, a little dramatic
+   IDEA a season fixture board: ten league matchdays, then the European nights under floodlights
+   PICTURE the board itself, a row of result tiles filling with scores, ending in a drawn trophy
+   COLOUR pitch green for the league, floodlit night blue for Europe, chalk white, card yellow and red
+   TYPE Barlow Condensed for scores and prompts + Barlow for text
+   LAYOUT one column up to 820px: title and points, the board, then the prompt card; phone the same, tiles wrap */
+:root{color-scheme:light dark;--bg:light-dark(#eef2ea,#08130c);--ink:light-dark(#0f1d14,#e8efe6);--mute:light-dark(#4b5d50,#9db3a3);--panel:light-dark(#fff,#0f2216);--edge:light-dark(#cfd9cc,#24442e);--pitch:light-dark(#2a7d43,#1d5e33);--pitch2:light-dark(#2f8a4a,#22693a);--night:#0e1c4a;--night2:#172a66;--star:#dfe6ff;--win:light-dark(#1f9d4c,#35c46a);--draw:#e5b92a;--loss:#e23b2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.prompt,.num,.rec{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:16px max(16px,4vw) 32px}
+header{display:flex;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px}
+header h1{font-size:clamp(36px,6vw,50px)}
+.meta{color:var(--mute);font-size:15px;font-weight:600}
+.tally{margin-left:auto;display:flex;gap:18px}
+.tally div{text-align:right}
+.tally b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif}
+.tally span{font-size:13px;color:var(--mute)}
+.board{border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,10fr) minmax(0,6.4fr)}
+@media(max-width:640px){.board{grid-template-columns:minmax(0,1fr)}}
+.lg{background:repeating-linear-gradient(90deg,var(--pitch) 0 10%,var(--pitch2) 10% 20%);padding:16px}
+.eu{background:radial-gradient(120% 90% at 50% 0%,var(--night2),var(--night));padding:16px;color:var(--star);position:relative}
+.eu.locked .tiles,.eu.locked svg{opacity:.45}
+.bh{display:flex;justify-content:space-between;color:#fff;font-weight:600;font-size:14px;margin-bottom:10px;gap:8px}
+.tiles{display:grid;gap:6px}
+.lg .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+.eu .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.t{aspect-ratio:1/1.05;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.4);color:#fff}
+.t b{font:700 clamp(18px,3.4vw,26px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.t small{font-size:13px;font-weight:600;opacity:.9}
+.t.W{background:#fff;color:#0f5a2a;border:0}.t.D{background:var(--draw);color:#1b1500;border:0}.t.L{background:var(--loss);border:0}
+.t.cur{border:3px solid #fff;background:rgba(255,255,255,.28)}
+.eu .t.W{background:var(--star);color:var(--night)}
+.cupwrap{display:flex;align-items:center;gap:10px;margin-top:10px}
+.cupwrap svg{width:54px;height:64px;flex:none}
+.cupwrap p{margin:0;font-size:14px;line-height:1.3}
+.panel{margin-top:18px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:clamp(18px,3.4vw,30px)}
+.panel.night{background:var(--night);border-color:var(--night2);color:var(--star)}
+.panel.night .lbl,.panel.night .note{color:#aab6e6}
+.lbl{color:var(--mute);font-size:15px;font-weight:600}
+.prompt{font-size:clamp(30px,5vw,46px);margin:8px 0 14px;text-wrap:balance}
+.timer{height:10px;border-radius:5px;background:var(--edge);overflow:hidden;margin-bottom:16px}
+.night .timer{background:var(--night2)}
+.timer i{display:block;height:100%;background:var(--win);transform-origin:left}
+.timer.hot i{background:var(--loss)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{flex:1 1 220px;font:600 18px Barlow,sans-serif;padding:11px 14px;min-height:50px;border-radius:8px;border:2px solid var(--edge);background:var(--bg);color:var(--ink)}
+.night input[type=text]{background:#0a1438;border-color:var(--night2);color:#fff}
+input:focus-visible,button:focus-visible{outline:3px solid var(--draw);outline-offset:2px}
+button{font:700 19px "Barlow Condensed",sans-serif;min-height:50px;padding:0 22px;border-radius:8px;border:0;cursor:pointer;background:var(--ink);color:var(--bg)}
+.night button{background:var(--star);color:var(--night)}
+button.ghost{background:transparent;color:inherit;border:2px solid var(--edge)}
+.night button.ghost{border-color:var(--night2)}
+button:hover{filter:brightness(1.1)}
+button:active{transform:translateY(1px)}
+.fb{min-height:26px;margin-top:10px;font-weight:600}
+.fb.bad{color:var(--loss)}
+.res{display:flex;gap:18px;align-items:center;padding:14px 16px;border-radius:10px;background:var(--bg);margin-top:4px}
+.night .res{background:#0a1438}
+.res .num{font-size:54px;white-space:nowrap}
+.res p{margin:0}
+.rules{margin:10px 0 18px;padding-left:20px}
+.rules li{margin:5px 0}
+.rec{font-size:clamp(40px,7vw,60px);margin:4px 0 10px;text-wrap:balance}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--edge);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+th{font-size:13px;color:var(--mute);font-weight:600}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.t.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.shake,.t.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Deep Run</h1><p class="meta" style="margin:0">The daily football quiz. <span id="meta"></span></p></div><div class="tally"><div><b id="pts">0</b><span>Points</span></div><div><b id="pos">–</b><span>Position</span></div><div><b id="stk">0</b><span>Streak</span></div></div></header>
+<section class="board" aria-label="Your season">
+<div class="lg"><div class="bh"><span>League season</span><span>Top four goes to Europe</span></div><div class="tiles" id="lg"></div></div>
+<div class="eu locked" id="eu"><div class="bh"><span>Champions League</span><span id="euh">Locked</span></div><div class="tiles" id="cl"></div><div class="cupwrap"><svg viewBox="0 0 54 64" aria-hidden="true"><defs><linearGradient id="sv" x1="0" x2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#8f9cc8"/></linearGradient></defs><path d="M14 6h26v14c0 10-6 17-13 17S14 30 14 20z" fill="url(#sv)"/><path d="M14 10C6 10 4 14 5 18s6 8 11 8M40 10c8 0 10 4 9 8s-6 8-11 8" fill="none" stroke="#c9d2f2" stroke-width="3.5"/><rect x="24" y="36" width="6" height="12" fill="#b7c2ea"/><path d="M15 56h24l-3-8H18z" fill="url(#sv)"/><rect x="13" y="56" width="28" height="5" rx="1" fill="#7d8abb"/><path d="M19 9h4v12c0 5 2 9 5 11-6-1-9-6-9-11z" fill="#fff" opacity=".55"/></svg><p id="cupt">Finish in the top four to play the European nights. The questions get harder.</p></div></div>
+</section>
+<section class="panel" id="panel" aria-live="polite"></section>
+<p class="note">Wrexham fan? Try <a href="wrexham/" style="color:inherit">The Climb, the daily Wrexham quiz</a>.</p>
+</div>
+<script>
+{
+// Answers run from the one we guess most people give to the rarest. Aliases after "/". s:1 also accepts a surname.
+const LEAGUE=[
+{p:"Name a club that has played in the Premier League",a:"Manchester United/Man United/Man Utd,Liverpool,Arsenal,Chelsea,Manchester City/Man City,Tottenham Hotspur/Tottenham/Spurs,Newcastle United/Newcastle,Everton,Aston Villa/Villa,West Ham United/West Ham,Leeds United/Leeds,Leicester City/Leicester,Southampton,Brighton & Hove Albion/Brighton,Wolverhampton Wanderers/Wolves,Fulham,Crystal Palace/Palace,Nottingham Forest/Forest,Brentford,Bournemouth/AFC Bournemouth,Sunderland,Burnley,Blackburn Rovers/Blackburn,Middlesbrough/Boro,Norwich City/Norwich,Sheffield United,West Bromwich Albion/West Brom,Stoke City/Stoke,Watford,Bolton Wanderers/Bolton,Wigan Athletic/Wigan,Ipswich Town/Ipswich,Luton Town/Luton,Hull City/Hull,Cardiff City/Cardiff,Swansea City/Swansea,Huddersfield Town/Huddersfield,Queens Park Rangers/QPR,Birmingham City/Birmingham,Derby County/Derby,Portsmouth,Sheffield Wednesday,Reading,Charlton Athletic/Charlton,Coventry City/Coventry,Wimbledon,Bradford City/Bradford,Blackpool,Oldham Athletic/Oldham,Barnsley,Swindon Town/Swindon"},
+{p:"Name a nation that has won the men's World Cup",a:"Brazil,Argentina,Germany/West Germany,France,Italy,Spain,England,Uruguay"},
+{p:"Name a club that has won the European Cup or Champions League",a:"Real Madrid,Barcelona/Barca,Liverpool,Bayern Munich/Bayern,AC Milan/Milan,Manchester United/Man United,Chelsea,Juventus,Inter Milan/Inter,Manchester City/Man City,Paris Saint-Germain/PSG,Ajax,Porto,Nottingham Forest,Benfica,Borussia Dortmund/Dortmund,Celtic,Aston Villa,Marseille,PSV Eindhoven/PSV,Hamburg/Hamburger SV,Feyenoord,Red Star Belgrade/Red Star,Steaua Bucharest/Steaua/FCSB"},
+{p:"Name a men's Ballon d'Or winner",s:1,a:"Lionel Messi,Cristiano Ronaldo/Ronaldo,Zinedine Zidane,Luka Modric,Kaka,Ronaldinho,Karim Benzema,Harry Kane,Rodri,Ousmane Dembele,Luis Figo,Johan Cruyff,Michel Platini,Marco van Basten,Franz Beckenbauer,Michael Owen,Andriy Shevchenko,Fabio Cannavaro,Pavel Nedved,Rivaldo,George Weah,Roberto Baggio,Lothar Matthaus,Ruud Gullit,Gerd Muller,George Best,Bobby Charlton,Kevin Keegan,Karl-Heinz Rummenigge,Paolo Rossi,Eusebio,Alfredo Di Stefano,Jean-Pierre Papin,Hristo Stoichkov,Matthias Sammer,Igor Belanov,Raymond Kopa,Stanley Matthews,Lev Yashin,Denis Law,Gianni Rivera,Omar Sivori,Oleg Blokhin,Allan Simonsen,Florian Albert,Josef Masopust,Luis Suarez Miramontes"},
+{p:"Name a country that has hosted the men's World Cup",a:"Brazil,Qatar,Russia,Germany/West Germany,England,France,Italy,USA/United States/America,South Africa,Spain,Mexico,Argentina,Japan,South Korea/Korea,Canada,Uruguay,Sweden,Switzerland,Chile"},
+{p:"Name a club that has won the Premier League",a:"Manchester United/Man United,Manchester City/Man City,Chelsea,Arsenal,Liverpool,Leicester City/Leicester,Blackburn Rovers/Blackburn"},
+{p:"Name a manager who has won the Premier League",s:1,a:"Alex Ferguson/Fergie,Pep Guardiola/Pep,Jose Mourinho,Arsene Wenger,Jurgen Klopp,Claudio Ranieri,Carlo Ancelotti,Mikel Arteta,Roberto Mancini,Antonio Conte,Arne Slot,Manuel Pellegrini,Kenny Dalglish"},
+{p:"Name a player who has scored 100 Premier League goals",s:1,a:"Alan Shearer,Harry Kane,Wayne Rooney,Thierry Henry,Mohamed Salah/Mo Salah,Sergio Aguero,Frank Lampard,Andy Cole,Erling Haaland,Robin van Persie,Jamie Vardy,Michael Owen,Jermain Defoe,Robbie Fowler,Steven Gerrard,Son Heung-min/Son/Heung-min Son,Raheem Sterling,Romelu Lukaku,Les Ferdinand,Teddy Sheringham,Peter Crouch,Emmanuel Adebayor,Ian Wright,Didier Drogba,Dwight Yorke,Robbie Keane,Nicolas Anelka,Jimmy Floyd Hasselbaink,Matt Le Tissier,Emile Heskey,Darren Bent,Dion Dublin"},
+{p:"Name a La Liga club from the 2025–26 season",a:"Real Madrid,Barcelona/Barca,Atletico Madrid/Atletico,Sevilla,Valencia,Villarreal,Real Betis/Betis,Real Sociedad,Athletic Club/Athletic Bilbao/Bilbao,Celta Vigo/Celta,Espanyol,Getafe,Osasuna,Girona,Mallorca,Rayo Vallecano/Rayo,Alaves,Levante,Elche,Real Oviedo/Oviedo"},
+{p:"Name a Bundesliga club from the 2025–26 season",a:"Bayern Munich/Bayern,Borussia Dortmund/Dortmund,Bayer Leverkusen/Leverkusen,RB Leipzig/Leipzig,Eintracht Frankfurt/Frankfurt,Stuttgart/VfB Stuttgart,Hamburg/Hamburger SV/HSV,Borussia Monchengladbach/Gladbach/Monchengladbach,Wolfsburg,Werder Bremen/Bremen,Cologne/Koln/FC Koln,Union Berlin,Freiburg,Hoffenheim,Mainz,Augsburg,St Pauli,Heidenheim"},
+{p:"Name a Serie A club from the 2025–26 season",a:"Juventus/Juve,AC Milan/Milan,Inter Milan/Inter,Napoli,Roma,Lazio,Fiorentina,Atalanta,Torino,Bologna,Genoa,Como,Udinese,Parma,Cagliari,Lecce,Verona/Hellas Verona,Sassuolo,Cremonese,Pisa"},
+{p:"Name a nation that has won the men's Euros",a:"Spain,France,Germany/West Germany,Italy,Portugal,Netherlands/Holland,Greece,Denmark,Soviet Union/USSR,Czechoslovakia"},
+{p:"Name a nation that has played in a men's World Cup final",a:"Brazil,Germany/West Germany,Argentina,France,Italy,Spain,England,Netherlands/Holland,Croatia,Uruguay,Hungary,Sweden,Czechoslovakia"},
+{p:"Name a Premier League Golden Boot winner",s:1,a:"Alan Shearer,Thierry Henry,Harry Kane,Mohamed Salah/Mo Salah,Erling Haaland,Cristiano Ronaldo/Ronaldo,Didier Drogba,Robin van Persie,Sergio Aguero,Luis Suarez,Michael Owen,Ruud van Nistelrooy,Andy Cole,Jamie Vardy,Son Heung-min/Son,Sadio Mane,Pierre-Emerick Aubameyang/Aubameyang,Nicolas Anelka,Dimitar Berbatov,Carlos Tevez,Jimmy Floyd Hasselbaink,Teddy Sheringham,Chris Sutton,Dion Dublin,Dwight Yorke,Kevin Phillips"},
+{p:"Name a club Cristiano Ronaldo has played for",a:"Manchester United/Man United,Real Madrid,Juventus,Al Nassr,Sporting CP/Sporting/Sporting Lisbon"},
+{p:"Name a nation that has won the Copa America",a:"Argentina,Brazil,Uruguay,Chile,Colombia,Paraguay,Peru,Bolivia"}
+];
+const EURO=[
+{p:"Name a club Zlatan Ibrahimovic played for",a:"AC Milan/Milan,Barcelona/Barca,Manchester United/Man United,Paris Saint-Germain/PSG,Juventus,Inter Milan/Inter,LA Galaxy/Galaxy,Ajax,Malmo"},
+{p:"Name a club Carlo Ancelotti has managed",a:"Real Madrid,AC Milan/Milan,Chelsea,Bayern Munich/Bayern,Paris Saint-Germain/PSG,Everton,Juventus,Napoli,Parma,Reggiana"},
+{p:"Name a club Jose Mourinho has managed",a:"Chelsea,Real Madrid,Manchester United/Man United,Inter Milan/Inter,Porto,Tottenham Hotspur/Tottenham/Spurs,Roma,Benfica,Fenerbahce,Uniao de Leiria/Leiria"},
+{p:"Name a club Romelu Lukaku has played for",a:"Chelsea,Manchester United/Man United,Inter Milan/Inter,Everton,Roma,Napoli,West Bromwich Albion/West Brom,Anderlecht"},
+{p:"Name a nation that has won the Africa Cup of Nations",a:"Egypt,Senegal,Nigeria,Cameroon,Ivory Coast/Cote d'Ivoire,Ghana,Algeria,Morocco,South Africa,Zambia,Tunisia,DR Congo/Democratic Republic of the Congo/Zaire,Congo/Republic of the Congo,Sudan,Ethiopia"},
+{p:"Name a player who won the men's Ballon d'Or more than once",s:1,a:"Lionel Messi,Cristiano Ronaldo/Ronaldo,Michel Platini,Johan Cruyff,Marco van Basten,Franz Beckenbauer,Alfredo Di Stefano,Kevin Keegan,Karl-Heinz Rummenigge"},
+{p:"Name an English club that has reached a European Cup or Champions League final",a:"Liverpool,Manchester United/Man United,Chelsea,Arsenal,Manchester City/Man City,Tottenham Hotspur/Tottenham/Spurs,Nottingham Forest/Forest,Aston Villa/Villa,Leeds United/Leeds"},
+{p:"Name a manager who won the European Cup or Champions League more than once",s:1,a:"Carlo Ancelotti,Pep Guardiola/Pep,Zinedine Zidane,Alex Ferguson/Fergie,Jose Mourinho,Bob Paisley,Luis Enrique,Jupp Heynckes,Ottmar Hitzfeld,Brian Clough,Arrigo Sacchi,Vicente del Bosque,Ernst Happel,Helenio Herrera,Bela Guttmann,Stefan Kovacs,Miguel Munoz,Dettmar Cramer,Jose Villalonga"},
+{p:"Name a club Thierry Henry played for",a:"Arsenal,Barcelona/Barca,Juventus,Monaco,New York Red Bulls/Red Bulls"}
+];
+const norm=s=>{s=s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim();return s.replace(/^(the|fc|afc) /,"")};
+const prep=list=>list.map(q=>({p:q.p,items:q.a.split(",").map(e=>{const parts=e.split("/");const d=parts[0];const al=[...parts];if(q.s&&d.includes(" "))al.push(d.split(" ").pop());return{d,k:[...new Set(al.map(norm))]}})}));
+const LQ=prep(LEAGUE),EQ=prep(EURO);
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+function match(q,raw){const x=norm(raw);if(!x)return{err:"Type an answer first."};for(let i=0;i<q.items.length;i++)if(q.items[i].k.includes(x))return{i};let best=9,hits=new Set();q.items.forEach((it,i)=>it.k.forEach(k=>{const d=lev(x,k);if(d<best){best=d;hits=new Set([i])}else if(d===best)hits.add(i)}));const ok=best<=(x.length>=9?2:x.length>=5?1:0);if(ok&&hits.size===1)return{i:[...hits][0]};if(ok)return{err:"That could be more than one answer. Be more specific."};return{err:"Not on our list. Try another."}}
+const hash=s=>{let h=1779033703;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),3432918353),h=h<<13|h>>>19;return h>>>0};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuffle=(n,r)=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dkey(new Date());
+const dayNo=k=>{const[y,m,d]=k.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,7))/864e5)+1};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LIMIT=20,PEN=8,ROUNDS=["Round of 16","Quarter-final","Semi-final","Final"];
+const fresh=(key,practice)=>{const r=rng(hash("set"+key));return{mode:"start",key,practice,lq:shuffle(LQ.length,r).slice(0,10),eq:shuffle(EQ.length,r).slice(0,4),lres:[],eres:[],phase:"league",n:0,pend:null}};
+let S=fresh(today(),false),timerId=null;
+const $=id=>document.getElementById(id);
+const pts=()=>S.lres.reduce((a,r)=>a+(r.o==="W"?3:r.o==="D"?1:0),0);
+const position=p=>p>=27?1:p>=24?2:p>=22?3:p>=20?4:p>=17?6:p>=14?9:p>=11?12:p>=8?15:p>=5?18:20;
+const ord=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+const curQ=()=>S.phase==="league"?LQ[S.lq[S.n]]:EQ[S.eq[S.n]];
+// Rarity: position in the list from most to least common, as a share of 0..1
+const share=(q,i)=>q.items.length>1?i/(q.items.length-1):1;
+function leagueResult(q,i){if(i<0)return{o:"L",s:"0–1",why:"Out of time. A defeat."};const f=share(q,i);if(f<.34)return{o:"D",s:"1–1",why:"A popular answer, so it's a draw."};if(f<.67)return{o:"W",s:"2–1",why:"A decent pick. A narrow win."};if(f<.9)return{o:"W",s:"3–0",why:"Not many people will say that. A comfortable win."};return{o:"W",s:"4–0",why:"A real deep cut. A thrashing."}}
+function drawBoard(){const lt=Array.from({length:10},(_,k)=>{const r=S.lres[k];const cur=S.mode!=="start"&&S.phase==="league"&&k===S.n&&!r;return r?`<div class="t ${r.o}${r.pop?" pop":""}"><b>${r.s}</b><small>${r.o}</small></div>`:`<div class="t${cur?" cur":""}"><small>MD ${k+1}</small></div>`}).join("");$("lg").innerHTML=lt;const et=ROUNDS.map((nm,k)=>{const r=S.eres[k];const cur=S.phase==="euro"&&k===S.n&&!r&&S.mode!=="done";const short=["R16","QF","SF","Final"][k];return r?`<div class="t ${r.o}${r.pop?" pop":""}"><b>${r.s}</b><small>${r.pens?short+" (p)":short}</small></div>`:`<div class="t${cur?" cur":""}"><small>${short}</small></div>`}).join("");$("cl").innerHTML=et;S.lres.concat(S.eres).forEach(r=>r&&(r.pop=false));const inEu=S.phase==="euro"||S.eres.length;$("eu").classList.toggle("locked",!inEu);$("euh").textContent=inEu?"Open":"Locked";const lost=S.eres.find(r=>r.o==="L");$("cupt").textContent=S.eres.length===4&&!lost?"Champions of Europe.":lost?`Out in the ${ROUNDS[S.eres.length-1].toLowerCase()}.`:inEu?"Four knockout ties. Lose once and you're out.":"Finish in the top four to play the European nights. The questions get harder.";const p=pts();$("pts").textContent=p;$("pos").textContent=S.lres.length?ord(position(p)):"–";const st=store.get("deeprun:streak");$("stk").textContent=st&&st.n||0}
+function render(){clearInterval(timerId);drawBoard();$("meta").textContent=S.practice?"Practice season":`Season #${dayNo(S.key)}, everyone gets the same questions today`;$("panel").classList.toggle("night",S.phase==="euro");({start:renderStart,ask:renderAsk,pens:renderPens,after:renderAfter,done:renderDone})[S.mode]()}
+function renderStart(){const saved=store.get("deeprun:"+S.key);if(saved&&!S.practice){Object.assign(S,saved,{mode:"done"});return render()}$("panel").innerHTML=`<h2 class="prompt" style="font-size:34px">Today's season</h2><ol class="rules"><li>Ten league matchdays, one football question each, ${LIMIT} seconds to answer. Every question has lots of right answers, and wrong guesses cost nothing.</li><li>The answer everyone gives gets you a draw. The rarer your answer, the bigger the win. Run out of time and you lose.</li><li>Finish in the top four and you're into the Champions League: four knockout ties with harder questions. A popular answer there means penalties.</li></ol><div class="row"><button id="go">Kick off</button></div><p class="note">How rare an answer is comes from our own estimate for now, not from real players.</p>`;$("go").onclick=()=>{S.mode="ask";render()}}
+function timer(sec,onEnd){const end=Date.now()+sec*1000;const tick=()=>{const left=Math.max(0,end-Date.now());$("bar").style.transform=`scaleX(${left/(sec*1000)})`;$("tm").classList.toggle("hot",left<4000);if(!left){clearInterval(timerId);onEnd()}};tick();timerId=setInterval(tick,100)}
+function form(q,onOk,taken){const inp=$("ans");inp.focus({preventScroll:true});$("f").onsubmit=e=>{e.preventDefault();const m=match(q,inp.value);let err=m.err;if(!err&&taken!=null&&m.i===taken)err="You already said that one.";if(err){$("fb").textContent=err;$("fb").className="fb bad";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select();return}clearInterval(timerId);onOk(m.i)}}
+const askHTML=(head,q,sec,ph)=>`<span class="lbl">${head}</span><h2 class="prompt">${esc(q.p)}</h2><div class="timer" id="tm"><i id="bar"></i></div><form class="row" id="f" autocomplete="off"><input type="text" id="ans" aria-label="Your answer" placeholder="${ph}" spellcheck="false"><button type="submit">Answer</button></form><div class="fb" id="fb"></div><p class="note">${sec} seconds. Wrong answers cost nothing, so keep trying.</p>`;
+function renderAsk(){const q=curQ();const eu=S.phase==="euro";const head=eu?`Champions League ${ROUNDS[S.n]}`:`Matchday ${S.n+1} of 10`;$("panel").innerHTML=askHTML(head,q,LIMIT,"Something nobody else will say");timer(LIMIT,()=>answered(-1));form(q,answered)}
+function answered(i){const q=curQ();if(S.phase==="league"){const r=leagueResult(q,i);S.lres.push({...r,a:i<0?"No answer":q.items[i].d,qi:S.lq[S.n],rank:i,pop:true});S.pend=r;S.mode="after";return render()}if(i<0){S.eres.push({o:"L",s:"0–2",why:"Out of time. Knocked out.",a:"No answer",qi:S.eq[S.n],rank:-1,pop:true});S.mode="after";return render()}const f=share(q,i);if(f<.34){S.pend={i,a:q.items[i].d};S.mode="pens";return render()}const r=f<.67?{s:"2–1",why:"Through, but it was nervy."}:f<.9?{s:"3–1",why:"A big European night. Through."}:{s:"4–0",why:"A deep cut on the big stage. Through in style."};S.eres.push({o:"W",...r,a:q.items[i].d,qi:S.eq[S.n],rank:i,pop:true});S.mode="after";render()}
+function renderPens(){const q=curQ();$("panel").innerHTML=`<span class="lbl">${esc(S.pend.a)} is a popular answer. It's 1–1, and this goes to penalties.</span><br>`+askHTML(`Sudden death: name a different answer in ${PEN} seconds`,q,PEN,"Your penalty");const fin=ok=>{S.eres.push({o:ok?"W":"L",s:"1–1",why:ok?"Won 5–4 on penalties. Scenes.":"Lost 4–5 on penalties. Heartbreak.",a:S.pend.a,qi:S.eq[S.n],rank:S.pend.i,pens:ok?"won":"lost",pop:true});S.mode="after";render()};timer(PEN,()=>fin(false));form(q,()=>fin(true),S.pend.i)}
+function renderAfter(){const eu=S.phase==="euro";const r=eu?S.eres[S.n]:S.lres[S.n];const q=curQ();const n=q.items.length;const rk=r.rank>=0?`${esc(r.a)} is number ${r.rank+1} of ${n} on our list, from most to least common.`:"";const deep=q.items.slice(-2).map(x=>x.d).reverse().join(" or ");let next="Next match",end=false;if(!eu&&S.n===9){const pos=position(pts());end=pos>4;next=end?"See your season":"Into Europe"}if(eu&&(r.o==="L"||S.n===3)){end=true;next="See your season"}$("panel").innerHTML=`<span class="lbl">${eu?"Champions League "+ROUNDS[S.n]:"Matchday "+(S.n+1)+" of 10"}</span><h2 class="prompt">${esc(q.p)}</h2><div class="res"><span class="num">${r.s}</span><div><p><b>${r.why}</b></p><p>${rk}</p></div></div><p class="note">Deepest cuts on our list: ${esc(deep)}.</p><div class="row" style="margin-top:14px"><button id="nx">${next}</button></div>`;$("nx").onclick=()=>{if(end)return finish();if(!eu&&S.n===9){S.phase="euro";S.n=0}else S.n++;S.mode="ask";render()};$("nx").focus({preventScroll:true})}
+function summary(){const p=pts(),pos=position(p);const lost=S.eres.find(r=>r.o==="L");const won=S.eres.length===4&&!lost;let head,line;if(pos>4){head=`${ord(pos)} place, no Europe`;line=`Missed the top four. ${pos>=18?"Relegation form, frankly.":"Next season."}`}else if(won){head=pos===1?"The double":"Champions of Europe";line=pos===1?"League and Champions League. A season for the ages.":"Kings of Europe, whatever the league said."}else{const k=Math.max(0,S.eres.length-1),r=S.eres[k]||{};head=`${ord(pos)}, out in the ${ROUNDS[k].toLowerCase()}`;line=r.pens==="lost"?`So close. Out on penalties in the ${ROUNDS[k].toLowerCase()}.`:`Knocked out in the ${ROUNDS[k].toLowerCase()}.`}return{p,pos,head,line,won}}
+function finish(){S.mode="done";if(!S.practice){store.set("deeprun:"+S.key,{lres:S.lres,eres:S.eres,phase:S.phase,n:S.n,lq:S.lq,eq:S.eq});const st=store.get("deeprun:streak")||{};const y=new Date();y.setDate(y.getDate()-1);if(st.last!==S.key)store.set("deeprun:streak",{last:S.key,n:st.last===dkey(y)?(st.n||0)+1:1})}render()}
+function shareText(){const m=summary();const L=S.lres.map(r=>r.o==="W"?"🟩":r.o==="D"?"🟨":"🟥").join("");const E=S.eres.map(r=>r.o==="W"?(r.pens?"🥅":"⭐"):(r.pens?"💔":"❌")).join("");return`Deep Run ${S.practice?"practice":"#"+dayNo(S.key)}\nLeague ${L} ${m.p} pts, ${ord(m.pos)}\n${E?"Europe "+E+"\n":""}${m.head}${m.won?" 🏆":""}`}
+function renderDone(){const m=summary();const rows=S.lres.map((r,k)=>[`MD ${k+1}`,LQ[r.qi],r]).concat(S.eres.map((r,k)=>[ROUNDS[k],EQ[r.qi],r])).map(([lab,q,r])=>`<tr><td>${lab}</td><td>${esc(q.p)}<br><span class="lbl">Deepest: ${esc(q.items.slice(-2).map(x=>x.d).reverse().join(", "))}</span></td><td>${esc(r.a)}</td><td class="n">${r.s}</td></tr>`).join("");$("panel").innerHTML=`<span class="lbl">${m.p} points from 10 matchdays</span><h2 class="rec">${esc(m.head)}</h2><p>${esc(m.line)}</p><div class="row"><button id="cp">Copy result</button><button class="ghost" id="pr">Play a practice season</button></div><div class="fb" id="cpm"></div><details><summary>Every question, your answer, and the deepest cuts</summary><div style="overflow-x:auto"><table><thead><tr><th>Match</th><th>Question</th><th>You</th><th>Score</th></tr></thead><tbody>${rows}</tbody></table></div></details><p class="note">${S.practice?"Practice seasons don't count toward your streak.":"A new season starts at midnight, your time."}</p>`;$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(shareText());$("cpm").textContent="Copied. Send it to your mates."}catch(e){$("cpm").textContent="Couldn't reach the clipboard here."}};$("pr").onclick=()=>{S=fresh("p"+Math.random().toString(36).slice(2),true);S.mode="ask";render()}}
+function start(data){if(data&&data.lq&&data.mode){S=data;if(S.mode==="pens")S.mode="ask"}if(!S.practice&&S.key!==today()&&S.mode!=="ask")S=fresh(today(),false);render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

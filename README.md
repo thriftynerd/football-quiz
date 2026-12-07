@@ -1,0 +1,8 @@
+# Football quizzes
+
+Two daily football quizzes, served with GitHub Pages.
+
+- `index.html`: Deep Run, the daily football quiz
+- `wrexham/index.html`: The Climb, the daily Wrexham AFC quiz
+
+Each is a single self-contained HTML file. Edit the question lists near the top of the script to change the questions.
