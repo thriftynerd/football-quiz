@@ -1,6 +1,6 @@
 # Football quizzes
 
-Daily football quizzes with leaderboards, hosted on Cloudflare Workers.
+Daily football quizzes with leaderboards, hosted on Cloudflare Workers (project `football-quiz`).
 
 - `public/`: the website.
   - `index.html`: Deep Run, the daily football quiz
