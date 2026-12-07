@@ -13,7 +13,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
-      ready = ready || env.DB.batch(SCHEMA.map(q => env.DB.prepare(q))).catch(e => { ready = null; throw e; });
+      ready = ready || env.DB.batch(SCHEMA.map(q => env.DB.prepare(q)))
+        .then(() => env.DB.prepare("ALTER TABLE runs ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0").run().catch(() => {})) // added later; fails harmlessly once it exists
+        .catch(e => { ready = null; throw e; });
       try { await ready; } catch (e) { return new Response('{"error":"The leaderboard database isn\'t connected."}', { status: 500, headers: { "content-type": "application/json" } }); }
       return api(request, env);
     }

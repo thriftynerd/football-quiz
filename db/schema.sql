@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS runs (
   state TEXT NOT NULL,
   score INTEGER NOT NULL DEFAULT 0,
   finished INTEGER NOT NULL DEFAULT 0,
+  hidden INTEGER NOT NULL DEFAULT 0, -- 1 = the player took this day off the leaderboards
   updated INTEGER NOT NULL,
   PRIMARY KEY (player_id, quiz, day)
 );

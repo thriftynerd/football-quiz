@@ -131,22 +131,37 @@ function range(period, day) {
   const mon = new Date(d.getTime() - back * 864e5), sun = new Date(mon.getTime() + 6 * 864e5);
   return [mon.toISOString().slice(0, 10), sun.toISOString().slice(0, 10)];
 }
-async function board(env, url) {
+async function board(env, url, req) {
   const quiz = url.searchParams.get("quiz"), period = url.searchParams.get("period"), day = url.searchParams.get("day");
   if (!QUIZZES[quiz] || !["day", "week", "month", "all"].includes(period) || !DAY.test(day || "")) return fail("Bad leaderboard request.");
   const [from, to] = range(period, day);
   const { results } = await env.DB.prepare(`SELECT p.name AS name, SUM(r.score) AS score, COUNT(*) AS played FROM runs r JOIN players p ON p.id = r.player_id
-    WHERE r.quiz = ? AND r.day BETWEEN ? AND ? GROUP BY r.player_id ORDER BY score DESC, played ASC, p.name LIMIT 50`).bind(quiz, from, to).all();
-  return json({ period, from, to, rows: results });
+    WHERE r.quiz = ? AND r.day BETWEEN ? AND ? AND r.hidden = 0 GROUP BY r.player_id ORDER BY score DESC, played ASC, p.name LIMIT 50`).bind(quiz, from, to).all();
+  // The asking player's own day, so the page can offer to hide or show it.
+  const me = await player(env, req);
+  const mine = me && await env.DB.prepare("SELECT hidden FROM runs WHERE player_id = ? AND quiz = ? AND day = ?").bind(me.id, quiz, day).first();
+  return json({ period, from, to, rows: results, mine: mine ? { hidden: !!mine.hidden } : null });
+}
+
+// Takes a player's own day off the leaderboards, or puts it back. The day still counts as played.
+async function hide(env, req, body) {
+  const { quiz, day } = body;
+  if (!QUIZZES[quiz] || !DAY.test(day || "")) return fail("Bad request.");
+  const me = await player(env, req);
+  if (!me) return fail("Pick a name first.", 401);
+  const r = await env.DB.prepare("UPDATE runs SET hidden = ? WHERE player_id = ? AND quiz = ? AND day = ?").bind(body.hide ? 1 : 0, me.id, quiz, day).run();
+  if (!r.meta.changes) return fail("You haven't played that day.", 404);
+  return json({ hidden: !!body.hide });
 }
 
 export async function api(request, env) {
   const route = new URL(request.url).pathname.replace(/^\/api\//, "");
   try {
-    if (request.method === "GET" && route === "board") return await board(env, new URL(request.url));
+    if (request.method === "GET" && route === "board") return await board(env, new URL(request.url), request);
     if (request.method !== "POST") return fail("Not found.", 404);
     const body = await request.json().catch(() => ({}));
     if (route === "register") return await register(env, body);
+    if (route === "hide") return await hide(env, request, body);
     if (route === "status") return await status(env, request, body);
     if (["ask", "answer", "timeout"].includes(route)) return await play(route, env, request, body);
     return fail("Not found.", 404);

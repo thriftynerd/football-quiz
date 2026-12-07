@@ -77,11 +77,15 @@ window.LB = (() => {
     el.innerHTML = `<h2 style="font-size:28px;margin-top:22px">Leaderboard</h2><div class="row" style="gap:6px;margin:8px 0">${tabs}</div><div id="lbt"><p class="lbl">Loading…</p></div>`;
     el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { period = b.dataset.p; board(day); });
     try {
-      const r = await fetch(`/api/board?quiz=${QUIZ}&period=${period}&day=${day}`).then(x => x.json());
+      const r = await fetch(`/api/board?quiz=${QUIZ}&period=${period}&day=${day}`, { headers: m ? { authorization: "Bearer " + m.token } : {} }).then(x => x.json());
       if (r.error) throw new Error(r.error);
       const rows = r.rows.map((x, k) => `<tr${m && x.name.toLowerCase() === m.name.toLowerCase() ? ' style="font-weight:700"' : ""}><td>${k + 1}</td><td>${esc(x.name)}</td>${period === "day" ? "" : `<td class="n">${x.played}</td>`}<td class="n">${x.score}</td></tr>`).join("");
       $("lbt").innerHTML = rows ? `<table><thead><tr><th>#</th><th>Name</th>${period === "day" ? "" : '<th style="text-align:right">Days</th>'}<th style="text-align:right">Points</th></tr></thead><tbody>${rows}</tbody></table><p class="note">Points are league points plus 3 for each knockout tie won. Only your first season each day counts.</p>`
         : `<p class="lbl">Nobody's on the board yet${period === "day" ? " today" : ""}. Be the first.</p>`;
+      if (r.mine) {
+        $("lbt").insertAdjacentHTML("beforeend", `<p class="note">${r.mine.hidden ? "Today's score is hidden from the leaderboard." : "Rather keep today's score to yourself?"} <button class="ghost" id="lbhide" style="min-height:34px;padding:0 10px;font-size:15px">${r.mine.hidden ? "Show it again" : "Take it off the leaderboard"}</button></p>`);
+        $("lbhide").onclick = async () => { try { await call("hide", { quiz: QUIZ, day, hide: !r.mine.hidden }); } catch (e) {} board(day); };
+      }
     } catch (e) { $("lbt").innerHTML = `<p class="lbl">Couldn't load the leaderboard.</p>`; }
   }
 
