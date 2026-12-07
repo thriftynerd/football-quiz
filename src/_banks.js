@@ -161,8 +161,22 @@ ko:[
 ],
 // Drafts waiting for Michael's review. Not served until moved (appended) into league/ko.
 draftLeague:[
+{p:"Name a club Wrexham played in the 1977–78 Third Division title season",a:"Sheffield Wednesday/Sheff Wed,Portsmouth,Chester/Chester City,Tranmere Rovers/Tranmere,Shrewsbury Town/Shrewsbury,Preston North End/Preston,Port Vale,Plymouth Argyle/Plymouth,Swindon Town/Swindon,Walsall,Carlisle United/Carlisle,Oxford United/Oxford,Bradford City/Bradford,Gillingham,Peterborough United/Peterborough,Cambridge United/Cambridge,Rotherham United/Rotherham,Lincoln City/Lincoln,Hereford United/Hereford,Exeter City/Exeter,Colchester United/Colchester,Chesterfield,Bury"},
+{p:"Name a player in Wrexham's 1977–78 Third Division title-winning squad",s:1,a:"Mickey Thomas,Dixie McNeil,Arfon Griffiths,Bobby Shinton,Graham Whittle,Dai Davies,Mel Sutton,Gareth Davies,Les Cartwright,Alan Hill,Alan Dwyer,Wayne Cegielski,John Lyons,Billy Ashcroft,Brian Lloyd,Eddie Niedzwiecki,Mickey Evans,John Roberts,Steve Kenworthy,Steve Buxton,Stuart Lee,Mike Williams"},
+{p:"Name a Wrexham manager from the 1970s or 1980s",s:1,a:"Brian Flynn,Arfon Griffiths,John Neal,Dixie McNeil,Mel Sutton,Bobby Roberts"},
+{p:"Name a Wrexham defender from the 1990s",s:1,a:"Joey Jones,Brian Carey,Phil Hardy,Barry Jones,Tony Humes,Barry Hunter,Deryn Brace,Mel Pejic,Mark Sertori,Andy Thackeray,Nigel Beaumont,Richard Barnes,Scott Williams,Darren Wright,Mike Williams"},
+{p:"Name a Wrexham midfielder from the 1990s",s:1,a:"Bryan Hughes,Brian Flynn,Gareth Owen,Kieron Durkan,Dave Brammer,Mike Lake,Wayne Phillips,Jon Cross,Mark Taylor,Geoff Hunter,Sean Reck,Jimmy Kelly,John Bowden,Lewis Coady,Michael Quigley,Nick Richardson"},
+{p:"Name a Wrexham striker from the 1990s",s:1,a:"Gary Bennett,Steve Watkin,Karl Connolly,Chris Armstrong,Lee Jones,Andy Preece,Steve Morris,Ian Griffiths,Steve Pugh"},
+{p:"Name a Wrexham striker from the 2000s",s:1,a:"Andy Morrell,Juan Ugarte,Lee Trundle,Hector Sam,Chris Llewellyn,Michael Proctor,Neil Roberts,Marc Williams,Drewe Broughton,Craig Faulconbridge"},
+{p:"Name a Wrexham player in the 2005 Football League Trophy final win over Southend",s:1,a:"Ben Foster,Juan Ugarte,Darren Ferguson,Carlos Edwards,Dennis Lawrence,Chris Llewellyn,Andy Holt,Mark Jones,Craig Morgan,Steve Roberts/Stephen Roberts,Matt Crowell,Shaun Pejic,Danny Williams,Dean Bennett"},
+{p:"Name a club Wrexham beat in the 2025–26 Championship",a:"Sheffield United/Sheff Utd,Ipswich Town/Ipswich,Coventry City/Coventry,Swansea City/Swansea,Norwich City/Norwich,Derby County/Derby,Blackburn Rovers/Blackburn,Queens Park Rangers/QPR,Sheffield Wednesday/Sheff Wed,Stoke City/Stoke,Portsmouth,Preston North End/Preston,Bristol City,Millwall,Charlton Athletic/Charlton,Oxford United/Oxford"}
 ],
 draftKo:[
+{p:"Name a club Wrexham beat in the 1977–78 FA Cup, when they reached the quarter-finals",a:"Newcastle United/Newcastle,Blyth Spartans/Blyth,Bristol City,Preston North End/Preston,Burton Albion/Burton"},
+{p:"Name a club Wrexham beat in the 1977–78 League Cup before losing to Liverpool in the quarter-finals",a:"Charlton Athletic/Charlton,Bristol City,Swindon Town/Swindon,Stockport County/Stockport"},
+{p:"Name a Wrexham scorer in the 2005 Football League Trophy final",s:1,a:"Juan Ugarte,Darren Ferguson"},
+{p:"Name a Wrexham player who scored, in the match or the shootout, in the 2013 FA Trophy final",s:1,a:"Kevin Thornton,Danny Wright,Johnny Hunt,Chris Westwood,Adrian Cieslewicz"},
+{p:"Name a club Wrexham knocked out of the 2025–26 League Cup",a:"Preston North End/Preston,Hull City/Hull,Reading"}
 ],
 // Approved but held back so each day gets only one season-scorer question; append one per day later.
 heldLeague:[
