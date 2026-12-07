@@ -219,7 +219,8 @@ league:[
 {p:"Name a club Sergio Aguero played for",a:"Manchester City/Man City,Atletico Madrid/Atletico,Barcelona/Barca,Independiente"},
 {p:"Name a club Kevin De Bruyne has played for",a:"Manchester City/Man City,Chelsea,Wolfsburg,Napoli,Werder Bremen/Bremen,Genk"},
 {p:"Name a club Manuel Pellegrini has managed",a:"Manchester City/Man City,Real Madrid,Villarreal,Real Betis/Betis,West Ham United/West Ham,Malaga,River Plate/River,San Lorenzo,Hebei China Fortune/Hebei,LDU Quito/Liga de Quito,Universidad Catolica,Universidad de Chile,Palestino"},
-{p:"Name a team Roberto Mancini has managed",a:"Manchester City/Man City,Inter Milan/Inter,Italy,Lazio,Fiorentina,Galatasaray,Zenit St Petersburg/Zenit,Saudi Arabia"}
+{p:"Name a team Roberto Mancini has managed",a:"Manchester City/Man City,Inter Milan/Inter,Italy,Lazio,Fiorentina,Galatasaray,Zenit St Petersburg/Zenit,Saudi Arabia"},
+{p:"Name a club Kyle Walker has played for",a:"Manchester City/Man City,Tottenham Hotspur/Tottenham/Spurs,Sheffield United/Sheff Utd,AC Milan/Milan,Burnley,Aston Villa/Villa,Queens Park Rangers/QPR,Northampton Town/Northampton"}
 ],
 ko:[
 {p:"Name a City scorer in the 3–2 win over QPR in May 2012",s:1,a:"Sergio Aguero,Edin Dzeko,Pablo Zabaleta"},
@@ -232,7 +233,8 @@ ko:[
 {p:"Name a City scorer in the 6–1 win at Old Trafford in October 2011",s:1,a:"Mario Balotelli,Edin Dzeko,Sergio Aguero,David Silva"},
 {p:"Name a City starter in the 2023 Champions League final",s:1,a:"Erling Haaland,Kevin De Bruyne,Rodri,Ederson,Ruben Dias,Bernardo Silva,Jack Grealish,John Stones,Ilkay Gundogan,Manuel Akanji,Nathan Ake"},
 {p:"Name a City scorer in the 6–0 FA Cup final win over Watford in 2019",s:1,a:"Raheem Sterling,Gabriel Jesus,Kevin De Bruyne,David Silva"},
-{p:"Name a City player who has won Premier League Player of the Season",s:1,a:"Kevin De Bruyne,Erling Haaland,Phil Foden,Ruben Dias,Vincent Kompany"}
+{p:"Name a City player who has won Premier League Player of the Season",s:1,a:"Kevin De Bruyne,Erling Haaland,Phil Foden,Ruben Dias,Vincent Kompany"},
+{p:"Name a City player in the 2011 FA Cup final win over Stoke",s:1,a:"Yaya Toure,Carlos Tevez,David Silva,Vincent Kompany,Joe Hart,Mario Balotelli,Micah Richards,Joleon Lescott,Aleksandar Kolarov,Gareth Barry,Nigel de Jong,Adam Johnson,Pablo Zabaleta,Patrick Vieira"}
 ]
 };
 export const dosacero={
@@ -261,7 +263,15 @@ league:[
 {p:"Name a club Tim Howard played for",a:"Everton,Manchester United/Man United/Man Utd,MetroStars/New York MetroStars,Colorado Rapids/Colorado,Memphis 901"},
 {p:"Name a club that won MLS Cup between 1996 and 2024",a:"LA Galaxy/Galaxy,D.C. United/DC United,Seattle Sounders/Seattle,Columbus Crew/Columbus,Sporting Kansas City/Sporting KC/Kansas City Wizards/Kansas City,Houston Dynamo/Houston,San Jose Earthquakes/San Jose,LAFC/Los Angeles FC,Atlanta United/Atlanta,Toronto FC/Toronto,Portland Timbers/Portland,New York City FC/NYCFC,Real Salt Lake/RSL,Colorado Rapids/Colorado,Chicago Fire/Chicago"},
 {p:"Name a nation that played at the 2026 World Cup",a:"USA/United States/America,Mexico,Canada,Brazil,Argentina,England,France,Spain,Germany,Portugal,Netherlands/Holland,Belgium,Croatia,Morocco,Japan,South Korea/Korea Republic/Korea,Uruguay,Colombia,Switzerland,Senegal,Australia,Scotland,Norway,Sweden,Austria,Ecuador,Paraguay,Turkey/Turkiye,Czech Republic/Czechia,Egypt,Iran,Saudi Arabia,Qatar,Ivory Coast/Cote d'Ivoire,Ghana,Algeria,Tunisia,South Africa,Panama,Bosnia and Herzegovina/Bosnia,New Zealand,Haiti,Curacao,Cape Verde/Cabo Verde,DR Congo/Democratic Republic of the Congo,Iraq,Jordan,Uzbekistan"},
-{p:"Name a club Clint Dempsey played for",a:"Fulham,Tottenham Hotspur/Tottenham/Spurs,Seattle Sounders/Seattle,New England Revolution/New England"}
+{p:"Name a club Clint Dempsey played for",a:"Fulham,Tottenham Hotspur/Tottenham/Spurs,Seattle Sounders/Seattle,New England Revolution/New England"},
+{p:"Name a US state that hosted a 2026 World Cup game",a:"California,Texas,New Jersey,Florida,Georgia,Washington,Massachusetts,Pennsylvania,Missouri"},
+{p:"Name a club Tyler Adams has played for",a:"RB Leipzig/Leipzig,Leeds United/Leeds,Bournemouth/AFC Bournemouth,New York Red Bulls/Red Bulls"},
+{p:"Name an American goalkeeper who has played in the Premier League",s:1,a:"Tim Howard,Brad Friedel,Kasey Keller,Matt Turner,Brad Guzan,Zack Steffen,Marcus Hahnemann,Juergen Sommer/Jurgen Sommer"},
+{p:"Name a US city that hosted games at the 1994 World Cup",a:"Los Angeles/Pasadena/LA,New York/New Jersey/East Rutherford,Dallas,Chicago,Boston/Foxborough,San Francisco/Stanford/Palo Alto/Bay Area,Orlando,Washington/Washington DC/DC,Detroit/Pontiac"},
+{p:"Name a club Antonee Robinson has played for",a:"Fulham,Everton,Wigan Athletic/Wigan,Bolton Wanderers/Bolton"},
+{p:"Name a German-born player who has played for the USMNT",s:1,a:"Jermaine Jones,Fabian Johnson,John Brooks/John Anthony Brooks,Timothy Chandler,Julian Green,Malik Tillman,Thomas Dooley,Danny Williams,Terrence Boyd"},
+{p:"Name a club Folarin Balogun has played for",a:"Monaco/AS Monaco,Arsenal,Reims/Stade de Reims,Middlesbrough/Boro"},
+{p:"Name a club Matt Turner has played for",a:"Arsenal,New England Revolution/New England,Nottingham Forest/Forest,Crystal Palace/Palace,Lyon/Olympique Lyonnais,Richmond Kickers/Richmond,Jacksonville Armada/Jacksonville"}
 ],
 ko:[
 {p:"Name a USMNT scorer at the 2002 World Cup",s:1,a:"Landon Donovan,Brian McBride,Clint Mathis,John O'Brien"},
