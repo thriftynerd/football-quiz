@@ -43,20 +43,20 @@ const shuffle = (n, r) => { const a = [...Array(n).keys()]; for (let i = n - 1; 
 // Daily pick. From 2026-12-08 each day takes the next questions in bank order, so nothing repeats until
 // the whole bank has been used; then each later cycle walks the bank in a fresh seeded order.
 // New questions are appended to the banks, which never changes a day that has already been dealt.
-// Days before the switch (and practice keys) keep the old random pick over the original banks.
+// Days before the switch keep the old random pick over the original banks; practice keys pick at random.
 const LEGACY_DAY = "2026-12-07", FIRST_DAY = "2026-12-08";
 const LEGACY_N = { deeprun: [16, 9], climb: [12, 5], nilsatis: [12, 5], bluemoon: [12, 5], dosacero: [13, 7] };
 function legacySet(quiz, key, nl, nk) {
   const c = QUIZZES[quiz], r = rng(hash(c.seed + key));
   return { lq: shuffle(nl, r).slice(0, 10), kq: shuffle(nk, r).slice(0, c.koCount) };
 }
-// Schedule: the original questions not used on the last legacy day, then everything added since,
-// then the ones that were used that day.
+// Schedule: every question added since the switch, in the order added, then the original questions
+// (which players have already seen) in a seeded shuffle, so they only come back once the new ones run out.
 const SCHED = {};
 for (const id in QUIZZES) {
-  const [nl, nk] = LEGACY_N[id], used = legacySet(id, LEGACY_DAY, nl, nk);
-  const build = (n0, n, usedIdx) => [...[...Array(n0).keys()].filter(i => !usedIdx.includes(i)), ...[...Array(n - n0).keys()].map(i => n0 + i), ...usedIdx];
-  SCHED[id] = { league: build(nl, PREPPED[id].league.length, used.lq), ko: build(nk, PREPPED[id].ko.length, used.kq) };
+  const [nl, nk] = LEGACY_N[id], c = QUIZZES[id];
+  const build = (n0, n, tag) => [...[...Array(n - n0).keys()].map(i => n0 + i), ...shuffle(n0, rng(hash(c.seed + ":old" + tag)))];
+  SCHED[id] = { league: build(nl, PREPPED[id].league.length, "L"), ko: build(nk, PREPPED[id].ko.length, "K") };
 }
 const dayIndex = key => Math.round((Date.parse(key + "T00:00:00Z") - Date.parse(FIRST_DAY + "T00:00:00Z")) / 864e5);
 export function dealt(sched, seed, d, per) {
