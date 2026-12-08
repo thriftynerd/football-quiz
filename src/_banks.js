@@ -171,7 +171,9 @@ league:[
 {t:"T",p:"Name a club that finished in the top seven of the 2025–26 Championship, apart from Wrexham",a:"Coventry City/Coventry,Ipswich Town/Ipswich,Southampton,Middlesbrough/Boro,Hull City/Hull,Millwall"},
 {t:"T",p:"Name a club that finished in the top seven of 2024–25 League One, apart from Wrexham",a:"Birmingham City/Birmingham,Charlton Athletic/Charlton,Stockport County/Stockport,Reading,Wycombe Wanderers/Wycombe,Leyton Orient/Orient"},
 {t:"T",p:"Name a club that finished in the top seven of 2023–24 League Two, apart from Wrexham",a:"Stockport County/Stockport,Mansfield Town/Mansfield,Milton Keynes Dons/MK Dons,Crawley Town/Crawley,Doncaster Rovers/Doncaster,Crewe Alexandra/Crewe"},
-{t:"T",p:"Name a club that finished in the top seven of the 2022–23 National League, apart from Wrexham",a:"Notts County,Chesterfield,Woking,Barnet,Bromley,Boreham Wood"}
+{t:"T",p:"Name a club that finished in the top seven of the 2022–23 National League, apart from Wrexham",a:"Notts County,Chesterfield,Woking,Barnet,Bromley,Boreham Wood"},
+{t:"F",p:"“You’ve seen the circus, now f*** off home.” Nathan Jones called Wrexham a circus in April 2025. Name a Wrexham scorer in a win over his Charlton since then, apart from Tuesday's",s:1,a:"Sam Smith,Josh Windass,Oliver Rathbone/Ollie Rathbone"},
+{t:"C",p:"Charlton haven't won at the Racecourse since December 1974, and Tuesday kept it that way. Name a Wrexham scorer in the 2–0 win",s:1,a:"George Thomason,Jacques Ekomie"}
 ],
 ko:[
 {t:"R",p:"Name a club Wrexham faced in the European Cup Winners' Cup",a:"Manchester United/Man United,Roma/AS Roma,Porto/FC Porto,Anderlecht,Real Zaragoza/Zaragoza,Hajduk Split,FC Zurich/Zurich,Magdeburg/FC Magdeburg,Djurgarden/Djurgardens,Rijeka,Lyngby,Petrolul Ploiesti/Petrolul,Stal Rzeszow,Zurrieq/FC Zurrieq"},
