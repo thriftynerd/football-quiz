@@ -30,10 +30,14 @@ async function register(env, body) {
   return json({ name, token });
 }
 
-// Practice seasons: graded by the server, never saved, no clock.
+// Practice seasons and replays of past days: graded by the server, never saved, no clock, no leaderboard.
+// A replay asks for a real day's key and gets exactly that day's questions (pinned days included).
+// Only days before today (UK) can be replayed, so nobody sees today's or a later day's questions early.
+const FIRST_REPLAY = "2026-12-07";
 function practice(kind, body) {
   const { quiz, day: key, slot } = body;
-  if (!/^p[a-z0-9]{4,16}$/.test(key)) return fail("Bad practice key.");
+  const replay = DAY.test(key || "") && key >= FIRST_REPLAY && key < ukToday();
+  if (!replay && !/^p[a-z0-9]{4,16}$/.test(key || "")) return fail(DAY.test(key || "") ? "That day isn't open for replays." : "Bad practice key.");
   const pq = body.pen ? penQuestion(quiz, key, slot) : null, own = pq ? { own: true } : {};
   const q = pq || question(quiz, key, slot);
   if (kind === "ask") return json({ p: q.p, left: body.pen ? PENALTY_SECONDS : ANSWER_SECONDS, ...own, ...reveal(q, [], false) });
