@@ -53,13 +53,13 @@ async function play(kind, env, req, body) {
   if (!QUIZZES[quiz] || !validSlot(quiz, slot || "", body.day)) return fail("Unknown quiz or question.");
   if (body.practice) return practice(kind, body);
   const now0 = ukToday();
-  if (!DAY.test(day || "") || (day !== now0 && day !== prevDay(now0))) return fail("That's not today's quiz. Reload the page.");
+  // Today, or any past day from the first one: a past day you haven't played becomes your run for that day
+  // (it goes on that day's leaderboard). A day you've already played just hands back what stands.
+  if (!DAY.test(day || "") || day < FIRST_REPLAY || day > now0) return fail("That's not a quiz day. Reload the page.");
   const me = await player(env, req);
   if (!me) return fail("Pick a name to play today's quiz.", 401);
 
   const row = await env.DB.prepare("SELECT state FROM runs WHERE player_id = ? AND quiz = ? AND day = ?").bind(me.id, quiz, day).first();
-  // Just past midnight, you can finish a season you'd started, but not begin yesterday's.
-  if (day !== now0 && !row) return fail("A new day has started. Reload the page for today's quiz.", 409);
   const st = row ? JSON.parse(row.state) : { s: {} };
   if (!canPlay(quiz, day, st, slot)) return fail("That question isn't open for you.", 409);
   const q = question(quiz, day, slot), now = Date.now();
