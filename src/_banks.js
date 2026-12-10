@@ -173,7 +173,13 @@ league:[
 {t:"T",p:"Name a club that finished in the top seven of 2023–24 League Two, apart from Wrexham",a:"Stockport County/Stockport,Mansfield Town/Mansfield,Milton Keynes Dons/MK Dons,Crawley Town/Crawley,Doncaster Rovers/Doncaster,Crewe Alexandra/Crewe"},
 {t:"T",p:"Name a club that finished in the top seven of the 2022–23 National League, apart from Wrexham",a:"Notts County,Chesterfield,Woking,Barnet,Bromley,Boreham Wood"},
 {t:"F",p:"“You’ve seen the circus, now f*** off home.” Nathan Jones called Wrexham a circus in April 2025. Name a Wrexham scorer in a win over his Charlton since then, apart from Tuesday's",s:1,a:"Sam Smith,Josh Windass,Oliver Rathbone/Ollie Rathbone"},
-{t:"C",p:"Charlton haven't won at the Racecourse since December 1974, and Tuesday kept it that way. Name a Wrexham scorer in the 2–0 win",s:1,a:"George Thomason,Jacques Ekomie"}
+{t:"C",p:"Charlton haven't won at the Racecourse since December 1974, and Tuesday kept it that way. Name a Wrexham scorer in the 2–0 win",s:1,a:"George Thomason,Jacques Ekomie"},
+{t:"O",p:"Wrexham are at Bolton on Friday night. Name a player who has played for both clubs, apart from the five who have moved between them since 2024 (Thomason, Dalby, Brunt, Hardie, Böðvarsson)",s:1,a:"Mark Howard,Jonathan Walters/Jon Walters,Rob Lainton,Wyn Davies,Glen Little,Chris Armstrong,Matt Jansen,Andy Dibble,Peter Barnes,Gavin Ward,Paul Warhurst,Tommy Wright,Danny Livesey,Tyler Garratt,Paul Comstive,Ian Stevens,Mark Walton,Michael Carter/Mike Carter,Stuart Lee,Ernie Phythian,George Oghani,Mike Salmon,Scott Green,Nathan Woolfe,Joe Keetley,Mike McBurney,James Caton,Steve Fleet,Joseph Shonakan,Thomas Griffiths/Tom Griffiths,Eric Stubbs,Tom Breakwell,Jack Hughes,David Richards,William Stuart,Gordon Jones,Sam Gillam,James Trainer"},
+{t:"F",p:"Bolton haven't beaten Wrexham in three tries since 2024. Name a Wrexham player who started either 0–0 League One draw with Bolton in 2024–25",s:1,a:"Arthur Okonkwo,George Dobson,Max Cleworth,Elliot Lee,Ollie Rathbone/Oliver Rathbone,Sam Smith,Jack Marriott,Tom O'Connor/Thomas O'Connor,James McClean,Andy Cannon,Ollie Palmer,Seb Revan/Sebastian Revan,Eoghan O'Connell,Jay Rodriguez,Matty James/Matthew James,Ryan Longman"},
+{t:"T",p:"Wrexham finished 2nd and Bolton 8th in 2024–25 League One. Name a club that finished between them",a:"Charlton Athletic/Charlton,Stockport County/Stockport,Wycombe Wanderers/Wycombe,Leyton Orient/Orient,Reading"},
+{t:"X",p:"Friday's game is at the Toughsheet Community Stadium. Name another name Bolton's ground has had",a:"Reebok Stadium/Reebok,Macron Stadium/Macron,University of Bolton Stadium/Uni of Bolton Stadium"},
+{t:"R",p:"Bolton came up through the 2026 League One play-offs. Name a club they beat on the way",a:"Stockport County/Stockport,Bradford City/Bradford"},
+{t:"F",p:"Wrexham knocked Bolton out of the 2024–25 EFL Trophy, 1–0 in the quarter-final. Name a Wrexham player who started that night",s:1,a:"Arthur Okonkwo,Elliot Lee,Andy Cannon,Jack Marriott,Tom O'Connor/Thomas O'Connor,Dan Scarr,Seb Revan/Sebastian Revan,Ryan Longman,George Evans,Lewis Brunt,Mo Faal/Mohamed Faal"},
 ],
 ko:[
 {t:"R",p:"Name a club Wrexham faced in the European Cup Winners' Cup",a:"Manchester United/Man United,Roma/AS Roma,Porto/FC Porto,Anderlecht,Real Zaragoza/Zaragoza,Hajduk Split,FC Zurich/Zurich,Magdeburg/FC Magdeburg,Djurgarden/Djurgardens,Rijeka,Lyngby,Petrolul Ploiesti/Petrolul,Stal Rzeszow,Zurrieq/FC Zurrieq"},
@@ -195,7 +201,10 @@ ko:[
 {t:"F",p:"Name a Wrexham player who scored, in the match or the shootout, in the 2013 FA Trophy final",s:1,a:"Kevin Thornton,Danny Wright,Johnny Hunt,Chris Westwood,Adrian Cieslewicz"},
 {t:"R",p:"Name a club Wrexham knocked out of the 2025–26 League Cup",a:"Preston North End/Preston,Hull City/Hull,Reading"},
 {t:"X",p:"Name a club Wrexham have played on a summer tour since 2023",a:"Manchester United/Man United/Man Utd,Chelsea,Liverpool,Leeds United/Leeds,Sunderland,Bournemouth/AFC Bournemouth,Vancouver Whitecaps/Vancouver,LA Galaxy II/LA Galaxy/Galaxy,Philadelphia Union II/Philadelphia Union/Union,Melbourne Victory,Sydney FC/Sydney,Wellington Phoenix/Wellington"},
-{t:"X",p:"Name a city where Wrexham have played on a summer tour since 2023",a:"New York/New York City/NYC/Bronx,Philadelphia/Chester,San Diego,Los Angeles/LA/Carson,Sydney,Melbourne,Vancouver,Tampa,Wellington,Santa Clara,Santa Barbara,Chapel Hill"}
+{t:"X",p:"Name a city where Wrexham have played on a summer tour since 2023",a:"New York/New York City/NYC/Bronx,Philadelphia/Chester,San Diego,Los Angeles/LA/Carson,Sydney,Melbourne,Vancouver,Tampa,Wellington,Santa Clara,Santa Barbara,Chapel Hill"},
+{t:"F",p:"Name a Wrexham scorer in the 3–1 FA Cup first-round win over Bolton in November 1985",s:1,a:"Shaun Cunnington,Jack Keay,Nick Hencher"},
+{t:"F",p:"Bolton beat Stockport 4–1 in the 2026 League One play-off final. Name a Bolton scorer that day",s:1,a:"Ruben Rodrigues,Sam Dalby"},
+{t:"C",p:"Name a player who has moved between Wrexham and Bolton, either way, since 2024 (loans count)",s:1,a:"George Thomason,Sam Dalby,Lewis Brunt,Ryan Hardie,Jón Daði Böðvarsson/Jon Dadi Bodvarsson/Jon Dadi Bödvarsson/Bodvarsson"},
 ],
 // Drafts waiting for Michael's review. Not served until moved (appended) into league/ko.
 draftLeague:[
@@ -212,7 +221,10 @@ pens:[
 {t:"R",p:"Name a club Wrexham beat in the 1975–76 Cup Winners' Cup",a:"Djurgarden/Djurgardens IF,Stal Rzeszow"},
 {t:"H",p:"Name Wrexham's record appearance maker",s:1,a:"Arfon Griffiths"},
 {t:"X",p:"Name the player Wrexham paid a club-record fee for in 2025",s:1,a:"Nathan Broadhead"},
-{t:"T",p:"Name the club that finished above Wrexham in 2024–25 League One",a:"Birmingham City/Birmingham"}
+{t:"T",p:"Name the club that finished above Wrexham in 2024–25 League One",a:"Birmingham City/Birmingham"},
+{t:"F",p:"Name the Wrexham scorer in the 1–0 EFL Trophy quarter-final win over Bolton in February 2025",s:1,a:"Andy Cannon"},
+{t:"X",p:"Name the defender Wrexham sold to Bolton in August 2026, the biggest sale of the Hollywood era",s:1,a:"Lewis Brunt"},
+{t:"O",p:"Name the Welsh striker Wrexham sold to Bolton in 1962, with Ernie Phythian coming the other way",s:1,a:"Wyn Davies"},
 ],
 draftPens:[
 
