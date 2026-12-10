@@ -127,10 +127,17 @@ export function question(quiz, key, slot) {
 // Penalty shootouts ask their own short question (from the quiz's pens bank, a handful of answers each):
 // any right answer scores. Each knockout tie of each day gets the next one in bank order, no repeats until
 // the bank is used up. A quiz with no pens bank keeps the old penalty: name a different answer to the tie's question.
+// PEN_DAYS hand-picks a day's penalties (pens bank indices, one per knockout tie), e.g. for a themed matchday.
+// PEN_ROTATION is how much of the pens bank the daily rotation walks: questions appended after it only show on
+// hand-picked days, so adding them never changes a day already played. Raise it only from a day not yet dealt.
+const PEN_DAYS = { climb: { "2026-12-11": [7, 8, 9] } }; // Bolton away: Cannon, Brunt, Wyn Davies
+const PEN_ROTATION = { climb: 7 };
 export function penQuestion(quiz, key, slot) {
   const P = PREPPED[quiz].pens, c = QUIZZES[quiz]; if (!P.length || slot[0] !== "K") return null;
-  const n = +slot.slice(1), order = [...P.keys()];
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key < FIRST_DAY) return P[Math.floor(rng(hash(c.seed + ":pen" + key + slot))() * P.length)];
+  const n = +slot.slice(1), pick = PEN_DAYS[quiz] && PEN_DAYS[quiz][key];
+  if (pick) return P[pick[n]];
+  const order = [...Array(Math.min(PEN_ROTATION[quiz] || P.length, P.length)).keys()];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key < FIRST_DAY) return P[Math.floor(rng(hash(c.seed + ":pen" + key + slot))() * order.length)];
   return P[dealt(order, c.seed + ":P", dayIndex(key) * c.koCount + n, 1)[0]];
 }
 export const validSlot = (quiz, slot, key) => (/^L[0-9]$/.test(slot) && +slot.slice(1) < leagueN(quiz, String(key))) || (new RegExp(`^K[0-${QUIZZES[quiz].koCount - 1}]$`)).test(slot);
