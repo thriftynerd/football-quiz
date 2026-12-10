@@ -73,7 +73,8 @@ window.LB = (() => {
   async function board(day) {
     const el = $("lbx"); if (!el) return;
     const m = me();
-    const tabs = TABS.map(([k, t]) => `<button class="ghost" data-p="${k}" aria-pressed="${k === period}" style="min-height:38px;padding:0 12px;font-size:16px${k === period ? ";border-color:currentColor;text-decoration:underline" : ";opacity:.75"}">${t}</button>`).join("");
+    const isToday = day === ukToday();
+    const tabs = TABS.map(([k, t]) => [k, k === "day" && !isToday ? nice(day) : k !== "all" && !isToday ? t.replace("This", "That") : t]).map(([k, t]) => `<button class="ghost" data-p="${k}" aria-pressed="${k === period}" style="min-height:38px;padding:0 12px;font-size:16px${k === period ? ";border-color:currentColor;text-decoration:underline" : ";opacity:.75"}">${t}</button>`).join("");
     el.innerHTML = `<h2 style="font-size:28px;margin-top:22px">Leaderboard</h2><div class="row" style="gap:6px;margin:8px 0">${tabs}</div><div id="lbt"><p class="lbl">Loading…</p></div>`;
     el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { period = b.dataset.p; board(day); });
     try {
@@ -81,9 +82,9 @@ window.LB = (() => {
       if (r.error) throw new Error(r.error);
       const rows = r.rows.map((x, k) => `<tr${m && x.name.toLowerCase() === m.name.toLowerCase() ? ' style="font-weight:700"' : ""}><td>${k + 1}</td><td>${esc(x.name)}</td>${period === "day" ? "" : `<td class="n">${x.played}</td>`}<td class="n">${x.score}</td></tr>`).join("");
       $("lbt").innerHTML = rows ? `<table><thead><tr><th>#</th><th>Name</th>${period === "day" ? "" : '<th style="text-align:right">Days</th>'}<th style="text-align:right">Points</th></tr></thead><tbody>${rows}</tbody></table><p class="note">Points are league points plus 3 for each knockout tie won. Only your first season each day counts.</p>`
-        : `<p class="lbl">Nobody's on the board yet${period === "day" ? " today" : ""}. Be the first.</p>`;
+        : `<p class="lbl">${isToday ? `Nobody's on the board yet${period === "day" ? " today" : ""}. Be the first.` : "Nobody's on the board for that one."}</p>`;
       if (r.mine) {
-        $("lbt").insertAdjacentHTML("beforeend", `<p class="note">${r.mine.hidden ? "Today's score is hidden from the leaderboard." : "Rather keep today's score to yourself?"} <button class="ghost" id="lbhide" style="min-height:34px;padding:0 10px;font-size:15px">${r.mine.hidden ? "Show it again" : "Take it off the leaderboard"}</button></p>`);
+        $("lbt").insertAdjacentHTML("beforeend", `<p class="note">${r.mine.hidden ? `${isToday ? "Today" : "That day"}'s score is hidden from the leaderboard.` : `Rather keep ${isToday ? "today" : "that day"}'s score to yourself?`} <button class="ghost" id="lbhide" style="min-height:34px;padding:0 10px;font-size:15px">${r.mine.hidden ? "Show it again" : "Take it off the leaderboard"}</button></p>`);
         $("lbhide").onclick = async () => { try { await call("hide", { quiz: QUIZ, day, hide: !r.mine.hidden }); } catch (e) {} board(day); };
       }
     } catch (e) { $("lbt").innerHTML = `<p class="lbl">Couldn't load the leaderboard.</p>`; }
@@ -101,5 +102,30 @@ window.LB = (() => {
     } catch (e) {}
   }
 
-  return { verify, ask, answer, timeout, claim, save, resume, who, ready, board, me };
+  // Past days: everyone's earlier quizzes, oldest first day 7 Dec 2026, up to yesterday (UK).
+  // A replay gets exactly that day's questions, but it's never saved and never counts
+  // toward the leaderboard or a streak. Today's and later days never show here.
+  const FIRST = "2026-12-07";
+  const ukToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const addDays = (k, n) => { const [y, m, d] = k.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
+  const pastDays = () => { const out = []; for (let k = addDays(ukToday(), -1); k >= FIRST; k = addDays(k, -1)) out.push(k); return out; };
+  const nice = k => new Date(k + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  // btn: the "Past ..." button. unit: "season", "cycle"... pick(key) starts that day's replay. back() returns to where you were.
+  function past(btn, unit, pick, back) {
+    if (!btn) return;
+    const days = pastDays();
+    if (!days.length) { btn.remove(); return; }
+    btn.onclick = () => {
+      const U = unit[0].toUpperCase() + unit.slice(1);
+      const no = k => Math.round((Date.parse(k) - Date.parse(FIRST)) / 864e5) + 1;
+      const list = days.map(k => { const mine = get(QUIZ + ":" + k);
+        return `<button class="ghost" data-k="${k}" style="justify-content:space-between;width:100%;min-height:44px;margin:0 0 6px;text-align:left"><span>${U} #${no(k)} · ${esc(nice(k))}</span><span class="lbl" style="margin-left:12px">${mine ? "Played ✓" : "Not played"}</span></button>`; }).join("");
+      $("panel").innerHTML = `<span class="lbl">Past ${unit}s</span><h2 class="prompt">Play an earlier day</h2><p>Every past ${unit} has the same questions everyone got that day. Replays are just for fun: they don't go on the leaderboard or count toward your streak.</p><div style="margin:12px 0">${list}</div><div class="row"><button class="ghost" id="pastback">Back</button></div>`;
+      $("panel").querySelectorAll("[data-k]").forEach(b => b.onclick = () => pick(b.dataset.k));
+      $("pastback").onclick = back;
+      $("panel").scrollIntoView({ block: "start", behavior: "smooth" });
+    };
+  }
+
+  return { verify, ask, answer, timeout, claim, save, resume, who, ready, board, me, past };
 })();
