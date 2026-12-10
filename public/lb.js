@@ -120,8 +120,8 @@ window.LB = (() => {
       const no = k => Math.round((Date.parse(k) - Date.parse(FIRST)) / 864e5) + 1;
       const list = days.map(k => { const mine = get(QUIZ + ":" + k);
         return `<button class="ghost" data-k="${k}" style="justify-content:space-between;width:100%;min-height:44px;margin:0 0 6px;text-align:left"><span>${U} #${no(k)} · ${esc(nice(k))}</span><span class="lbl" style="margin-left:12px">${mine ? "Played ✓" : "Not played"}</span></button>`; }).join("");
-      $("panel").innerHTML = `<span class="lbl">Past ${unit}s</span><h2 class="prompt">Play an earlier day</h2><p>Every past ${unit} has the same questions everyone got that day. Replays are just for fun: they don't go on the leaderboard or count toward your streak.</p><div style="margin:12px 0">${list}</div><div class="row"><button class="ghost" id="pastback">Back</button></div>`;
-      $("panel").querySelectorAll("[data-k]").forEach(b => b.onclick = () => pick(b.dataset.k));
+      $("panel").innerHTML = `<span class="lbl">Past ${unit}s</span><h2 class="prompt">Play an earlier day</h2><p>Every past ${unit} has the same questions everyone got that day. A day you haven't played counts as your ${unit} for that day and goes on that day's leaderboard (not your streak). ${me() ? "" : "Pick a name on the start screen first, or past days are just practice. "}Days you've already played are just for fun.</p><div style="margin:12px 0">${list}</div><div class="row"><button class="ghost" id="pastback">Back</button></div>`;
+      $("panel").querySelectorAll("[data-k]").forEach(b => b.onclick = () => pick(b.dataset.k, !!get(QUIZ + ":" + b.dataset.k)));
       $("pastback").onclick = back;
       $("panel").scrollIntoView({ block: "start", behavior: "smooth" });
     };
