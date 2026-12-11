@@ -132,10 +132,19 @@ export function question(quiz, key, slot) {
 // hand-picked days, so adding them never changes a day already played. Raise it only from a day not yet dealt.
 const PEN_DAYS = { climb: { "2026-12-11": [7, 8, 9] } }; // Bolton away: Cannon, Brunt, Wyn Davies
 const PEN_ROTATION = { climb: 7 };
+// PEN_SWITCH: from this day on, the quiz's rotation walks pens[first..] (no repeats until used up, then seeded
+// cycles). Days before it keep the old PEN_ROTATION deal. Appending to pens changes the cycle order once the
+// first pass is used up, so to add pens later, add a fresh switch day (not yet dealt) instead.
+const PEN_SWITCH = { climb: { day: "2026-12-12", first: 10 } };
 export function penQuestion(quiz, key, slot) {
   const P = PREPPED[quiz].pens, c = QUIZZES[quiz]; if (!P.length || slot[0] !== "K") return null;
   const n = +slot.slice(1), pick = PEN_DAYS[quiz] && PEN_DAYS[quiz][key];
   if (pick) return P[pick[n]];
+  const sw = PEN_SWITCH[quiz];
+  if (sw && /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= sw.day) {
+    const order = [...Array(P.length - sw.first).keys()].map(i => i + sw.first);
+    return P[dealt(order, c.seed + ":P2", (dayIndex(key) - dayIndex(sw.day)) * c.koCount + n, 1)[0]];
+  }
   const order = [...Array(Math.min(PEN_ROTATION[quiz] || P.length, P.length)).keys()];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key < FIRST_DAY) return P[Math.floor(rng(hash(c.seed + ":pen" + key + slot))() * order.length)];
   return P[dealt(order, c.seed + ":P", dayIndex(key) * c.koCount + n, 1)[0]];
