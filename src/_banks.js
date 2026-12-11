@@ -726,10 +726,23 @@ draftLeague:[
 {t:"S",p:"Name a USMNT goalscorer in 2023",s:1,a:"Christian Pulisic,Jesus Ferreira,Ricardo Pepi,Folarin Balogun,Gio Reyna/Giovanni Reyna,Brandon Vazquez,Weston McKennie,Brenden Aaronson,Antonee Robinson/Jedi Robinson,Tim Weah/Timothy Weah,Djordje Mihailovic,Chris Richards,Gianluca Busio,Cade Cowell,Bryan Reynolds,Alex Zendejas/Alejandro Zendejas"},
 {t:"S",p:"Name a USMNT goalscorer in 2024",s:1,a:"Christian Pulisic,Folarin Balogun,Gio Reyna/Giovanni Reyna,Tim Weah/Timothy Weah,Ricardo Pepi,Haji Wright,Tyler Adams,Yunus Musah,Luca de la Torre"},
 {t:"S",p:"Name a USMNT goalscorer in 2025",s:1,a:"Folarin Balogun,Haji Wright,Malik Tillman,Patrick Agyemang,Diego Luna,Gio Reyna/Giovanni Reyna,Chris Richards,Brenden Aaronson,Alex Freeman,Jack McGlynn,Max Arfsten,Sebastian Berhalter,Caden Clark,Matko Miljevic,Tanner Tessmann,Brian White,Alex Zendejas/Alejandro Zendejas"},
-{t:"S",p:"Name a player with an assist for the USMNT in 2025",s:1,a:"Christian Pulisic,Malik Tillman,Diego Luna,Max Arfsten,Gio Reyna/Giovanni Reyna,Sergino Dest,Brenden Aaronson,Sebastian Berhalter,Jack McGlynn,Cristian Roldan,Auston Trusty,Caden Clark,Emeka Eneli,DeJuan Jones,John Tolkin"}
+{t:"S",p:"Name a player with an assist for the USMNT in 2025",s:1,a:"Christian Pulisic,Malik Tillman,Diego Luna,Max Arfsten,Gio Reyna/Giovanni Reyna,Sergino Dest,Brenden Aaronson,Sebastian Berhalter,Jack McGlynn,Cristian Roldan,Auston Trusty,Caden Clark,Emeka Eneli,DeJuan Jones,John Tolkin"},
+{t:"P",p:"Name a player in the USMNT's 2014 World Cup squad (coach: Jurgen Klinsmann)",s:1,a:"Clint Dempsey,Tim Howard,Michael Bradley,Jozy Altidore,DeAndre Yedlin,Jermaine Jones,John Brooks,Fabian Johnson,DaMarcus Beasley,Graham Zusi,Kyle Beckerman,Chris Wondolowski,Geoff Cameron,Omar Gonzalez,Matt Besler,Alejandro Bedoya,Brad Guzan,Julian Green,Aron Johannsson,Mix Diskerud,Timothy Chandler/Timmy Chandler,Brad Davis,Nick Rimando"},
+{t:"P",p:"Name a player in the USMNT's 2022 World Cup squad (coach: Gregg Berhalter)",s:1,a:"Christian Pulisic,Weston McKennie,Tyler Adams,Gio Reyna/Giovanni Reyna,Tim Weah/Timothy Weah,Matt Turner,Sergino Dest,Yunus Musah,Antonee Robinson,Brenden Aaronson,Haji Wright,Walker Zimmerman,Tim Ream,Josh Sargent,Jesus Ferreira,DeAndre Yedlin,Kellyn Acosta,Jordan Morris,Cristian Roldan,Luca de la Torre,Cameron Carter-Vickers,Aaron Long,Shaq Moore,Joe Scally,Ethan Horvath,Sean Johnson"},
+{t:"P",p:"Name a player in the USMNT's 2010 World Cup squad (coach: Bob Bradley)",s:1,a:"Landon Donovan,Clint Dempsey,Tim Howard,Michael Bradley,Jozy Altidore,Carlos Bocanegra,Oguchi Onyewu,DaMarcus Beasley,Steve Cherundolo,Jay DeMerit,Stuart Holden,Maurice Edu,Benny Feilhaber,Herculez Gomez,Edson Buddle,Brad Guzan,Jonathan Bornstein,Ricardo Clark,Jose Francisco Torres,Robbie Findley,Clarence Goodson,Jonathan Spector,Marcus Hahnemann"},
+{t:"P",p:"Name a player in the USMNT's 2002 World Cup squad (coach: Bruce Arena)",s:1,a:"Landon Donovan,Brian McBride,Claudio Reyna,Brad Friedel,Kasey Keller,DaMarcus Beasley,Cobi Jones,John O'Brien,Eddie Pope,Tony Meola,Clint Mathis,Earnie Stewart,Joe-Max Moore,Frankie Hejduk,Gregg Berhalter,Pablo Mastroeni,Steve Cherundolo,Tony Sanneh,Jeff Agoos,Eddie Lewis,Josh Wolff,David Regis,Carlos Llamosa"},
+{t:"P",p:"Name a player in the USMNT's 1994 World Cup squad (coach: Bora Milutinovic)",s:1,a:"Alexi Lalas,Tony Meola,Eric Wynalda,John Harkes,Tab Ramos,Cobi Jones,Marcelo Balboa,Claudio Reyna,Brad Friedel,Earnie Stewart,Paul Caligiuri,Thomas Dooley,Roy Wegerle,Joe-Max Moore,Hugo Perez,Fernando Clavijo,Mike Sorber,Frank Klopas,Mike Lapper,Mike Burns,Cle Kooiman,Juergen Sommer"},
+{t:"P",p:"Name a player in the USMNT's 1998 World Cup squad (coach: Steve Sampson)",s:1,a:"Alexi Lalas,Claudio Reyna,Brian McBride,Kasey Keller,Brad Friedel,Eric Wynalda,Cobi Jones,Tab Ramos,Eddie Pope,Frankie Hejduk,Thomas Dooley,Marcelo Balboa,Earnie Stewart,Joe-Max Moore,Jeff Agoos,Roy Wegerle,Mike Burns,David Regis,Chad Deering,Brian Maisonneuve,Predrag Radosavljevic/Preki,Juergen Sommer"},
+{t:"S",p:"Name a USMNT goalscorer in 2019 (Gold Cup finalists under Berhalter)",s:1,a:"Gyasi Zardes,Weston McKennie,Jordan Morris,Christian Pulisic,Paul Arriola,Aaron Long,Josh Sargent,Tyler Boyd,Jozy Altidore,Sebastian Lletget,Djordje Mihailovic,Christian Ramirez,Walker Zimmerman"},
+{t:"S",p:"Name a USMNT goalscorer in 2013 (Hexagonal winners and Gold Cup champions)",s:1,a:"Jozy Altidore,Landon Donovan,Clint Dempsey,Chris Wondolowski,Eddie Johnson,Joe Corona,Clarence Goodson,Michael Orozco,Brek Shea,Graham Zusi,Alejandro Bedoya,Geoff Cameron,Mix Diskerud,Brad Evans,Herculez Gomez,Stuart Holden,Aron Johannsson"},
 ],
 draftKo:[
-{t:"M",p:"Name a team Gregg Berhalter has managed",a:"USA/United States/USMNT,Columbus Crew/Columbus,Chicago Fire/Chicago,Hammarby"}
+{t:"M",p:"Name a team Gregg Berhalter has managed",a:"USA/United States/USMNT,Columbus Crew/Columbus,Chicago Fire/Chicago,Hammarby"},
+{t:"R",p:"Name a nation the USMNT played at the 2014 World Cup",a:"Portugal,Germany,Ghana,Belgium"},
+{t:"R",p:"Name a nation the USMNT played at the 2010 World Cup",a:"England,Ghana,Algeria,Slovenia"},
+{t:"R",p:"Name a nation the USMNT played at the 2002 World Cup",a:"Mexico,Portugal,Germany,South Korea/Korea,Poland"},
+{t:"R",p:"Name a nation the USMNT played at the 1994 World Cup",a:"Brazil,Colombia,Switzerland,Romania"},
+{t:"R",p:"Name a nation the USMNT played at the 2022 World Cup",a:"England,Netherlands/Holland,Wales,Iran"},
 ],
 // Penalty-shootout questions (a few answers each). pens is served; draftPens waits for review.
 pens:[
@@ -741,6 +754,20 @@ draftPens:[
 {t:"F",p:"Name a US scorer in the 2–0 win over Mexico at the 2002 World Cup",s:1,a:"Brian McBride,Landon Donovan"},
 {t:"F",p:"Name a US scorer in the 2021 Nations League final win over Mexico",s:1,a:"Christian Pulisic,Gio Reyna/Giovanni Reyna,Weston McKennie"},
 {t:"F",p:"Name the US scorer in the 2021 Gold Cup final",s:1,a:"Miles Robinson"},
-{t:"F",p:"Name a US scorer in the 2009 Confederations Cup final against Brazil",s:1,a:"Clint Dempsey,Landon Donovan"}
+{t:"F",p:"Name a US scorer in the 2009 Confederations Cup final against Brazil",s:1,a:"Clint Dempsey,Landon Donovan"},
+{t:"M",p:"Name the USMNT head coach at the 2014 World Cup",s:1,a:"Jurgen Klinsmann"},
+{t:"M",p:"Name the USMNT head coach at the 2010 World Cup",s:1,a:"Bob Bradley"},
+{t:"M",p:"Name the USMNT head coach at the 2002 World Cup",s:1,a:"Bruce Arena"},
+{t:"M",p:"Name the USMNT head coach at the 1998 World Cup",s:1,a:"Steve Sampson"},
+{t:"M",p:"Name the USMNT head coach at the 1994 World Cup",s:1,a:"Bora Milutinovic"},
+{t:"M",p:"Name the USMNT head coach at the 2022 World Cup",s:1,a:"Gregg Berhalter"},
+{t:"R",p:"Name the nation that knocked the USMNT out of the 2014 World Cup after extra time",a:"Belgium"},
+{t:"R",p:"Name the nation that knocked the USMNT out of the 2010 World Cup after extra time",a:"Ghana"},
+{t:"R",p:"Name the nation that beat the USMNT in the 2002 World Cup quarter-final",a:"Germany"},
+{t:"R",p:"Name the nation that beat the USMNT 3–1 in the 2022 World Cup round of 16",a:"Netherlands/Holland"},
+{t:"R",p:"Name the nation the USMNT beat 2–1 at the 1994 World Cup, the game with Andres Escobar's own goal",a:"Colombia"},
+{t:"H",p:"Name the USMNT's joint top scorers in 2013, with eight goals each",s:1,a:"Jozy Altidore,Landon Donovan"},
+{t:"H",p:"Name the USMNT's top scorer in 2019, with six goals",s:1,a:"Gyasi Zardes"},
+{t:"H",p:"Name the USMNT's joint top scorers in 2022, with five goals each",s:1,a:"Christian Pulisic,Jesus Ferreira"},
 ]
 };
