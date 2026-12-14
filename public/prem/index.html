@@ -105,7 +105,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:32px}
 <section class="panel" id="panel" aria-live="polite"></section>
 <p class="note">Also try <a href="../" style="color:inherit">Deep Run, the daily football history quiz</a>, or <a href="../wrexham/" style="color:inherit">The Climb, the daily Wrexham quiz</a>.</p>
 </div>
-<script src="/lb.js" data-quiz="prem" data-first="2026-12-15"></script>
+<script src="/lb.js" data-quiz="prem" data-first="2026-12-14"></script>
 <script>
 {
 // The server keeps the clock (src/_game.js). These numbers only show in the rules text.
@@ -119,7 +119,7 @@ const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 // Everyone's day changes at midnight UK time (Wrexham time), whatever their own clock says.
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const prevDay=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(Date.UTC(y,m-1,d-1)).toISOString().slice(0,10)};
-const dayNo=k=>{const[y,m,d]=k.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,15))/864e5)+1};
+const dayNo=k=>{const[y,m,d]=k.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,14))/864e5)+1};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LIMIT=ANSWER_SECONDS,PEN=PENALTY_SECONDS;

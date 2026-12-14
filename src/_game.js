@@ -24,7 +24,7 @@ export const QUIZZES = {
   prem: { seed: "prem", koCount: 3, pos: p => p>=27?1:p>=25?2:p>=22?3:p>=20?4:p>=18?5:p>=16?7:p>=14?9:p>=12?11:p>=10?14:p>=8?16:p>=5?18:20, ko: x => x <= 4 },
 };
 // A quiz's first day (UK date). Quizzes added later start later: no days, replays or leaderboards before it.
-const START = { prem: "2026-12-15" };
+const START = { prem: "2026-12-14" };
 export const firstDay = quiz => START[quiz] || "2026-12-07";
 
 const norm = s => { s = String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); return s.replace(/^(the|fc|afc) /, ""); };
