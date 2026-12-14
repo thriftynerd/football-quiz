@@ -11,7 +11,7 @@ const GRACE = 3; // extra seconds allowed for slow connections
 // pos: points to league position. ko: positions that reach the knockouts.
 // koCount: number of knockout ties. autoUp: positions that skip the knockouts but count as a full run.
 // League questions per day: 10 before 7 Dec 2026, then 6 (practice seasons too).
-const SHORT_FROM = { deeprun: "2026-12-07", climb: "2026-12-07", nilsatis: "2026-12-07", bluemoon: "2026-12-07", dosacero: "2026-12-07" };
+const SHORT_FROM = { deeprun: "2026-12-07", climb: "2026-12-07", nilsatis: "2026-12-07", bluemoon: "2026-12-07", dosacero: "2026-12-07", prem: "2026-12-07" };
 export const leagueN = (quiz, key) => SHORT_FROM[quiz] && (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key >= SHORT_FROM[quiz]) ? 6 : 10;
 // League position for a points total; 6-question seasons scale points up to the 10-question table (x10/6), as the pages do.
 export const position = (quiz, key, p) => QUIZZES[quiz].pos(leagueN(quiz, key) === 6 ? Math.round(p * 10 / 6) : p);
@@ -21,7 +21,11 @@ export const QUIZZES = {
   nilsatis: { seed: "everton", koCount: 3, pos: p => p>=27?1:p>=25?2:p>=24?3:p>=23?4:p>=22?5:p>=21?6:p>=20?7:p>=19?8:p>=17?10:p>=15?12:p>=13?14:p>=11?16:p>=9?17:p>=6?18:20, ko: x => x <= 7 },
   bluemoon: { seed: "bluemoon", koCount: 3, pos: p => p>=27?1:p>=25?2:p>=22?3:p>=20?4:p>=18?5:p>=16?7:p>=14?9:p>=12?11:p>=10?14:p>=8?16:p>=5?18:20, ko: x => x <= 4 },
   dosacero: { seed: "dosacero", koCount: 4, pos: p => p>=25?1:p>=22?2:p>=19?3:p>=16?4:p>=11?5:6, ko: x => x <= 3 },
+  prem: { seed: "prem", koCount: 3, pos: p => p>=27?1:p>=25?2:p>=22?3:p>=20?4:p>=18?5:p>=16?7:p>=14?9:p>=12?11:p>=10?14:p>=8?16:p>=5?18:20, ko: x => x <= 4 },
 };
+// A quiz's first day (UK date). Quizzes added later start later: no days, replays or leaderboards before it.
+const START = { prem: "2026-12-14" };
+export const firstDay = quiz => START[quiz] || "2026-12-07";
 
 const norm = s => { s = String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); return s.replace(/^(the|fc|afc) /, ""); };
 const prep = list => list.map(q => ({ p: q.p, items: q.a.split(",").map(e => { const parts = e.split("/"); const al = [...parts]; if (q.s) parts.forEach(x => x.includes(" ") && al.push(x.split(" ").pop())); return { d: parts[0], k: [...new Set(al.map(norm))] }; }) }));
@@ -50,7 +54,7 @@ const shuffle = (n, r) => { const a = [...Array(n).keys()]; for (let i = n - 1; 
 // New questions are appended to the banks, which never changes a day that has already been dealt.
 // Days before the switch keep the old random pick over the original banks; practice keys pick at random.
 const FIRST_DAY = "2026-12-07";
-const LEGACY_N = { deeprun: [16, 9], climb: [12, 5], nilsatis: [12, 5], bluemoon: [12, 5], dosacero: [13, 7] };
+const LEGACY_N = { deeprun: [16, 9], climb: [12, 5], nilsatis: [12, 5], bluemoon: [12, 5], dosacero: [13, 7], prem: [0, 0] };
 function legacySet(quiz, key, nl, nk) {
   const c = QUIZZES[quiz], r = rng(hash(c.seed + key));
   return { lq: shuffle(nl, r).slice(0, 10), kq: shuffle(nk, r).slice(0, c.koCount) };
@@ -84,13 +88,17 @@ export function dealt(sched, seed, g0, per) {
 // in a fresh seeded order. Days already dealt are pinned in _frozen.js (scripts/freeze.mjs), so
 // appending questions to a bank never changes a day that has started.
 import { FROZEN } from "./_frozen.js";
+// PICKS: days hand-picked from a quiz's pool (Michael's planner). { quiz: { day: { lq: [...], kq: [...], pens: [...] } } }.
+// Picked questions are kept out of the automatic deal, so they don't turn up early on an unpicked day.
+// Run scripts/freeze.mjs through today BEFORE adding picks, so days already played can't change.
+import { PICKS } from "./_picks.js";
 const TYPED_FROM = FIRST_DAY;
 const typeOf = (quiz, kind, i) => BANKS[quiz][kind][i].t || "?";
 const prevDayKey = k => new Date(Date.parse(k + "T00:00:00Z") - 864e5).toISOString().slice(0, 10);
 const nextDay = k => new Date(Date.parse(k + "T00:00:00Z") + 864e5).toISOString().slice(0, 10);
-function pickDay(quiz, kind, st, n, types) {
+function pickDay(quiz, kind, st, n, types, skip) {
   const out = [];
-  const pass = strict => { for (const q of st.order) { if (out.length >= n) return; if (st.used.has(q) || out.includes(q)) continue;
+  const pass = strict => { for (const q of st.order) { if (out.length >= n) return; if (st.used.has(q) || out.includes(q) || skip.has(q)) continue;
     const t = typeOf(quiz, kind, q); if (strict && types.has(t)) continue; out.push(q); types.add(t); } };
   pass(true); pass(false);
   if (out.length < n) { // bank used up: new cycle in a fresh order, keeping today's picks out
@@ -100,16 +108,22 @@ function pickDay(quiz, kind, st, n, types) {
   out.forEach(q => st.used.add(q)); return out;
 }
 const MEMO = {};
+// Questions hand-picked for a later day, kept out of the automatic deal on day d.
+function reserved(quiz, d) {
+  const L = new Set(), K = new Set(), P = PICKS[quiz] || {};
+  for (const k in P) if (k > d) { (P[k].lq || []).forEach(q => L.add(q)); (P[k].kq || []).forEach(q => K.add(q)); }
+  return { L, K };
+}
 function typedSet(quiz, key) {
   const c = QUIZZES[quiz];
   let m = MEMO[quiz];
-  if (!m) m = MEMO[quiz] = { day: prevDayKey(TYPED_FROM), days: {},
+  if (!m) m = MEMO[quiz] = { day: prevDayKey(quiz in START ? START[quiz] : TYPED_FROM), days: {},
     L: { order: SCHED[quiz].league, used: new Set(), cycle: 0 }, K: { order: SCHED[quiz].ko, used: new Set(), cycle: 0 } };
   while (m.day < key) {
-    const d = nextDay(m.day), fz = FROZEN[quiz] && FROZEN[quiz][d];
+    const d = nextDay(m.day), fz = (FROZEN[quiz] && FROZEN[quiz][d]) || (PICKS[quiz] && PICKS[quiz][d]);
     let set;
     if (fz) { set = fz; fz.lq.forEach(q => m.L.used.add(q)); fz.kq.forEach(q => m.K.used.add(q)); }
-    else { const types = new Set(); const lq = pickDay(quiz, "league", m.L, leagueN(quiz, d), types); set = { lq, kq: pickDay(quiz, "ko", m.K, c.koCount, types) }; }
+    else { const types = new Set(), sk = reserved(quiz, d); const lq = pickDay(quiz, "league", m.L, leagueN(quiz, d), types, sk.L); set = { lq, kq: pickDay(quiz, "ko", m.K, c.koCount, types, sk.K) }; }
     m.days[d] = set; m.day = d;
   }
   return m.days[key];
@@ -131,14 +145,14 @@ export function question(quiz, key, slot) {
 // PEN_ROTATION is how much of the pens bank the daily rotation walks: questions appended after it only show on
 // hand-picked days, so adding them never changes a day already played. Raise it only from a day not yet dealt.
 const PEN_DAYS = { climb: { "2026-12-11": [7, 8, 9] } }; // Bolton away: Cannon, Brunt, Wyn Davies
-const PEN_ROTATION = { climb: 7 };
+const PEN_ROTATION = { climb: 7, prem: 24 }; // prem: the first 24 pool penalties; later ones only on picked days
 // PEN_SWITCH: from this day on, the quiz's rotation walks pens[first..] (no repeats until used up, then seeded
 // cycles). Days before it keep the old PEN_ROTATION deal. Appending to pens changes the cycle order once the
 // first pass is used up, so to add pens later, add a fresh switch day (not yet dealt) instead.
 const PEN_SWITCH = { climb: { day: "2026-12-12", first: 10 } };
 export function penQuestion(quiz, key, slot) {
   const P = PREPPED[quiz].pens, c = QUIZZES[quiz]; if (!P.length || slot[0] !== "K") return null;
-  const n = +slot.slice(1), pick = PEN_DAYS[quiz] && PEN_DAYS[quiz][key];
+  const n = +slot.slice(1), pick = (PEN_DAYS[quiz] && PEN_DAYS[quiz][key]) || (PICKS[quiz] && PICKS[quiz][key] && PICKS[quiz][key].pens);
   if (pick) return P[pick[n]];
   const sw = PEN_SWITCH[quiz];
   if (sw && /^\d{4}-\d{2}-\d{2}$/.test(key) && key >= sw.day) {
