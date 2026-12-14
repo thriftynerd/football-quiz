@@ -60,6 +60,8 @@ league: [
 {t:"H",c:"ALL",d:"2026-12-14",p:"Name a player who scored a Premier League hat-trick in 2025-26",s:1,a:"Cole Palmer,Eberechi Eze,Joao Pedro,Jean-Philippe Mateta,Igor Thiago,Morgan Gibbs-White,Kevin Schade"},
 {t:"H",c:"ALL",d:"2026-12-14",p:"Name a club that has won the Premier League",a:"Manchester United/Man United/Man Utd,Manchester City/Man City,Chelsea,Arsenal,Liverpool,Blackburn Rovers/Blackburn,Leicester City/Leicester"},
 {t:"H",c:"ALL",d:"2026-12-14",p:"Name a player who has won or shared the Premier League Golden Boot since 2009-10",s:1,a:"Mohamed Salah,Erling Haaland,Harry Kane,Sergio Aguero,Robin van Persie,Jamie Vardy,Son Heung-min/Heung-min Son/Son,Luis Suarez,Sadio Mane,Pierre-Emerick Aubameyang,Didier Drogba,Carlos Tevez,Dimitar Berbatov"},
+{t:"F",c:"AVL EFL",d:"2026-12-14",p:"Name a Bradford City scorer in their 2013 League Cup semi-final win over Aston Villa (either leg)",s:1,a:"Nahki Wells,James Hanson,Rory McArdle,Carl McHugh"},
+{t:"R",c:"MCI EFL ARS AVL",d:"2026-12-14",p:"Name a club League Two Bradford City beat on their run to the 2013 League Cup final",a:"Arsenal,Aston Villa/Villa,Wigan Athletic/Wigan,Watford,Notts County,Burton Albion/Burton"},
 ],
 ko: [
 {t:"R",c:"ARS UCL",d:"2026-12-14",p:"Name a club Arsenal play in the 2026-27 Champions League league phase",a:"Real Madrid,Bayern Munich/Bayern,Borussia Dortmund/Dortmund,Napoli,Real Betis/Betis,Lille,Slavia Prague,Sabah"},
@@ -79,6 +81,9 @@ ko: [
 {t:"O",c:"MCI CHE",d:"2026-12-14",p:"Name a club Enzo Fernandez has played for",a:"Chelsea,Manchester City/Man City,Benfica,River Plate,Defensa y Justicia"},
 {t:"O",c:"TOT NEW",d:"2026-12-14",p:"Name a club Sandro Tonali has played for",a:"Newcastle United/Newcastle,AC Milan/Milan,Tottenham Hotspur/Tottenham/Spurs,Brescia"},
 {t:"O",c:"AVL CHE",d:"2026-12-14",p:"Name a club Nicolas Jackson has played for",a:"Chelsea,Aston Villa/Villa,Bayern Munich/Bayern,Villarreal,Mirandes"},
+{t:"X",c:"MCI EFL ARS AVL CHE SUN",d:"2026-12-14",p:"Name a Premier League club Bradford City knocked out of a cup between 2012 and 2015",a:"Arsenal,Chelsea,Aston Villa/Villa,Sunderland,Wigan Athletic/Wigan"},
+{t:"R",c:"MCI EFL",d:"2026-12-14",p:"Name a club Bradford City beat on the way to this season's League Cup quarter-final against Man City",a:"Burnley,Peterborough United/Peterborough,Leyton Orient/Orient,Rochdale"},
+{t:"R",c:"EVE EFL ARS",d:"2026-12-14",p:"Name a club Fleetwood Town beat on the way to this season's League Cup quarter-final against Everton",a:"Arsenal,Sheffield United/Sheff Utd,Shrewsbury Town/Shrewsbury,Chesterfield"},
 ],
 pens: [
 {t:"C",c:"COV HUL IPS",d:"2026-12-14",p:"Name a club promoted to the Premier League for 2026-27",a:"Coventry City/Coventry,Ipswich Town/Ipswich,Hull City/Hull"},
@@ -105,5 +110,10 @@ pens: [
 {t:"A",c:"MCI",d:"2026-12-14",p:"Who was the Premier League Young Player of the Season for 2025-26?",s:1,a:"Nico O'Reilly"},
 {t:"C",c:"ARS MCI",d:"2026-12-14",p:"Who scored after 23 seconds in the 2026 Community Shield?",s:1,a:"Riccardo Calafiori"},
 {t:"H",c:"ARS CHE UCL",d:"2026-12-14",p:"Name an English club that has lost a Champions League final on penalties",a:"Chelsea,Arsenal"},
+{t:"F",c:"MCI EFL",d:"2026-12-14",p:"Who beat League Two Bradford City 5-0 in the 2013 League Cup final?",a:"Swansea City/Swansea"},
+{t:"X",c:"MCI EFL ARS",d:"2026-12-14",p:"Which Premier League club did Bradford knock out of the League Cup on penalties in December 2012?",a:"Arsenal"},
+{t:"X",c:"MCI FAC CHE",d:"2026-12-14",p:"Which Premier League leaders did Bradford City beat 4-2 away in the FA Cup in January 2015?",a:"Chelsea"},
+{t:"H",c:"MCI LIV",d:"2026-12-14",p:"Who scored the goal against Liverpool that kept Bradford in the Premier League on the last day of 1999-2000?",s:1,a:"David Wetherall"},
+{t:"M",c:"MCI EFL",d:"2026-12-14",p:"Who manages Bradford City, Man City's League Cup quarter-final opponents?",s:1,a:"Michael Duff"},
 ],
 };
