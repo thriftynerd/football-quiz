@@ -9,12 +9,13 @@ execFileSync(process.execPath, [new URL("./freeze.mjs", import.meta.url).pathnam
 const { PICKS } = await import("../src/_picks.js");
 const BANKS = await import("../src/_banks.js");
 const { QUIZZES, leagueN } = await import("../src/_game.js");
-for (const line of process.argv.slice(2)) {
+for (const line of process.argv.slice(2).filter(a => !a.startsWith("--"))) {
   const w = line.trim().split(/[\s,]+/), [quiz, day] = w, out = { lq: [], kq: [], pens: [] };
   let cur = null;
   for (const x of w.slice(2)) { if (x === "L") cur = out.lq; else if (x === "K") cur = out.kq; else if (x === "P") cur = out.pens; else if (cur && /^\d+$/.test(x)) cur.push(+x); else throw new Error("Can't read " + x + " in: " + line); }
   if (!QUIZZES[quiz] || !/^\d{4}-\d{2}-\d{2}$/.test(day || "")) throw new Error("Bad quiz or day in: " + line);
-  if (day <= ukToday) throw new Error(day + " has already started (UK); pick a later day.");
+  // --today-open: only before a quiz launches (nobody can have played today yet).
+  if (day < ukToday || (day === ukToday && !process.argv.includes("--today-open"))) throw new Error(day + " has already started (UK); pick a later day.");
   const B = BANKS[quiz], need = [["lq", leagueN(quiz, day), B.league], ["kq", QUIZZES[quiz].koCount, B.ko], ["pens", QUIZZES[quiz].koCount, B.pens]];
   for (const [k, n, bank] of need) {
     if (out[k].length !== n) throw new Error(`${day}: ${k} needs ${n} questions, got ${out[k].length}`);
