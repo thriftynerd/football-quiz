@@ -5,7 +5,11 @@
 import { writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 const ukToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-execFileSync(process.execPath, [new URL("./freeze.mjs", import.meta.url).pathname, ukToday], { stdio: "inherit" });
+const open = process.argv.includes("--today-open"); // pin only up to yesterday, or today's pin would override today's picks
+const yesterday = new Date(Date.parse(ukToday + "T00:00:00Z") - 864e5).toISOString().slice(0, 10);
+const quizzes = [...new Set(process.argv.slice(2).filter(a => !a.startsWith("--")).map(l => l.trim().split(/\s+/)[0]))];
+// Pins only the quizzes being picked, so other quizzes' pins never change.
+execFileSync(process.execPath, [new URL("./freeze.mjs", import.meta.url).pathname, open ? yesterday : ukToday, ...quizzes], { stdio: "inherit" });
 const { PICKS } = await import("../src/_picks.js");
 const BANKS = await import("../src/_banks.js");
 const { QUIZZES, leagueN } = await import("../src/_game.js");
