@@ -1,6 +1,6 @@
 // The quiz server: /api/register, /api/ask, /api/answer, /api/timeout, /api/board.
 // Called by src/worker.js for every /api/ request. Uses the D1 database bound as DB.
-import { QUIZZES, ANSWER_SECONDS, PENALTY_SECONDS, LIMITS, match, question, penQuestion, validSlot, popular, reveal, canPlay, score, finished } from "./_game.js";
+import { QUIZZES, firstDay, ANSWER_SECONDS, PENALTY_SECONDS, LIMITS, match, question, penQuestion, validSlot, popular, reveal, canPlay, score, finished } from "./_game.js";
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const fail = (msg, status = 400) => json({ error: msg }, status);
@@ -33,10 +33,9 @@ async function register(env, body) {
 // Practice seasons and replays of past days: graded by the server, never saved, no clock, no leaderboard.
 // A replay asks for a real day's key and gets exactly that day's questions (pinned days included).
 // Only days before today (UK) can be replayed, so nobody sees today's or a later day's questions early.
-const FIRST_REPLAY = "2026-12-07";
 function practice(kind, body) {
   const { quiz, day: key, slot } = body;
-  const replay = DAY.test(key || "") && key >= FIRST_REPLAY && key < ukToday();
+  const replay = DAY.test(key || "") && key >= firstDay(quiz) && key < ukToday();
   if (!replay && !/^p[a-z0-9]{4,16}$/.test(key || "")) return fail(DAY.test(key || "") ? "That day isn't open for replays." : "Bad practice key.");
   const pq = body.pen ? penQuestion(quiz, key, slot) : null, own = pq ? { own: true } : {};
   const q = pq || question(quiz, key, slot);
@@ -55,7 +54,7 @@ async function play(kind, env, req, body) {
   const now0 = ukToday();
   // Today, or any past day from the first one: a past day you haven't played becomes your run for that day
   // (it goes on that day's leaderboard). A day you've already played just hands back what stands.
-  if (!DAY.test(day || "") || day < FIRST_REPLAY || day > now0) return fail("That's not a quiz day. Reload the page.");
+  if (!DAY.test(day || "") || day < firstDay(quiz) || day > now0) return fail("That's not a quiz day. Reload the page.");
   const me = await player(env, req);
   if (!me) return fail("Pick a name to play today's quiz.", 401);
 
@@ -120,7 +119,7 @@ async function play(kind, env, req, body) {
 // Lets a page check that the finished day it remembers is still on the server, with the same questions.
 async function status(env, req, body) {
   const { quiz, day } = body;
-  if (!QUIZZES[quiz] || !DAY.test(day || "")) return fail("Bad status request.");
+  if (!QUIZZES[quiz] || !DAY.test(day || "") || day < firstDay(quiz)) return fail("Bad status request.");
   const me = await player(env, req);
   const row = me && await env.DB.prepare("SELECT 1 FROM runs WHERE player_id = ? AND quiz = ? AND day = ?").bind(me.id, quiz, day).first();
   return json({ run: !!row, first: question(quiz, day, "L0").p });

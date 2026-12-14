@@ -703,3 +703,4 @@ draftPens:[
 {t:"F",p:"Name a US scorer in the 2009 Confederations Cup final against Brazil",s:1,a:"Clint Dempsey,Landon Donovan"}
 ]
 };
+export { prem } from "./_prem.js";

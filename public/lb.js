@@ -1,7 +1,7 @@
 // Talks to the quiz server: player names, questions, answers, and leaderboards.
 // Every quiz page loads this with <script src="/lb.js" data-quiz="..."></script>.
 window.LB = (() => {
-  const QUIZ = document.currentScript.dataset.quiz;
+  const SCRIPT = document.currentScript, QUIZ = SCRIPT.dataset.quiz;
   const ME = "fq:me", PROG = "fq:prog:" + QUIZ;
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -105,7 +105,7 @@ window.LB = (() => {
   // Past days: everyone's earlier quizzes, oldest first day 7 Dec 2026, up to yesterday (UK).
   // A replay gets exactly that day's questions, but it's never saved and never counts
   // toward the leaderboard or a streak. Today's and later days never show here.
-  const FIRST = "2026-12-07";
+  const FIRST = SCRIPT.dataset.first || "2026-12-07"; // a quiz's first day: <script ... data-first="YYYY-MM-DD">
   const ukToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const addDays = (k, n) => { const [y, m, d] = k.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
   const pastDays = () => { const out = []; for (let k = addDays(ukToday(), -1); k >= FIRST; k = addDays(k, -1)) out.push(k); return out; };
