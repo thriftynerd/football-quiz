@@ -1,6 +1,6 @@
 // The quiz server: /api/register, /api/ask, /api/answer, /api/timeout, /api/board.
 // Called by src/worker.js for every /api/ request. Uses the D1 database bound as DB.
-import { QUIZZES, firstDay, ANSWER_SECONDS, PENALTY_SECONDS, LIMITS, match, question, penQuestion, validSlot, popular, reveal, canPlay, score, finished } from "./_game.js";
+import { QUIZZES, firstDay, ANSWER_SECONDS, PENALTY_SECONDS, LIMITS, MISS, match, question, penQuestion, validSlot, popular, reveal, canPlay, score, finished } from "./_game.js";
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const fail = (msg, status = 400) => json({ error: msg }, status);
@@ -75,7 +75,7 @@ async function play(kind, env, req, body) {
     const left = Math.max(0, ANSWER_SECONDS - (now - s.t) / 1000);
     if (s.i !== undefined && kind !== "timeout") {
       // Already answered (a reload, or the clock ran out): hand back what stands.
-      out = kind === "ask" ? { p: q.p, prev: s.i } : { late: s.i < 0, i: s.i };
+      out = kind === "ask" ? { p: q.p, prev: s.i, w: !!s.w } : { late: s.i < 0, i: s.i, w: !!s.w };
       Object.assign(out, reveal(q, [s.i], s.i < 0 || settled()));
     } else if (kind === "ask") out = { p: q.p, left, ...reveal(q, [], false) };
     else if (kind === "timeout") {
@@ -83,8 +83,8 @@ async function play(kind, env, req, body) {
       out = { i: s.i, ...reveal(q, [s.i], s.i < 0 || settled()) };
     } else {
       const m = match(q, body.raw);
-      if (m.err) out = { err: m.err };
-      else { s.i = m.i; save(); out = { i: m.i, ...reveal(q, [m.i], settled()) }; }
+      if (m.err) { if (m.err === MISS && !ko && !s.w) { s.w = 1; save(); } out = { err: m.err }; }
+      else { s.i = m.i; save(); out = { i: m.i, w: !!s.w, ...reveal(q, [m.i], settled()) }; }
     }
   } else {
     if (!ko || s.i === undefined || s.i < 0 || !popular(q, s.i)) return fail("No penalties here.", 409);
