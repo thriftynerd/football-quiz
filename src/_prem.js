@@ -63,6 +63,8 @@ league: [
 {t:"F",c:"AVL EFL",d:"2026-12-14",p:"Name a Bradford City scorer in their 2013 League Cup semi-final win over Aston Villa (either leg)",s:1,a:"Nahki Wells,James Hanson,Rory McArdle,Carl McHugh"},
 {t:"R",c:"MCI EFL ARS AVL",d:"2026-12-14",p:"Name a club League Two Bradford City beat on their run to the 2013 League Cup final",a:"Arsenal,Aston Villa/Villa,Wigan Athletic/Wigan,Watford,Notts County,Burton Albion/Burton"},
 {t:"C",c:"HUL TOT MUN BHA CRY BOU COV",d:"2026-12-14",p:"Name a club Hull City have beaten in the Premier League this season (to 14 December 2026)",a:"Tottenham Hotspur/Tottenham/Spurs,Manchester United/Man United/Man Utd,Brighton & Hove Albion/Brighton,Crystal Palace/Palace,Bournemouth,Coventry City/Coventry"},
+{t:"H",c:"EVE EFL MCI LIV CRY",d:"2026-12-17",p:"Everton are into the League Cup semi-finals, still chasing a first League Cup. Name a club that has won the League Cup",a:"Liverpool,Manchester City/Man City,Manchester United/Man United/Man Utd,Chelsea,Aston Villa/Villa,Tottenham Hotspur/Tottenham/Spurs,Nottingham Forest/Forest,Arsenal,Newcastle United/Newcastle,Leicester City/Leicester,Wolverhampton Wanderers/Wolves,Birmingham City/Birmingham,Norwich City/Norwich,Middlesbrough/Boro,Blackburn Rovers/Blackburn,Swansea City/Swansea,Leeds United/Leeds,West Bromwich Albion/West Brom/WBA,Stoke City/Stoke,Sheffield Wednesday/Sheff Wed,Luton Town/Luton,Queens Park Rangers/QPR,Oxford United/Oxford,Swindon Town/Swindon"},
+{t:"R",c:"BHA UCL",d:"2026-12-17",p:"Brighton drew 1-1 in Athens on Thursday to finish in the Conference League top eight. Name a club Brighton played in the league phase",a:"Monaco/AS Monaco,Panathinaikos,Getafe,Universitatea Craiova/Craiova,Jablonec/FK Jablonec,Kauno Zalgiris/Zalgiris Kaunas/Zalgiris"},
 ],
 ko: [
 {t:"R",c:"ARS UCL",d:"2026-12-14",p:"Name a club Arsenal play in the 2026-27 Champions League league phase",a:"Real Madrid,Bayern Munich/Bayern,Borussia Dortmund/Dortmund,Napoli,Real Betis/Betis,Lille,Slavia Prague,Sabah"},
@@ -119,5 +121,11 @@ pens: [
 {t:"C",c:"HUL TOT",d:"2026-12-14",p:"Whose own goal put Hull 1-0 up against Spurs on Monday 14 December?",s:1,a:"Antonin Kinsky"},
 {t:"C",c:"HUL TOT",d:"2026-12-14",p:"Who scored Hull's penalty in their 2-0 win over Spurs on Monday 14 December?",s:1,a:"Oliver McBurnie/Oli McBurnie"},
 {t:"C",c:"HUL TOT",d:"2026-12-14",p:"Which Spurs player handled to give Hull a penalty on Monday 14 December?",s:1,a:"Mohammed Kudus"},
+{t:"C",c:"EVE EFL",d:"2026-12-17",p:"Name an Everton scorer in their 4-0 League Cup quarter-final win at Fleetwood on Thursday",s:1,a:"Thierno Barry,James Tarkowski,Tyrique George"},
+{t:"C",c:"EVE EFL",d:"2026-12-17",p:"Who scored twice for Everton at Fleetwood on Thursday?",s:1,a:"Thierno Barry"},
+{t:"C",c:"EFL MCI LIV CRY EVE",d:"2026-12-17",p:"Name a club in this season's League Cup semi-finals",a:"Manchester City/Man City,Liverpool,Crystal Palace/Palace,Everton"},
+{t:"C",c:"BHA UCL",d:"2026-12-17",p:"Who scored Brighton's goal in their 1-1 draw at Panathinaikos on Thursday?",s:1,a:"Charalampos Kostoulas/Charalambos Kostoulas"},
+{t:"C",c:"BHA UCL MUN",d:"2026-12-17",p:"Which former Man United winger equalised for Panathinaikos against Brighton on Thursday?",s:1,a:"Facundo Pellistri"},
+{t:"H",c:"UCL CRY CHE",d:"2026-12-17",p:"Name a club that has won the Conference League",a:"Chelsea,West Ham United/West Ham,Crystal Palace/Palace,Roma/AS Roma,Olympiacos/Olympiakos"},
 ],
 };
