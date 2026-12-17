@@ -62,6 +62,7 @@ league: [
 {t:"H",c:"ALL",d:"2026-12-14",p:"Name a player who has won or shared the Premier League Golden Boot since 2009-10",s:1,a:"Mohamed Salah,Erling Haaland,Harry Kane,Sergio Aguero,Robin van Persie,Jamie Vardy,Son Heung-min/Heung-min Son/Son,Luis Suarez,Sadio Mane,Pierre-Emerick Aubameyang,Didier Drogba,Carlos Tevez,Dimitar Berbatov"},
 {t:"F",c:"AVL EFL",d:"2026-12-14",p:"Name a Bradford City scorer in their 2013 League Cup semi-final win over Aston Villa (either leg)",s:1,a:"Nahki Wells,James Hanson,Rory McArdle,Carl McHugh"},
 {t:"R",c:"MCI EFL ARS AVL",d:"2026-12-14",p:"Name a club League Two Bradford City beat on their run to the 2013 League Cup final",a:"Arsenal,Aston Villa/Villa,Wigan Athletic/Wigan,Watford,Notts County,Burton Albion/Burton"},
+{t:"C",c:"HUL TOT MUN BHA CRY BOU COV",d:"2026-12-14",p:"Name a club Hull City have beaten in the Premier League this season (to 14 December 2026)",a:"Tottenham Hotspur/Tottenham/Spurs,Manchester United/Man United/Man Utd,Brighton & Hove Albion/Brighton,Crystal Palace/Palace,Bournemouth,Coventry City/Coventry"},
 ],
 ko: [
 {t:"R",c:"ARS UCL",d:"2026-12-14",p:"Name a club Arsenal play in the 2026-27 Champions League league phase",a:"Real Madrid,Bayern Munich/Bayern,Borussia Dortmund/Dortmund,Napoli,Real Betis/Betis,Lille,Slavia Prague,Sabah"},
@@ -115,5 +116,8 @@ pens: [
 {t:"X",c:"MCI FAC CHE",d:"2026-12-14",p:"Which Premier League leaders did Bradford City beat 4-2 away in the FA Cup in January 2015?",a:"Chelsea"},
 {t:"H",c:"MCI LIV",d:"2026-12-14",p:"Who scored the goal against Liverpool that kept Bradford in the Premier League on the last day of 1999-2000?",s:1,a:"David Wetherall"},
 {t:"M",c:"MCI EFL",d:"2026-12-14",p:"Who manages Bradford City, Man City's League Cup quarter-final opponents?",s:1,a:"Michael Duff"},
+{t:"C",c:"HUL TOT",d:"2026-12-14",p:"Whose own goal put Hull 1-0 up against Spurs on Monday 14 December?",s:1,a:"Antonin Kinsky"},
+{t:"C",c:"HUL TOT",d:"2026-12-14",p:"Who scored Hull's penalty in their 2-0 win over Spurs on Monday 14 December?",s:1,a:"Oliver McBurnie/Oli McBurnie"},
+{t:"C",c:"HUL TOT",d:"2026-12-14",p:"Which Spurs player handled to give Hull a penalty on Monday 14 December?",s:1,a:"Mohammed Kudus"},
 ],
 };

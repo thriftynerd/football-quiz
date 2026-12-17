@@ -34,6 +34,7 @@ for (const id in QUIZZES) PREPPED[id] = { league: prep(BANKS[id].league), ko: pr
 
 const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
 const SAME = "That could be more than one answer. Be more specific.";
+export const MISS = "Not on our list. Try another.";
 export function match(q, raw) {
   const x = norm(raw); if (!x) return { err: "Type an answer first." };
   const ex = q.items.map((it, i) => it.k.includes(x) ? i : -1).filter(i => i >= 0);
@@ -42,7 +43,7 @@ export function match(q, raw) {
   q.items.forEach((it, i) => it.k.forEach(k => { const d = lev(x, k); if (d < best) { best = d; hits = new Set([i]); } else if (d === best) hits.add(i); }));
   const ok = best <= (x.length >= 9 ? 2 : x.length >= 5 ? 1 : 0);
   if (ok && hits.size === 1) return { i: [...hits][0] }; if (ok) return { err: SAME };
-  return { err: "Not on our list. Try another." };
+  return { err: MISS };
 }
 
 const hash = s => { let h = 1779033703; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 3432918353), h = h << 13 | h >>> 19; return h >>> 0; };
@@ -175,12 +176,13 @@ export function reveal(q, idx, finished) {
   return { n: q.items.length, names };
 }
 
-// state.s[slot] = {t: served at (ms), i: answer index or -1, pt: penalty started, pw: won penalty (true/false)}
+// state.s[slot] = {t: served at (ms), i: answer index or -1, w: a wrong guess came first (league), pt: penalty started, pw: won penalty (true/false)}
 export function leaguePoints(quiz, key, st) {
   let pts = 0, done = 0;
   for (let n = 0, N = leagueN(quiz, key); n < N; n++) {
     const s = st.s["L" + n]; if (!s || s.i === undefined) continue; done++;
-    if (s.i < 0) continue; pts += popular(question(quiz, key, "L" + n), s.i) ? 1 : 3;
+    // A popular answer is only a draw after a wrong guess (s.w); right first time is always a win.
+    if (s.i < 0) continue; pts += popular(question(quiz, key, "L" + n), s.i) && s.w ? 1 : 3;
   }
   return { pts, done };
 }
